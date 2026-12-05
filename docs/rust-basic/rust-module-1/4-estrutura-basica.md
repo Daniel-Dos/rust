@@ -23,7 +23,7 @@ em funções, módulos e crates.
 </div>
 <div className="col col--4 text--center">
 <img
-    src={require('@site/static/img/ferris-happy.svg').default}
+    src={require('@site/static/img/rustacean-flat-happy.png').default}
     style={{transform: 'scale(1)', marginTop: '-40px'}}
     alt="Ferris, o mascote do Rust" />
 </div>

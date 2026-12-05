@@ -29,7 +29,7 @@ final com `cargo run`.
 </div>
 <div className="col col--3 text--left">
 <img
-    src={require('@site/static/img/ferris-happy.svg').default}
+    src={require('@site/static/img/rustacean-flat-happy.png').default}
     style={{marginTop: '80px'}}
     alt="Ferris, o mascote do Rust" />
 </div>
