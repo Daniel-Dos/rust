@@ -1,7 +1,10 @@
 ---
-sidebar_position: 1
+sidebar_position: 0
 sidebar_label: Introdução e fundamentos
 ---
+
+<div className="row">
+<div className="col">
 
 # Introdução e fundamentos da linguagem Rust
 
@@ -12,16 +15,22 @@ quer começar com o pé direito.
 
 ## Conteúdo
 
-- História e propósito do Rust
-- Características da linguagem (segurança, performance, concorrência)
-- Instalação com `rustup`, `cargo` e o primeiro projeto
-- Estrutura básica de um programa
-- Variáveis, mutabilidade e constantes
-- Tipos primitivos e operadores
+1. [História e propósito do Rust](./1-historia-proposito.md)
+2. [Características da linguagem](./2-caracteristicas.md)
+3. [Instalação e primeiro projeto](./3-instalacao.md)
+4. [Estrutura básica de um programa](./4-estrutura-basica.md)
+5. [Variáveis, constantes e tipos primitivos](./5-variaveis-tipos.md)
+6. [Laboratório](./6-laboratorio.md)
+7. [Conclusão](./7-conclusao.md)
 
-📌 **Laboratório:** Hello world, manipulação de variáveis e tipos com
-`cargo run`.
+📌 **Laboratório:** Hello world, variáveis, mutabilidade, tipos e um desafio
+final com `cargo run`.
 
-:::info Em breve
-As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
-:::
+</div>
+<div className="col col--3 text--left">
+<img
+    src={require('@site/static/img/ferris-happy.svg').default}
+    style={{marginTop: '80px'}}
+    alt="Ferris, o mascote do Rust" />
+</div>
+</div>

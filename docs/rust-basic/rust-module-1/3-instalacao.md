@@ -1,0 +1,137 @@
+---
+sidebar_position: 3
+sidebar_label: Instalação e primeiro projeto
+---
+
+# Instalação e primeiro projeto
+
+Neste tópico você vai instalar o Rust, conhecer as ferramentas do ecossistema e
+criar seu primeiro projeto com o `cargo`.
+
+## Instalando com rustup
+
+O jeito recomendado de instalar o Rust é pelo **rustup**, que gerencia as
+toolchains e os componentes.
+
+### Linux e macOS
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+### Windows
+
+Baixe e execute o instalador em [rustup.rs](https://rustup.rs/). No Windows, o rustup pode
+instalar as ferramentas de build do Visual Studio automaticamente.
+
+Após a instalação, reinicie o terminal ou execute:
+
+```bash
+source "$HOME/.cargo/env"
+```
+
+## Verificando a instalação
+
+```bash
+rustc --version
+cargo --version
+rustup --version
+```
+
+Você deve ver algo como `rustc 1.xx.x`. A versão exata não importa para este
+curso, desde que seja recente.
+
+## Toolchains e componentes
+
+O rustup trabalha com canais:
+
+- `stable` — versão estável, recomendada para o curso.
+- `beta` — prévia da próxima estável.
+- `nightly` — recursos experimentais.
+
+Comandos úteis:
+
+```bash
+rustup update              # atualiza as toolchains
+rustup component add clippy rustfmt rust-analyzer
+rustup show                # mostra a toolchain ativa
+```
+
+## Criando o primeiro projeto
+
+```bash
+cargo new hello_rust
+cd hello_rust
+cargo run
+```
+
+O `cargo new` cria esta estrutura:
+
+```text
+hello_rust/
+├── Cargo.toml
+├── .gitignore
+└── src/
+    └── main.rs
+```
+
+O arquivo `Cargo.toml` descreve o pacote:
+
+```toml
+[package]
+name = "hello_rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+```
+
+E o `src/main.rs` já vem com um "Hello, world!":
+
+```rust
+fn main() {
+    println!("Hello, world!");
+}
+```
+
+## Comandos essenciais do Cargo
+
+| Comando | O que faz |
+| --- | --- |
+| `cargo new nome` | cria um novo projeto binário |
+| `cargo new --lib nome` | cria uma biblioteca |
+| `cargo init` | inicializa um projeto na pasta atual |
+| `cargo run` | compila e executa |
+| `cargo build` | compila em modo debug |
+| `cargo build --release` | compila com otimizações |
+| `cargo check` | verifica erros sem gerar binário |
+| `cargo fmt` | formata o código |
+| `cargo clippy` | executa o linter |
+| `cargo test` | executa os testes |
+
+:::tip `cargo check` é seu amigo
+Durante o desenvolvimento, `cargo check` é bem mais rápido que `cargo build`,
+porque não gera o executável. Use-o o tempo todo.
+:::
+
+## Editor recomendado
+
+Para VS Code, instale a extensão **rust-analyzer**. Ela fornece autocomplete,
+navegação, diagnósticos e refatorações em tempo real. Outros editores também
+têm suporte por meio do language server.
+
+## Sem instalar nada: Rust Playground
+
+Se você quiser testar um trecho rapidamente, use o
+[Rust Playground](https://play.rust-lang.org/). É o mesmo ambiente usado pelos
+exemplos interativos deste curso.
+
+## Resumo
+
+- Instale o Rust com `rustup`.
+- Use `cargo new` para criar projetos.
+- `cargo run`, `cargo check` e `cargo build` serão seus comandos do dia a dia.
+- Instale `clippy`, `rustfmt` e a extensão do rust-analyzer.
+
+Agora que o ambiente está pronto, vamos entender a
+[estrutura básica de um programa](./4-estrutura-basica.md).
