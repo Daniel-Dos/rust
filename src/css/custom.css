@@ -51,6 +51,15 @@
   margin-left: 1.3rem;
 }
 
+/* Ferris é laranja; um fundo claro garante contraste na navbar colorida. */
+.navbar__logo {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 3px;
+  height: 40px;
+  width: 40px;
+}
+
 .markdown a {
   font-weight: var(--ifm-font-weight-bold);
 }
