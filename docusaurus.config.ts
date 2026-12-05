@@ -1,0 +1,137 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+
+const config: Config = {
+  title: "Let's Rust",
+  tagline: 'curso intensivo de Rust para desenvolvedores',
+  favicon: 'img/ferris.svg',
+
+  future: {
+    v4: true,
+  },
+
+  url: 'https://daniel-dos.github.io',
+  baseUrl: '/rust/',
+
+  organizationName: 'daniel-dos',
+  projectName: 'rust',
+
+  onBrokenLinks: 'throw',
+
+  i18n: {
+    defaultLocale: 'pt',
+    locales: ['pt'],
+    localeConfigs: {
+      pt: {
+        label: 'Português (Brasil)',
+        direction: 'ltr',
+        htmlLang: 'pt-BR',
+        calendar: 'gregory',
+      },
+    },
+  },
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          sidebarPath: './sidebars.ts',
+        },
+        blog: false,
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themeConfig: {
+    image: 'img/ferris-social-card.png',
+    colorMode: {
+      defaultMode: 'light',
+      respectPrefersColorScheme: true,
+    },
+    navbar: {
+      title: "Let's Rust",
+      logo: {
+        alt: 'Ferris, o mascote do Rust',
+        src: 'img/ferris.svg',
+      },
+      items: [
+        {
+          type: 'docSidebar',
+          sidebarId: 'basicSidebar',
+          position: 'left',
+          label: 'Básico',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'middleSidebar',
+          position: 'left',
+          label: 'Intermediário',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'advancedSidebar',
+          position: 'left',
+          label: 'Avançado',
+        },
+        {
+          href: 'https://github.com/daniel-dos/rust',
+          label: 'GitHub',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'dark',
+      links: [
+        {
+          title: 'Aprenda uma linguagem',
+          items: [
+            {
+              label: 'Rust',
+              to: '/docs/rust-basic/conteudo',
+            },
+          ],
+        },
+        {
+          title: 'Ecossistema Rust',
+          items: [
+            {
+              label: 'Site oficial',
+              href: 'https://www.rust-lang.org/',
+            },
+            {
+              label: 'The Rust Book',
+              href: 'https://doc.rust-lang.org/book/',
+            },
+            {
+              label: 'crates.io',
+              href: 'https://crates.io/',
+            },
+          ],
+        },
+        {
+          title: 'Mais',
+          items: [
+            {
+              label: 'GitHub',
+              href: 'https://github.com/daniel-dos',
+            },
+          ],
+        },
+      ],
+      copyright: `Copyright © ${new Date().getFullYear()} Daniel dos Santos. Built with Docusaurus.`,
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+      additionalLanguages: ['rust', 'bash', 'toml'],
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

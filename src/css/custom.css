@@ -1,0 +1,162 @@
+/**
+ * Paleta baseada na cor oficial do Rust (#CE422B) e nos tons de ferrugem.
+ */
+
+:root {
+  --ifm-color-primary: #ce422b;
+  --ifm-color-primary-dark: #b93b26;
+  --ifm-color-primary-darker: #a63522;
+  --ifm-color-primary-darkest: #882c1c;
+  --ifm-color-primary-light: #d95a44;
+  --ifm-color-primary-lighter: #e06e5a;
+  --ifm-color-primary-lightest: #e88a79;
+  --ifm-code-font-size: 95%;
+  --ifm-navbar-height: 70px;
+  --ifm-navbar-background-color: #ce422b;
+  --ifm-navbar-link-hover-color: #fff;
+  --ifm-navbar-link-color: #fff;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #e06e5a;
+  --ifm-color-primary-dark: #d95a44;
+  --ifm-color-primary-darker: #ce422b;
+  --ifm-color-primary-darkest: #b93b26;
+  --ifm-color-primary-light: #e88a79;
+  --ifm-color-primary-lighter: #efa192;
+  --ifm-color-primary-lightest: #f6c4ba;
+  --ifm-navbar-background-color: #2b1a16;
+  --ifm-navbar-link-hover-color: #fff;
+  --ifm-navbar-link-color: #f2e8e5;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+@media only screen and (max-width: 600px) {
+  .theme-doc-sidebar-item-link .menu__link,
+  .menu__link--active {
+    --ifm-menu-color: #fff;
+    --ifm-menu-color-active: #000;
+  }
+}
+
+.navbar__link {
+  font-weight: var(--ifm-font-weight-normal);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+.navbar__title {
+  color: #fff;
+  margin-left: 1.3rem;
+}
+
+.markdown a {
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.markdown a code {
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.markdown p {
+  line-height: 180%;
+}
+
+.markdown h1 {
+  --ifm-h1-font-size: 2rem;
+  margin: 4rem 0 1rem 0;
+}
+
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  --ifm-h2-font-size: 1.7rem;
+  --ifm-h3-font-size: 1.4rem;
+  --ifm-h4-font-size: 1.2rem;
+  --ifm-h5-font-size: 1rem;
+  --ifm-h6-font-size: 0.8rem;
+  margin: 2.5rem 0 1rem 0;
+}
+
+.markdown code {
+  vertical-align: baseline;
+}
+
+.markdown :not(pre):not(h2):not(h3):not(h4):not(h5):not(h6) > code {
+  border: none;
+}
+
+.markdown .admonition code {
+  color: inherit;
+}
+
+.markdown .theme-admonition-info {
+  margin: 2.5rem 0 0.5rem 0;
+}
+
+.markdown .theme-admonition-tip {
+  margin: 1.5rem 0 2.5rem 0;
+}
+
+.menu__link {
+  font-size: 0.9rem;
+  font-weight: var(--ifm-font-weight-normal);
+}
+
+.menu__link--active {
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.menu__link--collapsible {
+  font-weight: var(--ifm-font-weight-semibold);
+}
+
+.theme-doc-sidebar-item-category-level-1 .menu__link--collapsible {
+  font-size: 1rem;
+}
+
+.theme-doc-sidebar-item-category-level-2 .menu__link--collapsible {
+  font-size: 0.95rem;
+}
+
+.no-select {
+  user-select: none;
+}
+
+.card {
+  border: 1px solid rgba(200, 200, 200, 0.3);
+}
+
+.table-of-contents__link--active {
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.lab-tabs .tabs__item {
+  margin-right: 8px;
+  line-height: 16px;
+}
+
+.lab-tabs .tabs__item--active {
+  color: #fff;
+  border-radius: var(--ifm-global-radius);
+  background-color: var(--ifm-tabs-color-active);
+  border: 0;
+}
+
+.lab-tabs {
+  border-bottom: 4px solid var(--ifm-tabs-color-active);
+  padding-bottom: 0.4rem;
+}
+
+.footer__copyright {
+  margin-top: 3rem;
+  font-size: 0.7rem;
+}
+
+/* Homepage */
+.hero--primary {
+  background: linear-gradient(135deg, #ce422b 0%, #a63522 100%);
+}
