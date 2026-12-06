@@ -83,6 +83,24 @@
   background-color: var(--ifm-color-emphasis-100);
 }
 
+.staticFallback {
+  margin-bottom: var(--ifm-leading);
+}
+
+.staticNotice {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--ifm-color-primary);
+  background-color: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.85rem;
+}
+
+.staticDownload {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
 .commandButton {
   cursor: pointer;
   border: 1px solid var(--ifm-color-emphasis-300);
@@ -130,4 +148,70 @@
 :global([data-theme='dark']) .error {
   background-color: #ff000030;
   color: #ff8989;
+}
+
+/* Tema Chaos (inspirado no Ace/Playground), aplicado só no modo escuro. */
+.snippetContainer.chaosTheme {
+  border-color: #282828;
+  background-color: #161616;
+}
+
+.snippetContainer.chaosTheme .codeWrapper,
+.snippetContainer.chaosTheme .editorRow {
+  background-color: #161616;
+}
+
+.snippetContainer.chaosTheme .codeHeader,
+.snippetContainer.chaosTheme .previewHeader {
+  background-color: #141414;
+  border-bottom-color: #282828;
+  color: #e6e1dc;
+}
+
+.snippetContainer.chaosTheme .lineNumbers {
+  background-color: #141414;
+  border-right-color: #282828;
+  color: #595959;
+}
+
+.snippetContainer.chaosTheme .commandsWrapper {
+  background-color: #141414;
+  border-top-color: #282828;
+}
+
+.snippetContainer.chaosTheme .commandButton {
+  background-color: #1d1d1d;
+  border-color: #282828;
+  color: #e6e1dc;
+}
+
+.snippetContainer.chaosTheme .commandButton:hover:not(:disabled) {
+  border-color: #00aeef;
+  color: #00aeef;
+}
+
+.snippetContainer.chaosTheme .codeEditor textarea {
+  caret-color: #ffffff;
+}
+
+.snippetContainer.chaosTheme .codeEditor textarea::selection {
+  background-color: #494836;
+}
+
+.snippetContainer.chaosTheme .previewWrapper {
+  border-top-color: #282828;
+}
+
+.snippetContainer.chaosTheme .loading {
+  color: #999999;
+}
+
+.snippetContainer.chaosTheme .output {
+  background-color: #161616;
+  color: #e6e1dc;
+}
+
+.snippetContainer.chaosTheme .error {
+  background-color: #990000;
+  color: #ffffff;
 }

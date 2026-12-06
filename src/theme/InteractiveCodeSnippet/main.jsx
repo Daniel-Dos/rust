@@ -8,7 +8,9 @@ import Editor from 'react-simple-code-editor';
 // registrada — isso causava o erro "The language \"rust\" has no grammar."
 // nos editores interativos.
 import {Prism} from 'prism-react-renderer';
-import {usePrismTheme} from '@docusaurus/theme-common';
+import {useColorMode, usePrismTheme} from '@docusaurus/theme-common';
+
+import {chaosTheme} from './chaosTheme';
 
 // Garante a gramática de Rust mesmo se este módulo for avaliado antes de
 // `prism-include-languages`.
@@ -54,7 +56,7 @@ function themeToCss(theme, selector) {
 const PLAYGROUND_URL = 'https://play.rust-lang.org/execute';
 const REQUEST_TIMEOUT_MS = 20000;
 
-function getInitialCode(initialCode, src) {
+export function getInitialCode(initialCode, src) {
   if (src) {
     try {
       return require(`!raw-loader!@site/static/${src}`).default;
@@ -74,7 +76,10 @@ export default function InteractiveCodeSnippet({
   allowEdit = true,
 }) {
   const [code, setCode] = useState(() => getInitialCode(initialCode, src));
-  const prismTheme = usePrismTheme();
+  const defaultPrismTheme = usePrismTheme();
+  const {colorMode} = useColorMode();
+  const isChaosTheme = colorMode === 'dark';
+  const prismTheme = isChaosTheme ? chaosTheme : defaultPrismTheme;
   const textareaRef = useRef(null);
   const editorId = useId();
 
@@ -136,7 +141,7 @@ export default function InteractiveCodeSnippet({
         body: JSON.stringify({
           channel: 'stable',
           mode: 'debug',
-          edition: '2021',
+          edition: '2024',
           crateType: 'bin',
           tests: false,
           backtrace: false,
@@ -196,7 +201,10 @@ export default function InteractiveCodeSnippet({
   };
 
   return (
-    <div className={styles.snippetContainer}>
+    <div
+      className={`${styles.snippetContainer} ${
+        isChaosTheme ? styles.chaosTheme : ''
+      }`}>
       <div className={styles.codeWrapper}>
         <div className={styles.codeHeader}>Código Fonte (Rust)</div>
         <style dangerouslySetInnerHTML={{__html: themeCss}} />
