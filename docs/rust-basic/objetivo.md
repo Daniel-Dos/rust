@@ -29,4 +29,9 @@ O desafio final é evoluir esse projeto para uma aplicação completa:
 - Escreva testes antes de refatorar.
 - Documente as decisões no próprio repositório.
 
+## Certificado do curso
+
+Ao concluir todos os módulos, gere o
+[certificado do curso básico](./certificado.md) com a ementa completa.
+
 Boa sorte e bem-vindo ao Rust! 🦀

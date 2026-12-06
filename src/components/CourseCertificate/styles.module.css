@@ -1,0 +1,99 @@
+.progressMeta {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+}
+
+.moduleList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moduleItem {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background-color: var(--ifm-background-color);
+}
+
+.moduleHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.moduleLink {
+  color: var(--ifm-font-color-base);
+  font-size: 0.9rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  line-height: 1.4;
+}
+
+.moduleLink:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: var(--ifm-font-weight-bold);
+  white-space: nowrap;
+}
+
+.badgeDone {
+  background-color: rgba(46, 133, 85, 0.12);
+  color: #2e8555;
+}
+
+.badgeProgress {
+  background-color: var(--ifm-color-primary-lightest);
+  color: var(--ifm-color-primary-darkest);
+}
+
+.badgeComing {
+  background-color: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-700);
+}
+
+[data-theme='dark'] .badgeDone {
+  background-color: rgba(46, 133, 85, 0.2);
+  color: #6bd39a;
+}
+
+[data-theme='dark'] .badgeProgress {
+  color: var(--ifm-color-primary-lightest);
+}
+
+.syllabus {
+  margin-top: 0.4rem;
+}
+
+.syllabusSummary {
+  color: var(--ifm-color-emphasis-700);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.syllabusSummary:hover {
+  color: var(--ifm-color-primary);
+}
+
+.syllabusList {
+  margin: 0.4rem 0 0 1.1rem;
+  padding: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.lab {
+  color: var(--ifm-color-emphasis-700);
+}

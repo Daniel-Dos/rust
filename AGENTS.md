@@ -94,7 +94,7 @@ Regras:
 3. Crie as aulas numeradas.
 4. Adicione `<LessonComplete>` em cada aula.
 5. Crie a página de conclusão com `<ModuleCertificate>`.
-6. Cadastre o módulo e as aulas em `src/lib/modules.js` (necessário para progresso e certificado).
+6. Cadastre o módulo e as aulas em `src/lib/modules.js` (necessário para progresso e certificado). Preencha também `published`, `syllabus` e `lab`; o certificado do curso usa esses dados.
 7. Adicione os arquivos `.rs` em `static/code/modN/`.
 8. Atualize `docs/rust-basic/conteudo.md`.
 9. Rode `npm run typecheck` e `npm run build`.

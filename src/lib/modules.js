@@ -1,12 +1,25 @@
-// Configuração dos módulos do curso.
+// Configuração dos módulos e trilhas do curso.
 //
-// `lessonIds` são as aulas que o aluno precisa marcar como concluídas antes de
-// liberar o certificado. O `slug` é usado apenas para montar o link da aula na
-// lista de progresso do certificado.
+// `lessons` são as aulas que o aluno precisa marcar como concluídas antes de
+// liberar o certificado do módulo. O `slug` é usado para montar o link da aula
+// na lista de progresso do certificado.
+//
+// `syllabus` e `lab` alimentam a página e o PDF do certificado do curso.
+// `published` indica se o módulo já tem aulas disponíveis.
 export const MODULES = {
   'rust-basic-module-1': {
     name: 'Módulo 01 — Introdução e fundamentos da linguagem Rust',
     path: 'rust-basic/rust-module-1',
+    published: true,
+    syllabus: [
+      'História e propósito do Rust',
+      'Instalação com rustup, cargo e o primeiro projeto',
+      'Estrutura básica de um programa',
+      'Variáveis, mutabilidade e constantes',
+      'Tipos primitivos, tuplas e arrays',
+      'Operadores',
+    ],
+    lab: 'Hello world, manipulação de variáveis, tipos, tuplas e arrays com `cargo run`.',
     lessons: [
       {
         id: '1-historia-proposito',
@@ -40,6 +53,143 @@ export const MODULES = {
       },
     ],
   },
+  'rust-basic-module-2': {
+    name: 'Módulo 02 — Controle de fluxo e coleções básicas',
+    path: 'rust-basic/rust-module-2',
+    published: false,
+    syllabus: ['`if`/`else` e `match`', '`loop`, `while` e `for`', '`Vec` e `HashMap`'],
+    lab: 'Implementar um CRUD (Create, Read, Update e Delete) em memória usando `Vec` e `HashMap`.',
+    lessons: [],
+  },
+  'rust-basic-module-3': {
+    name: 'Módulo 03 — Funções, structs e enums',
+    path: 'rust-basic/rust-module-3',
+    published: false,
+    syllabus: [
+      'Funções e múltiplos retornos',
+      'Métodos com `impl`',
+      'Enums e `Option`',
+      'Pattern matching',
+      'Boas práticas e design idiomático',
+    ],
+    lab: 'Refatorar o CRUD usando `struct` e `enum`.',
+    lessons: [],
+  },
+  'rust-basic-module-4': {
+    name: 'Módulo 04 — Ownership, borrowing e lifetimes',
+    path: 'rust-basic/rust-module-4',
+    published: false,
+    syllabus: [
+      'O modelo de memória do Rust',
+      'Ownership e `move`',
+      'Borrowing e referências',
+      'Slices',
+      'Lifetimes',
+    ],
+    lab: 'Exercícios de empréstimo, referências e slices.',
+    lessons: [],
+  },
+  'rust-basic-module-5': {
+    name: 'Módulo 05 — Traits e generics',
+    path: 'rust-basic/rust-module-5',
+    published: false,
+    syllabus: [
+      'Traits',
+      'Implementações padrão',
+      'Generics',
+      'Trait bounds',
+      'Trait objects (`dyn`)',
+    ],
+    lab: 'Criar um repositório genérico com traits.',
+    lessons: [],
+  },
+  'rust-basic-module-6': {
+    name: 'Módulo 06 — Tratamento de erros',
+    path: 'rust-basic/rust-module-6',
+    published: false,
+    syllabus: [
+      '`panic!` e `Result`',
+      'O operador `?`',
+      'Erros customizados',
+      '`thiserror` e `anyhow`',
+      'Logging com `log` e `tracing`',
+    ],
+    lab: 'Criar funções com tratamento de erros e logging estruturado.',
+    lessons: [],
+  },
+  'rust-basic-module-7': {
+    name: 'Módulo 07 — Coleções e iteradores',
+    path: 'rust-basic/rust-module-7',
+    published: false,
+    syllabus: [
+      '`Vec`, `HashMap`, `HashSet` e `BTreeMap`',
+      'Closures',
+      'Iteradores e adaptadores',
+      '`collect` e consumo de iteradores',
+    ],
+    lab: 'Construir um pipeline de processamento de dados com `Iterator`.',
+    lessons: [],
+  },
+  'rust-basic-module-8': {
+    name: 'Módulo 08 — Módulos, crates e Cargo',
+    path: 'rust-basic/rust-module-8',
+    published: false,
+    syllabus: [
+      '`mod` e visibilidade com `pub`',
+      'Organização de projetos (`bin` e `lib`)',
+      '`Cargo.toml`, features e workspaces',
+      'Gerenciamento de dependências',
+    ],
+    lab: 'Organizar o projeto CRUD em múltiplos módulos e um workspace.',
+    lessons: [],
+  },
+  'rust-basic-module-9': {
+    name: 'Módulo 09 — Testes e qualidade de código',
+    path: 'rust-basic/rust-module-9',
+    published: false,
+    syllabus: [
+      'Testes unitários',
+      'Testes de integração',
+      'Doc tests',
+      '`clippy` e `rustfmt`',
+      'Cobertura de código',
+    ],
+    lab: 'Criar testes unitários e de integração para o CRUD.',
+    lessons: [],
+  },
+  'rust-basic-module-10': {
+    name: 'Módulo 10 — Web, async e deploy',
+    path: 'rust-basic/rust-module-10',
+    published: false,
+    syllabus: [
+      'HTTP com `axum`',
+      'JSON, status codes e validação',
+      '`async`/`await` com `tokio`',
+      'Banco de dados com `sqlx`',
+      'Docker, `tracing` e observabilidade',
+    ],
+    lab: 'Containerizar o serviço e expor métricas, traces e logs.',
+    lessons: [],
+  },
+};
+
+export const COURSES = {
+  'rust-basic': {
+    name: 'Curso Básico de Rust',
+    path: 'rust-basic',
+    modules: [
+      'rust-basic-module-1',
+      'rust-basic-module-2',
+      'rust-basic-module-3',
+      'rust-basic-module-4',
+      'rust-basic-module-5',
+      'rust-basic-module-6',
+      'rust-basic-module-7',
+      'rust-basic-module-8',
+      'rust-basic-module-9',
+      'rust-basic-module-10',
+    ],
+  },
 };
 
 export function getModuleConfig(moduleId) {
@@ -48,6 +198,19 @@ export function getModuleConfig(moduleId) {
 
 export function getModuleLessons(moduleId) {
   return getModuleConfig(moduleId)?.lessons ?? [];
+}
+
+export function getCourseConfig(courseId) {
+  return COURSES[courseId] ?? null;
+}
+
+export function getCourseModules(courseId) {
+  const course = getCourseConfig(courseId);
+  if (!course) {
+    return [];
+  }
+
+  return course.modules.map(getModuleConfig).filter(Boolean);
 }
 
 export function buildLessonPath(moduleId, slug) {

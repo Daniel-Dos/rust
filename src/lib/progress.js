@@ -1,3 +1,5 @@
+import {getCourseModules} from './modules';
+
 const PROGRESS_KEY = 'lets-rust:progress:v1';
 export const PROGRESS_CHANGED_EVENT = 'lets-rust:progress-changed';
 
@@ -64,4 +66,34 @@ export function getModuleProgress(moduleId, lessons = []) {
 export function getLessonCompletionDate(moduleId, lessonId) {
   const progress = loadProgress();
   return progress[moduleId]?.[lessonId] ?? null;
+}
+
+export function getCourseProgress(courseId) {
+  const modules = getCourseModules(courseId).map((module) => ({
+    ...module,
+    progress: getModuleProgress(module.id, module.lessons),
+  }));
+
+  const totalLessons = modules.reduce(
+    (total, module) => total + module.lessons.length,
+    0,
+  );
+  const completedLessons = modules.reduce(
+    (total, module) => total + module.progress.completedCount,
+    0,
+  );
+  const publishedModules = modules.filter((module) => module.published);
+  const allPublished =
+    modules.length > 0 && publishedModules.length === modules.length;
+  const allComplete =
+    allPublished && modules.every((module) => module.progress.isComplete);
+
+  return {
+    modules,
+    totalLessons,
+    completedLessons,
+    publishedCount: publishedModules.length,
+    allPublished,
+    allComplete,
+  };
 }
