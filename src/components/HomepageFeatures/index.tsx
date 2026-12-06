@@ -15,9 +15,8 @@ const FeatureList: FeatureItem[] = [
     Svg: require('@site/static/img/ferris-happy.svg').default,
     description: (
       <>
-        Ownership, borrowing e lifetimes eliminam classes inteiras de bugs —
-        como use-after-free e data races — já em tempo de compilação, sem
-        coletor de lixo.
+       Ownership, borrowing e lifetimes eliminam categorias inteiras de bugs,
+        como use-after-free e data races, em tempo de compilação e sem coletor de lixo.
       </>
     ),
   },
