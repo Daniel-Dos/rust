@@ -7,6 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonComplete from '@site/src/components/LessonComplete';
+import LessonFigure from '@site/src/components/LessonFigure';
 
 # Laboratório — primeiros passos em Rust
 
@@ -14,6 +15,9 @@ Neste laboratório você vai criar um projeto do zero, praticar variáveis e tip
 e resolver um pequeno desafio.
 
 ## Preparação
+
+<div className="row">
+<div className="col col--7">
 
 Crie um projeto chamado `lab-modulo1`:
 
@@ -24,6 +28,19 @@ cd lab-modulo1
 
 O arquivo que editaremos é `src/main.rs`. Cada exercício abaixo está em uma aba e
 pode ser editado e executado diretamente no Rust Playground.
+
+</div>
+<div className="col col--5">
+
+<LessonFigure
+    name="lab"
+    alt="Ferris de jaleco e óculos de proteção em um laboratório com tubos de ensaio e balões."
+    caption="Hora de experimentar: o laboratório transforma teoria em prática."
+    size="small"
+/>
+
+</div>
+</div>
 
 ## Exercícios
 

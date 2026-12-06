@@ -5,24 +5,34 @@ import styles from './styles.module.css';
 
 type FeatureItem = {
   title: string;
-  Svg: React.ComponentType<React.ComponentProps<'svg'>>;
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
   description: ReactNode;
 };
 
 const FeatureList: FeatureItem[] = [
   {
     title: 'Seguro',
-    Svg: require('@site/static/img/ferris-happy.svg').default,
+    image: require('@site/static/img/ferris/web/ferris-seguranca.webp').default,
+    alt: 'Ferris segurando um escudo contra null pointers e segfaults.',
+    width: 655,
+    height: 370,
     description: (
       <>
-       Ownership, borrowing e lifetimes eliminam categorias inteiras de bugs,
-        como use-after-free e data races, em tempo de compilação e sem coletor de lixo.
+        Ownership, borrowing e lifetimes eliminam categorias inteiras de bugs,
+        como use-after-free e data races, em tempo de compilação e sem coletor
+        de lixo.
       </>
     ),
   },
   {
     title: 'Rápido',
-    Svg: require('@site/static/img/ferris-gesture.svg').default,
+    image: require('@site/static/img/ferris/web/ferris-rapido.webp').default,
+    alt: 'Ferris correndo dentro de um túnel com o rótulo 0-Cost.',
+    width: 645,
+    height: 397,
     description: (
       <>
         Compila diretamente para código de máquina e entrega performance
@@ -33,7 +43,10 @@ const FeatureList: FeatureItem[] = [
   },
   {
     title: 'Concorrente',
-    Svg: require('@site/static/img/ferris.svg').default,
+    image: require('@site/static/img/ferris/web/ferris-corrida.webp').default,
+    alt: 'Quatro caranguejos Ferris correndo em raias numeradas, representando threads e concorrência.',
+    width: 641,
+    height: 380,
     description: (
       <>
         Concorrência sem medo: o compilador impede data races. Com threads,
@@ -43,11 +56,19 @@ const FeatureList: FeatureItem[] = [
   },
 ];
 
-function Feature({title, Svg, description}: FeatureItem) {
+function Feature({title, image, alt, width, height, description}: FeatureItem) {
   return (
     <div className={clsx('col col--4')}>
       <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
+        <img
+          src={image}
+          alt={alt}
+          className={styles.featureImage}
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <div className="text--center padding-horiz--md">
         <Heading as="h3">{title}</Heading>

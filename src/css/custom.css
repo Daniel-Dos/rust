@@ -142,6 +142,11 @@
   user-select: none;
 }
 
+/* Garante que cada nova seção comece abaixo de uma imagem flutuante. */
+.markdown h2 {
+  clear: both;
+}
+
 .card {
   border: 1px solid rgba(200, 200, 200, 0.3);
 }

@@ -1,0 +1,67 @@
+.figure {
+  max-width: 360px;
+  margin: 1.25rem auto;
+  text-align: center;
+}
+
+.full {
+  max-width: 480px;
+}
+
+.medium {
+  max-width: 360px;
+}
+
+.small {
+  max-width: 280px;
+}
+
+.floatRight {
+  float: right;
+  max-width: 260px;
+  margin: 0.25rem 0 1rem 1.75rem;
+}
+
+.floatLeft {
+  float: left;
+  max-width: 260px;
+  margin: 0.25rem 1.75rem 1rem 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(43, 26, 22, 0.14);
+}
+
+.caption {
+  margin-top: 0.55rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+[data-theme='dark'] .image {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 576px) {
+  .figure,
+  .full,
+  .medium,
+  .small {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .floatRight,
+  .floatLeft {
+    float: none;
+    max-width: 100%;
+    margin: 1.25rem auto;
+  }
+}

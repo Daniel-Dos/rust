@@ -5,8 +5,16 @@
   width: 100%;
 }
 
-.featureSvg {
-  height: 160px;
-  width: 220px;
-  margin-bottom: 0.5rem;
+.featureImage {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 0.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(43, 26, 22, 0.14);
+}
+
+[data-theme='dark'] .featureImage {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }

@@ -4,6 +4,7 @@ sidebar_label: Características da linguagem
 ---
 
 import LessonComplete from '@site/src/components/LessonComplete';
+import LessonFigure from '@site/src/components/LessonFigure';
 
 # Características da linguagem
 
@@ -12,6 +13,13 @@ veremos as características que definem a linguagem e o que elas significam na
 prática.
 
 ## Segurança de memória sem garbage collector
+
+<LessonFigure
+    name="seguranca"
+    alt="Ferris segurando um escudo contra setas com os rótulos Null Pointer e Segfault."
+    caption="Segurança de memória: o compilador barra null pointers e segfaults antes da execução."
+    align="right"
+/>
 
 O Rust controla a memória por meio de três conceitos que você vai estudar a
 fundo no módulo 04:
@@ -33,6 +41,13 @@ fn main() {
 
 ## Performance
 
+<LessonFigure
+    name="rapido"
+    alt="Ferris correndo dentro de um túnel com o rótulo 0-Cost."
+    caption="Abstrações de custo zero: código expressivo com performance de linguagem compilada."
+    align="right"
+/>
+
 - Compila para código de máquina nativo.
 - Abstrações de custo zero: iteradores e generics geralmente não têm custo em
   tempo de execução.
@@ -40,6 +55,13 @@ fn main() {
   memória previsível.
 
 ## Concorrência sem medo
+
+<LessonFigure
+    name="corrida"
+    alt="Quatro caranguejos Ferris correndo em raias numeradas, com uma lousa mostrando thread::spawn."
+    caption="Concorrência segura: o compilador verifica Send e Sync antes de o programa rodar."
+    align="right"
+/>
 
 Em Rust, criar threads é simples, mas o mais importante é o que o compilador
 verifica **antes** de o programa rodar. Dois traits definem o que pode ser usado

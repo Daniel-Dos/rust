@@ -4,6 +4,7 @@ sidebar_label: Instalação e primeiro projeto
 ---
 
 import LessonComplete from '@site/src/components/LessonComplete';
+import LessonFigure from '@site/src/components/LessonFigure';
 
 # Instalação e primeiro projeto
 
@@ -61,6 +62,9 @@ rustup show                # mostra a toolchain ativa
 
 ## Criando o primeiro projeto
 
+<div className="row">
+<div className="col col--7">
+
 ```bash showLineNumbers
 cargo new hello_rust
 cd hello_rust
@@ -87,6 +91,19 @@ edition = "2024"
 
 [dependencies]
 ```
+
+</div>
+<div className="col col--5">
+
+<LessonFigure
+    name="cargo"
+    alt="Ferris com colete e capacete segurando uma prancheta com Cargo.toml e caixas de dependências como serde, tokio e rand."
+    caption="Cargo: manifesto, dependências e build em um só lugar."
+    size="small"
+/>
+
+</div>
+</div>
 
 E o `src/main.rs` já vem com um "Hello, world!":
 

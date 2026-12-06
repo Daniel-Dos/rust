@@ -87,6 +87,30 @@ Regras:
 - O componente tem fallback estático (código visível sem JavaScript) e tema **Chaos** no modo escuro. Preserve o tema claro.
 - Código novo de exemplo deve ser pequeno, compilável e focado no conceito da aula.
 
+## Imagens didáticas
+
+Use o componente `LessonFigure` em páginas MDX:
+
+```mdx
+import LessonFigure from '@site/src/components/LessonFigure';
+
+<LessonFigure
+    name="seguranca"
+    alt="Descrição objetiva da cena e do conceito."
+    caption="Legenda curta que conecta a imagem ao aprendizado."
+/>
+```
+
+Regras:
+
+- As versões usadas pelo site ficam em `static/img/ferris/web/` (`.webp`); os PNGs são mantidos como fonte.
+- `alt` é obrigatório e deve descrever a imagem e o conceito, não apenas “Ferris”.
+- `name` aceita: `seguranca`, `rapido`, `corrida`, `owner`, `quadro-negro`, `lifetimes`, `match`, `erros`, `cargo` e `lab`.
+- `size` aceita `full`, `medium` (padrão) e `small`.
+- `align` aceita `center` (padrão), `right` e `left`; use `right` para colocar a imagem ao lado do texto.
+- A imagem é carregada com `loading="lazy"` e `decoding="async"`.
+- Use imagens quando elas realmente ajudarem a explicar o conceito; não sobrecarregue a aula.
+
 ## Como adicionar um módulo
 
 1. Crie `docs/rust-basic/rust-module-N/_category_.json`.

@@ -24,9 +24,11 @@ em funções, módulos e crates.
 </div>
 <div className="col col--4 text--center">
 <img
-    src={require('@site/static/img/rustacean-flat-happy.png').default}
-    style={{transform: 'scale(1)', marginTop: '-40px'}}
-    alt="Ferris, o mascote do Rust" />
+    src={require('@site/static/img/ferris/web/ferris-quadro-negro.webp').default}
+    style={{width: '100%', height: 'auto', borderRadius: '12px', marginTop: '32px'}}
+    alt="Ferris em uma sala de aula apontando para uma lousa com fn main, stack e heap."
+    width={649}
+    height={402} />
 </div>
 </div>
 
