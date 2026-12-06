@@ -48,6 +48,7 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Card social handmade (Ferris quadro-negro).
     image: 'img/ferris-social-card.png',
     colorMode: {
       defaultMode: 'light',
