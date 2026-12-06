@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: "Let's Rust",
-  tagline: 'curso intensivo de Rust para desenvolvedores',
+  tagline: 'Curso intensivo de Rust para desenvolvedores',
   favicon: 'img/ferris.svg',
 
   future: {
