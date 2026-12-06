@@ -42,13 +42,20 @@ em funções, módulos e crates.
 ```rust showLineNumbers
 fn main() {
     let nome = "Rust";
-    let versao = 1.100;
+    // A versão fica como texto para preservar o "1.100" exatamente.
+    let versao = "1.100";
 
     println!("Olá, {nome}!");
     println!("Versão do compilador: {versao}");
     println!("Soma: {}", 2 + 3);
 }
 ```
+
+:::tip[Por que a versão é texto?]
+`1.100` sem aspas é um número de ponto flutuante (`f64`) e seria exibido como
+`1.1` — o zero à direita não existe em ponto flutuante. Por isso a versão fica
+como string: assim o texto `1.100` aparece exatamente como foi escrito.
+:::
 
 As chaves `{}` são espaços reservados. Você pode usar variáveis diretamente
 dentro delas (como em `{nome}`) ou passar argumentos posicionais.
@@ -73,7 +80,7 @@ Todo projeto Cargo tem um manifesto:
 [package]
 name = "primeiro_projeto"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 # dependências externas entram aqui
@@ -81,7 +88,7 @@ edition = "2021"
 
 - `name` — nome do pacote.
 - `version` — versão no formato semântico.
-- `edition` — edição da linguagem (`2021` é a usada neste curso).
+- `edition` — edição da linguagem (`2024` é a usada neste curso).
 - `[dependencies]` — crates externas.
 
 ## `cargo run` por baixo dos panos

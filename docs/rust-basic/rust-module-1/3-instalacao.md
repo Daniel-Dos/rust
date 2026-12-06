@@ -40,8 +40,8 @@ cargo --version
 rustup --version
 ```
 
-Você deve ver algo como `rustc 1.xx.x`. A versão exata não importa para este
-curso, desde que seja recente.
+Você deve ver algo como `rustc 1.100.0`. A versão exata pode variar, mas para
+este curso basta que seja recente.
 
 ## Toolchains e componentes
 
@@ -83,7 +83,7 @@ O arquivo `Cargo.toml` descreve o pacote:
 [package]
 name = "hello_rust"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 ```
@@ -118,9 +118,23 @@ porque não gera o executável. Use-o o tempo todo.
 
 ## Editor recomendado
 
-Para VS Code, instale a extensão **rust-analyzer**. Ela fornece autocomplete,
-navegação, diagnósticos e refatorações em tempo real. Outros editores também
-têm suporte por meio do language server.
+Você pode usar o editor que preferir. Duas opções com bom suporte a Rust:
+
+### RustRover (JetBrains)
+
+IDE completa e específica para Rust, com integração ao Cargo, Clippy, rustfmt,
+depurador e executor de testes. É **gratuita para uso não comercial** — o que
+inclui estudos e projetos pessoais. Para uso comercial, é necessária uma
+assinatura.
+
+- Site oficial: [jetbrains.com/pt-br/rust](https://www.jetbrains.com/pt-br/rust/)
+
+### VS Code + rust-analyzer
+
+Opção leve e gratuita. Instale a extensão **rust-analyzer** para ter
+autocomplete, navegação, diagnósticos e refatorações em tempo real.
+
+Outros editores também têm suporte por meio do language server.
 
 ## Sem instalar nada: Rust Playground
 
@@ -128,12 +142,17 @@ Se você quiser testar um trecho rapidamente, use o
 [Rust Playground](https://play.rust-lang.org/). É o mesmo ambiente usado pelos
 exemplos interativos deste curso.
 
+:::tip[Tema do Playground]
+No Playground oficial, você pode escolher o tema **Chaos** no menu **Config**.
+:::
+
 ## Resumo
 
 - Instale o Rust com `rustup`.
 - Use `cargo new` para criar projetos.
 - `cargo run`, `cargo check` e `cargo build` serão seus comandos do dia a dia.
-- Instale `clippy`, `rustfmt` e a extensão do rust-analyzer.
+- Instale `clippy` e `rustfmt`; para o editor, escolha RustRover ou VS Code com
+  `rust-analyzer`.
 
 <LessonComplete
     moduleId="rust-basic-module-1"

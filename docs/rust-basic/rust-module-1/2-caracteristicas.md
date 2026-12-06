@@ -58,6 +58,12 @@ compilador não permitiria que a closure usasse um valor que pertence ao `main`.
 Já `join()` espera a thread terminar. Como `join()` retorna um `Result`,
 `unwrap()` apenas propaga o erro caso a thread tenha entrado em pânico.
 
+:::info[Amostra visual — não precisa decorar]
+O exemplo abaixo usa `thread`, closures, `move` e `unwrap()` — assuntos que
+aparecem mais adiante no curso. Aqui ele serve apenas para mostrar, na prática,
+como o compilador verifica a segurança entre threads antes da execução.
+:::
+
 ```rust showLineNumbers
 use std::thread;
 

@@ -23,8 +23,8 @@ quer começar com o pé direito.
 6. [Laboratório](./6-laboratorio.md)
 7. [Conclusão](./7-conclusao.md)
 
-📌 **Laboratório:** Hello world, variáveis, mutabilidade, tipos e um desafio
-final com `cargo run`.
+📌 **Laboratório:** Hello world, variáveis, mutabilidade, tipos, tuplas e
+arrays, e um desafio final com `cargo run`.
 
 </div>
 <div className="col col--3 text--left">

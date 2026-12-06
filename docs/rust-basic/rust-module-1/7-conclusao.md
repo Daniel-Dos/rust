@@ -79,7 +79,7 @@ certificado do módulo em PDF, com a data de conclusão.
 
 ## Próximo módulo
 
-No **Módulo 02 — Controle de fluxo e tipos compostos**, você vai aprender
+No **Módulo 02 — Controle de fluxo e coleções básicas**, você vai aprender
 `if`/`else`, `match`, laços, `Vec` e `HashMap`, e começar a construir um CRUD em
 memória.
 

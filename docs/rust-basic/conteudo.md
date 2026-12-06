@@ -11,21 +11,20 @@ sidebar_label: Conteúdo programático
 - Instalação com `rustup`, `cargo` e o primeiro projeto
 - Estrutura básica de um programa
 - Variáveis, mutabilidade e constantes
-- Tipos primitivos e operadores
+- Tipos primitivos, tuplas e arrays
+- Operadores
 
 ### 📌 Laboratório
 
-Hello world, manipulação de variáveis e tipos com `cargo run`.
+Hello world, manipulação de variáveis, tipos, tuplas e arrays com `cargo run`.
 
 ---
 
-## Módulo 02 – Controle de fluxo e tipos compostos
+## Módulo 02 – Controle de fluxo e coleções básicas
 
 - `if`/`else` e `match`
 - `loop`, `while` e `for`
-- Tuplas e arrays
 - `Vec` e `HashMap`
-- Structs e enums
 
 ### 📌 Laboratório
 

@@ -122,7 +122,7 @@ O nome do aluno é guardado em `lets-rust:student-name`.
 
    ```js
    'rust-basic-module-2': {
-     name: 'Módulo 02 — Controle de fluxo e tipos compostos',
+     name: 'Módulo 02 — Controle de fluxo e coleções básicas',
      path: 'rust-basic/rust-module-2',
      lessons: [
        {id: '1-if-else', slug: 'if-else', title: 'if/else e match'},
@@ -149,7 +149,7 @@ O nome do aluno é guardado em `lets-rust:student-name`.
 
    <ModuleCertificate
        moduleId="rust-basic-module-2"
-       moduleName="Módulo 02 — Controle de fluxo e tipos compostos"
+       moduleName="Módulo 02 — Controle de fluxo e coleções básicas"
    />
    ```
 
