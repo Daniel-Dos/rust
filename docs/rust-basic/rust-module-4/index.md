@@ -18,6 +18,6 @@ coletor de lixo e por que isso elimina tantas classes de bugs.
 
 📌 **Laboratório:** Exercícios de empréstimo, referências e slices.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

@@ -110,6 +110,13 @@
   margin: 1.5rem 0 2.5rem 0;
 }
 
+/* Sem `min-width: 0`, uma coluna com blocos largos (editor de código, tabelas,
+   imagens) impõe a largura mínima do conteúdo e empurra as demais colunas do
+   grid para a linha de baixo. */
+.theme-doc-markdown .row > .col {
+  min-width: 0;
+}
+
 .menu__link {
   font-size: 0.9rem;
   font-weight: var(--ifm-font-weight-normal);

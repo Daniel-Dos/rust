@@ -3,6 +3,8 @@ sidebar_position: 7
 sidebar_label: Conclusão
 ---
 
+import ModuleCertificate from '@site/src/components/ModuleCertificate';
+
 # Conclusão do módulo 01
 
 Parabéns! Você concluiu os fundamentos do Rust.
@@ -60,10 +62,20 @@ Porque ambos os operandos são inteiros. Para obter `3.33`, use `10.0 / 3.0`.
 | Usar `'` em string | `character literal may only contain one codepoint` | usar aspas duplas |
 | Tipo incompatível | `mismatched types` | converter com `as` ou ajustar o tipo |
 
-:::tip Leia o erro inteiro
+:::tip[Leia o erro inteiro]
 As mensagens do Rust são longas de propósito: elas mostram o trecho do código,
 a causa e frequentemente uma sugestão pronta.
 :::
+
+## Certificado de conclusão
+
+Concluiu as aulas e o laboratório? Informe seu nome completo para gerar o
+certificado do módulo em PDF, com a data de conclusão.
+
+<ModuleCertificate
+    moduleId="rust-basic-module-1"
+    moduleName="Módulo 01 — Introdução e fundamentos da linguagem Rust"
+/>
 
 ## Próximo módulo
 

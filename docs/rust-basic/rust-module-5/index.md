@@ -18,6 +18,6 @@ escreve código reutilizável sem abrir mão de performance.
 
 📌 **Laboratório:** Criar um repositório genérico com traits.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

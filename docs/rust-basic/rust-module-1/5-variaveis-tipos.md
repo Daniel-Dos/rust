@@ -4,6 +4,7 @@ sidebar_label: Variáveis, constantes e tipos
 ---
 
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
+import LessonComplete from '@site/src/components/LessonComplete';
 
 # Variáveis, constantes e tipos primitivos
 
@@ -24,7 +25,7 @@ quando um valor realmente precisa mudar.
 - `let mut idade = 30;` permite alterar o valor.
 - A anotação de tipo é opcional quando o compilador consegue inferir.
 
-:::danger Reatribuir sem `mut`
+:::danger[Reatribuir sem `mut`]
 ```rust
 let x = 10;
 x = 11; // ERRO: cannot assign twice to immutable variable
@@ -58,7 +59,7 @@ A diferença em relação a `mut`:
 - `static NOME: Tipo = valor;` — tem endereço fixo e vive por todo o programa.
 - O tipo **é obrigatório** em constantes e estáticos.
 
-:::tip Convenção
+:::tip[Convenção]
 Constantes e estáticos usam `SCREAMING_SNAKE_CASE`, como `LIMITE_MAXIMO`.
 :::
 
@@ -87,7 +88,7 @@ O padrão para inteiros é `i32`. `usize` é usado em índices e tamanhos.
 Em modo **debug**, um overflow provoca `panic`. Em modo **release**, o valor
 dá a volta (*wrap*), a menos que você use operações explícitas:
 
-```rust
+```rust showLineNumbers
 fn main() {
     let maximo: u8 = 255;
     println!("{}", maximo.wrapping_add(1)); // 0
@@ -141,14 +142,14 @@ Categorias principais:
 - **Bitwise:** `&`, `|`, `^`, `<<`, `>>`.
 - **Conversão:** `as` (explícita, com possível truncamento).
 
-:::danger Divisão inteira
+:::danger[Divisão inteira]
 `10 / 3` resulta em `3`, não `3.33`. Para obter casas decimais, use `f64`:
 `10.0 / 3.0`.
 :::
 
 ## Formatação com `println!`
 
-```rust
+```rust showLineNumbers
 fn main() {
     let preco = 19.9;
     let quantidade = 3;
@@ -171,5 +172,10 @@ fn main() {
 - `const` e `static` exigem tipo explícito.
 - Conheça os inteiros, floats, `bool`, `char`, tuplas e arrays.
 - Cuidado com divisão inteira e overflow.
+
+<LessonComplete
+    moduleId="rust-basic-module-1"
+    lessonId="5-variaveis-tipos"
+/>
 
 Hora de praticar no [laboratório](./6-laboratorio.md).

@@ -3,6 +3,8 @@ sidebar_position: 3
 sidebar_label: Instalação e primeiro projeto
 ---
 
+import LessonComplete from '@site/src/components/LessonComplete';
+
 # Instalação e primeiro projeto
 
 Neste tópico você vai instalar o Rust, conhecer as ferramentas do ecossistema e
@@ -15,7 +17,7 @@ toolchains e os componentes.
 
 ### Linux e macOS
 
-```bash
+```bash showLineNumbers
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
@@ -26,13 +28,13 @@ instalar as ferramentas de build do Visual Studio automaticamente.
 
 Após a instalação, reinicie o terminal ou execute:
 
-```bash
+```bash showLineNumbers
 source "$HOME/.cargo/env"
 ```
 
 ## Verificando a instalação
 
-```bash
+```bash showLineNumbers
 rustc --version
 cargo --version
 rustup --version
@@ -51,7 +53,7 @@ O rustup trabalha com canais:
 
 Comandos úteis:
 
-```bash
+```bash showLineNumbers
 rustup update              # atualiza as toolchains
 rustup component add clippy rustfmt rust-analyzer
 rustup show                # mostra a toolchain ativa
@@ -59,7 +61,7 @@ rustup show                # mostra a toolchain ativa
 
 ## Criando o primeiro projeto
 
-```bash
+```bash showLineNumbers
 cargo new hello_rust
 cd hello_rust
 cargo run
@@ -77,7 +79,7 @@ hello_rust/
 
 O arquivo `Cargo.toml` descreve o pacote:
 
-```toml
+```toml showLineNumbers
 [package]
 name = "hello_rust"
 version = "0.1.0"
@@ -88,7 +90,7 @@ edition = "2021"
 
 E o `src/main.rs` já vem com um "Hello, world!":
 
-```rust
+```rust showLineNumbers
 fn main() {
     println!("Hello, world!");
 }
@@ -109,7 +111,7 @@ fn main() {
 | `cargo clippy` | executa o linter |
 | `cargo test` | executa os testes |
 
-:::tip `cargo check` é seu amigo
+:::tip[`cargo check` é seu amigo]
 Durante o desenvolvimento, `cargo check` é bem mais rápido que `cargo build`,
 porque não gera o executável. Use-o o tempo todo.
 :::
@@ -132,6 +134,11 @@ exemplos interativos deste curso.
 - Use `cargo new` para criar projetos.
 - `cargo run`, `cargo check` e `cargo build` serão seus comandos do dia a dia.
 - Instale `clippy`, `rustfmt` e a extensão do rust-analyzer.
+
+<LessonComplete
+    moduleId="rust-basic-module-1"
+    lessonId="3-instalacao"
+/>
 
 Agora que o ambiente está pronto, vamos entender a
 [estrutura básica de um programa](./4-estrutura-basica.md).

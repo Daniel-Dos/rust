@@ -3,7 +3,10 @@ sidebar_position: 6
 sidebar_label: Laboratório
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
+import LessonComplete from '@site/src/components/LessonComplete';
 
 # Laboratório — primeiros passos em Rust
 
@@ -14,108 +17,99 @@ e resolver um pequeno desafio.
 
 Crie um projeto chamado `lab-modulo1`:
 
-```bash
+```bash showLineNumbers
 cargo new lab-modulo1
 cd lab-modulo1
 ```
 
-O arquivo que editaremos é `src/main.rs`. Você pode acompanhar cada passo pelo
-editor interativo abaixo e rodar o código no Playground.
+O arquivo que editaremos é `src/main.rs`. Cada exercício abaixo está em uma aba e
+pode ser editado e executado diretamente no Rust Playground.
 
-## Passo 1 — Hello world
+## Exercícios
 
-Substitua o conteúdo de `src/main.rs` por:
+<Tabs groupId="laboratorio-modulo-1" defaultValue="passo-1">
+  <TabItem value="passo-1" label="1 · Hello world" default>
 
-<InteractiveCodeSnippet
-    src="code/mod1/lab/hello-world.rs"
-    allowExecute={true}
-    allowEdit={true} />
+  Substitua o conteúdo de `src/main.rs` por:
 
-Execute com:
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/hello-world.rs"
+      allowExecute={true}
+      allowEdit={true} />
 
-```bash
-cargo run
-```
+  Execute com:
 
-**Tarefa:** altere a mensagem para incluir seu nome.
+  ```bash showLineNumbers
+  cargo run
+  ```
 
-## Passo 2 — Variáveis, mutabilidade e constantes
+  **Tarefa:** altere a mensagem para incluir seu nome.
 
-<InteractiveCodeSnippet
-    src="code/mod1/lab/variaveis.rs"
-    allowExecute={true}
-    allowEdit={true} />
+  </TabItem>
+  <TabItem value="passo-2" label="2 · Variáveis">
 
-**Tarefas:**
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/variaveis.rs"
+      allowExecute={true}
+      allowEdit={true} />
 
-1. Descomente a linha `curso = "Go";` e observe o erro do compilador.
-2. Crie uma constante com o nome do curso e imprima-a.
-3. Explique, em um comentário, a diferença entre `let`, `let mut` e `const`.
+  **Tarefas:**
 
-## Passo 3 — Shadowing
+  1. Descomente a linha `curso = "Go";` e observe o erro do compilador.
+  2. Crie uma constante com o nome do curso e imprima-a.
+  3. Explique, em um comentário, a diferença entre `let`, `let mut` e `const`.
 
-```rust
-fn main() {
-    let valor = "42";
-    println!("Texto: {valor}");
+  </TabItem>
+  <TabItem value="passo-3" label="3 · Shadowing">
 
-    let valor: i32 = valor.parse().unwrap();
-    println!("Número + 1: {}", valor + 1);
-}
-```
+  **Tarefa:** use shadowing para converter o texto em número e somar `1`, sem
+  criar nomes diferentes.
 
-**Tarefa:** use shadowing para converter o texto em número e somar `1`, sem
-criar nomes diferentes.
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/shadowing.rs"
+      allowExecute={true}
+      allowEdit={true} />
 
-## Passo 4 — Tipos e operadores
+  </TabItem>
+  <TabItem value="passo-4" label="4 · Tipos">
 
-```rust
-fn main() {
-    let nome: &str = "Ana";
-    let idade: u8 = 28;
-    let altura: f64 = 1.68;
-    let ativa: bool = true;
+  **Tarefa:** calcule o IMC de Ana (`peso / altura²`) e imprima com duas casas
+  decimais.
 
-    println!("{nome} tem {idade} anos, {altura:.2} m. Ativa? {ativa}");
-    println!("Nascimento aproximado: {}", 2026 - idade as u16);
-}
-```
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/tipos.rs"
+      allowExecute={true}
+      allowEdit={true} />
 
-**Tarefa:** calcule o IMC de Ana (`peso / altura²`) e imprima com duas casas
-decimais.
+  </TabItem>
+  <TabItem value="passo-5" label="5 · Tuplas">
 
-## Passo 5 — Tuplas e arrays
+  **Tarefa:** adicione uma temperatura ao array (lembre-se de atualizar o tipo) e
+  recalcule a média.
 
-```rust
-fn main() {
-    let coordenadas = (-23.55, -46.63);
-    let (latitude, longitude) = coordenadas;
-    println!("Lat: {latitude}, Lon: {longitude}");
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/tuplas.rs"
+      allowExecute={true}
+      allowEdit={true} />
 
-    let temperaturas = [22.5, 23.8, 21.0, 24.2];
-    let soma: f64 = temperaturas.iter().sum();
-    let media = soma / temperaturas.len() as f64;
-    println!("Média: {media:.2} °C");
-}
-```
+  </TabItem>
+  <TabItem value="desafio" label="Desafio">
 
-**Tarefa:** adicione uma temperatura ao array (lembre-se de atualizar o tipo) e
-recalcule a média.
+  Escolha **um** dos desafios abaixo e implemente no seu projeto:
 
-## Desafio final
+  1. **Conversor de temperaturas** — converter Celsius para Fahrenheit (e vice-versa).
+  2. **Calculadora de IMC** — ler peso e altura fixos e exibir a classificação.
+  3. **Tabuada formatada** — imprimir a tabuada de um número de 1 a 10.
 
-Escolha **um** dos desafios abaixo e implemente no seu projeto:
+  Referência para o desafio:
 
-1. **Conversor de temperaturas** — converter Celsius para Fahrenheit (e vice-versa).
-2. **Calculadora de IMC** — ler peso e altura fixos e exibir a classificação.
-3. **Tabuada formatada** — imprimir a tabuada de um número de 1 a 10.
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/desafio.rs"
+      allowExecute={true}
+      allowEdit={true} />
 
-Referência para o desafio:
-
-<InteractiveCodeSnippet
-    src="code/mod1/lab/desafio.rs"
-    allowExecute={true}
-    allowEdit={true} />
+  </TabItem>
+</Tabs>
 
 ## Checklist de entrega
 
@@ -127,14 +121,19 @@ Referência para o desafio:
 
 ## Dicas
 
-:::tip Erros fazem parte
+:::tip[Erros fazem parte]
 Se o compilador reclamar, leia a mensagem até o fim. Ele costuma dizer
 exatamente o que está errado e como corrigir.
 :::
 
-:::tip `unwrap` com moderação
+:::tip[`unwrap` com moderação]
 Usamos `unwrap()` no laboratório por simplicidade. No módulo 06 veremos como
 tratar erros de forma adequada.
 :::
+
+<LessonComplete
+    moduleId="rust-basic-module-1"
+    lessonId="6-laboratorio"
+/>
 
 Quando terminar, siga para a [conclusão](./7-conclusao.md).

@@ -18,6 +18,6 @@ funções, métodos, enums e pattern matching.
 
 📌 **Laboratório:** Refatorar o CRUD usando `struct` e `enum`.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

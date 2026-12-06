@@ -20,13 +20,50 @@
   border-bottom: 1px solid var(--ifm-color-emphasis-300);
 }
 
+.editorRow {
+  display: flex;
+  align-items: stretch;
+  background-color: var(--ifm-code-background);
+}
+
+.lineNumbers {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 16px 0.6rem 16px 0.8rem;
+  border-right: 1px solid var(--ifm-color-emphasis-300);
+  background-color: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-emphasis-600);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: right;
+  user-select: none;
+  white-space: pre;
+}
+
+.editorScroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+}
+
 .codeEditor {
   font-family: var(--ifm-font-family-monospace) !important;
   font-size: 0.8rem;
+  line-height: 1.5;
   min-height: 135px;
-  padding: 1.2rem;
   tab-size: 4;
-  flex-grow: 1;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Mantém cada linha lógica em uma única linha visual, para que a numeração
+   na coluna da esquerda permaneça alinhada. Linhas longas rolam na horizontal. */
+.codeEditor pre,
+.codeEditor textarea {
+  white-space: pre !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
 }
 
 .codeEditor:focus-within {

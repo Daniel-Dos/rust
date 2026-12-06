@@ -1,0 +1,67 @@
+const PROGRESS_KEY = 'lets-rust:progress:v1';
+export const PROGRESS_CHANGED_EVENT = 'lets-rust:progress-changed';
+
+export function loadProgress() {
+  if (typeof window === 'undefined') {
+    return {};
+  }
+
+  try {
+    const raw = window.localStorage.getItem(PROGRESS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (error) {
+    console.error('Não foi possível ler o progresso salvo.', error);
+    return {};
+  }
+}
+
+export function saveProgress(progress) {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  try {
+    window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    window.dispatchEvent(new CustomEvent(PROGRESS_CHANGED_EVENT));
+  } catch (error) {
+    console.error('Não foi possível salvar o progresso.', error);
+  }
+}
+
+export function isLessonComplete(moduleId, lessonId) {
+  const progress = loadProgress();
+  return Boolean(progress[moduleId]?.[lessonId]);
+}
+
+export function markLessonComplete(moduleId, lessonId, completed = true) {
+  const progress = loadProgress();
+  const moduleProgress = {...(progress[moduleId] ?? {})};
+
+  if (completed) {
+    moduleProgress[lessonId] = new Date().toISOString();
+  } else {
+    delete moduleProgress[lessonId];
+  }
+
+  saveProgress({...progress, [moduleId]: moduleProgress});
+}
+
+export function getModuleProgress(moduleId, lessons = []) {
+  const progress = loadProgress();
+  const moduleProgress = progress[moduleId] ?? {};
+  const pending = lessons.filter((lesson) => !moduleProgress[lesson.id]);
+  const completed = lessons.filter((lesson) => moduleProgress[lesson.id]);
+
+  return {
+    completed,
+    pending,
+    completedCount: completed.length,
+    total: lessons.length,
+    isComplete: lessons.length > 0 && pending.length === 0,
+  };
+}
+
+export function getLessonCompletionDate(moduleId, lessonId) {
+  const progress = loadProgress();
+  return progress[moduleId]?.[lessonId] ?? null;
+}

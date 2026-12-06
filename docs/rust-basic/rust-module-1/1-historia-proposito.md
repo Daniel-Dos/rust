@@ -3,6 +3,8 @@ sidebar_position: 1
 sidebar_label: História e propósito
 ---
 
+import LessonComplete from '@site/src/components/LessonComplete';
+
 # História e propósito do Rust
 
 Rust nasceu de um problema bem concreto: como escrever software de sistemas
@@ -36,7 +38,7 @@ mas cobram um preço em previsibilidade e, em alguns casos, performance.
 O Rust ocupa um meio-termo: **segurança de memória sem coletor de lixo**, com
 verificações feitas em tempo de compilação.
 
-:::tip O compilador como professor
+:::tip[O compilador como professor]
 No começo, o compilador do Rust parece exigente. Com o tempo, você percebe que
 ele está apontando exatamente os bugs que passariam despercebidos em outras
 linguagens.
@@ -71,6 +73,11 @@ recompensa o esforço.
 - Rust surgiu na Mozilla e chegou ao 1.0 em 2015.
 - Seu diferencial é garantir segurança de memória sem GC.
 - É usado em sistemas operacionais, navegadores, serviços de nuvem e muito mais.
+
+<LessonComplete
+    moduleId="rust-basic-module-1"
+    lessonId="1-historia-proposito"
+/>
 
 No próximo tópico veremos as [características da linguagem](./2-caracteristicas.md)
 que tornam tudo isso possível.

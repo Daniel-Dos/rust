@@ -18,6 +18,6 @@ dependências com o Cargo.
 📌 **Laboratório:** Organizar o projeto CRUD em múltiplos módulos e um
 workspace.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

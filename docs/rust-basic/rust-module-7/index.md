@@ -18,6 +18,6 @@ Este módulo mostra como processar dados de forma expressiva e eficiente.
 📌 **Laboratório:** Construir um pipeline de processamento de dados com
 `Iterator`.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

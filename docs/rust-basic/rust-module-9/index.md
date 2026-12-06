@@ -18,6 +18,6 @@ integração, doc tests e as ferramentas de qualidade do ecossistema.
 
 📌 **Laboratório:** Criar testes unitários e de integração para o CRUD.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

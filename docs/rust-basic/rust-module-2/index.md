@@ -19,6 +19,6 @@ tipos compostos do Rust — a base para qualquer aplicação.
 📌 **Laboratório:** Implementar um CRUD (Create, Read, Update e Delete) em
 memória usando `Vec` e `HashMap`.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

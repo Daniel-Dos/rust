@@ -19,6 +19,6 @@ linguagem, com `Option`, `Result` e o operador `?`.
 📌 **Laboratório:** Criar funções com tratamento de erros e logging
 estruturado.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

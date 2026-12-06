@@ -3,6 +3,8 @@ sidebar_position: 2
 sidebar_label: Características da linguagem
 ---
 
+import LessonComplete from '@site/src/components/LessonComplete';
+
 # Características da linguagem
 
 Rust combina controle de baixo nível com garantias de alto nível. Neste tópico
@@ -20,7 +22,7 @@ fundo no módulo 04:
 
 O resultado é que erros comuns de C/C++ se tornam erros de compilação.
 
-```rust
+```rust showLineNumbers
 fn main() {
     let texto = String::from("Olá");
     let referencia = &texto; // empréstimo imutável
@@ -39,18 +41,35 @@ fn main() {
 
 ## Concorrência sem medo
 
-O compilador verifica se tipos podem ser compartilhados entre threads por meio
-dos traits `Send` e `Sync`. Na prática, isso significa que condições de corrida
-de dados são detectadas antes de o programa rodar.
+Em Rust, criar threads é simples, mas o mais importante é o que o compilador
+verifica **antes** de o programa rodar. Dois traits definem o que pode ser usado
+entre threads:
 
-```rust
+- **`Send`** — o valor pode ser **transferido** para outra thread.
+- **`Sync`** — uma referência ao valor pode ser **compartilhada** entre threads.
+
+Se um tipo não implementa o trait necessário, o código não compila. É por isso
+que condições de corrida de dados (data races) são barradas em tempo de
+compilação, e não descobertas em produção.
+
+No exemplo abaixo, `thread::spawn` cria uma nova thread e executa a closure
+nela. O `move` transfere a posse de `mensagem` para a thread nova — sem ele, o
+compilador não permitiria que a closure usasse um valor que pertence ao `main`.
+Já `join()` espera a thread terminar. Como `join()` retorna um `Result`,
+`unwrap()` apenas propaga o erro caso a thread tenha entrado em pânico.
+
+```rust showLineNumbers
 use std::thread;
 
 fn main() {
-    let handle = thread::spawn(|| {
-        println!("Olá de outra thread!");
+    let mensagem = String::from("Olá de outra thread!");
+
+    // `move` transfere a posse de `mensagem` para a nova thread.
+    let handle = thread::spawn(move || {
+        println!("{mensagem}");
     });
 
+    // `join` espera a thread terminar e devolve um `Result`.
     handle.join().unwrap();
 }
 ```
@@ -85,7 +104,7 @@ mais usadas:
 Rust exige mais do programador no início, especialmente por causa do borrow
 checker. Em troca, você ganha confiança no código e menos depuração em produção.
 
-:::info Expectativa realista
+:::info[Expectativa realista]
 É normal travar em erros de empréstimo nas primeiras semanas. Com prática, o
 modelo mental se consolida e o compilador passa a ser um aliado.
 :::
@@ -96,6 +115,11 @@ modelo mental se consolida e o compilador passa a ser um aliado.
 - Performance de linguagem compilada, sem runtime pesado.
 - Concorrência segura verificada em compilação.
 - Ferramental excelente e ecossistema em crescimento.
+
+<LessonComplete
+    moduleId="rust-basic-module-1"
+    lessonId="2-caracteristicas"
+/>
 
 Agora que você sabe o que torna o Rust especial, vamos
 [instalar o ambiente](./3-instalacao.md).

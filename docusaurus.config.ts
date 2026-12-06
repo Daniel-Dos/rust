@@ -118,6 +118,14 @@ const config: Config = {
           title: 'Mais',
           items: [
             {
+              label: 'Blog',
+              href: 'https://daniel-dos.github.io/danieldias/',
+            },
+            {
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/in/danieldiasds/',
+            },
+            {
               label: 'GitHub',
               href: 'https://github.com/daniel-dos',
             },

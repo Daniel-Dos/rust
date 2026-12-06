@@ -1,11 +1,53 @@
-import React, {useState, useLayoutEffect, useRef, useId} from 'react';
+import React, {useState, useLayoutEffect, useRef, useId, useMemo} from 'react';
 import styles from './styles.module.css';
 
 import Editor from 'react-simple-code-editor';
-import Prism from 'prismjs';
 
-import 'prismjs/components/prism-rust';
+// Use a MESMA instância de Prism que o Docusaurus usa nos code blocks.
+// O pacote `prismjs` exporta outra instância, onde a gramática de Rust não é
+// registrada — isso causava o erro "The language \"rust\" has no grammar."
+// nos editores interativos.
+import {Prism} from 'prism-react-renderer';
 import {usePrismTheme} from '@docusaurus/theme-common';
+
+// Garante a gramática de Rust mesmo se este módulo for avaliado antes de
+// `prism-include-languages`.
+if (!Prism.languages.rust) {
+  const previousPrism = globalThis.Prism;
+  globalThis.Prism = Prism;
+  // eslint-disable-next-line global-require
+  require('prismjs/components/prism-rust');
+  if (previousPrism) {
+    globalThis.Prism = previousPrism;
+  } else {
+    delete globalThis.Prism;
+  }
+}
+
+// `react-simple-code-editor` recebe HTML com classes `token <tipo>` geradas
+// pelo Prism. O tema do Prism (obtido via `usePrismTheme`) é um objeto com
+// estilos por tipo de token, então convertemos esse objeto em CSS para deixar
+// o editor colorido como os demais blocos de código do Docusaurus.
+const EDITOR_THEME_CLASS = 'rust-interactive-editor';
+
+function styleToCss(style) {
+  return Object.entries(style)
+    .filter(([, value]) => value !== undefined && value !== null)
+    .map(([prop, value]) => `${prop.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}:${value}`)
+    .join(';');
+}
+
+function themeToCss(theme, selector) {
+  const plain = styleToCss(theme.plain || {});
+  const rules = (theme.styles || []).flatMap(({types, style, languages}) => {
+    if (languages && !languages.includes('rust')) {
+      return [];
+    }
+    const declarations = styleToCss(style);
+    return types.map((type) => `${selector} .token.${type}{${declarations}}`);
+  });
+  return `${selector}{${plain}}\n${rules.join('\n')}`;
+}
 
 // API oficial do Rust Playground. Executa apenas a biblioteca padrão e um
 // conjunto de crates populares — suficiente para os exemplos do curso.
@@ -41,6 +83,18 @@ export default function InteractiveCodeSnippet({
   const [isLoading, setIsLoading] = useState(false);
   const [isEditable, setIsEditable] = useState(false);
   const [copyText, setCopyText] = useState('⎘ Copiar');
+
+  const lineNumbers = useMemo(
+    () =>
+      Array.from({length: code.split('\n').length}, (_, index) => index + 1).join(
+        '\n',
+      ),
+    [code],
+  );
+  const themeCss = useMemo(
+    () => themeToCss(prismTheme, `.${EDITOR_THEME_CLASS}`),
+    [prismTheme],
+  );
 
   useLayoutEffect(() => {
     const textarea = textareaRef.current;
@@ -145,16 +199,25 @@ export default function InteractiveCodeSnippet({
     <div className={styles.snippetContainer}>
       <div className={styles.codeWrapper}>
         <div className={styles.codeHeader}>Código Fonte (Rust)</div>
-        <Editor
-          value={code}
-          onValueChange={(newCode) => setCode(newCode)}
-          highlight={(source) => Prism.highlight(source, Prism.languages.rust, 'rust')}
-          padding={16}
-          textareaId={editorId}
-          style={prismTheme}
-          className={styles.codeEditor}
-          readOnly={!allowEdit || !isEditable}
-        />
+        <style dangerouslySetInnerHTML={{__html: themeCss}} />
+        <div className={styles.editorRow}>
+          <pre className={styles.lineNumbers} aria-hidden="true">
+            {lineNumbers}
+          </pre>
+          <div className={styles.editorScroll}>
+            <Editor
+              value={code}
+              onValueChange={(newCode) => setCode(newCode)}
+              highlight={(source) =>
+                Prism.highlight(source, Prism.languages.rust, 'rust')
+              }
+              padding={16}
+              textareaId={editorId}
+              className={`${styles.codeEditor} ${EDITOR_THEME_CLASS}`}
+              readOnly={!allowEdit || !isEditable}
+            />
+          </div>
+        </div>
       </div>
 
       <div className={styles.commandsWrapper}>

@@ -18,6 +18,6 @@ observabilidade e empacotamento com Docker.
 
 📌 **Laboratório:** Containerizar o serviço e expor métricas, traces e logs.
 
-:::info Em breve
+:::info[Em breve]
 As aulas detalhadas deste módulo serão publicadas nas próximas fases do curso.
 :::

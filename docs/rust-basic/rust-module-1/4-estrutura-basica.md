@@ -4,6 +4,7 @@ sidebar_label: Estrutura básica de um programa
 ---
 
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
+import LessonComplete from '@site/src/components/LessonComplete';
 
 # Estrutura básica de um programa
 
@@ -38,7 +39,7 @@ em funções, módulos e crates.
 
 ## A macro `println!`
 
-```rust
+```rust showLineNumbers
 fn main() {
     let nome = "Rust";
     let versao = 1.100;
@@ -54,7 +55,7 @@ dentro delas (como em `{nome}`) ou passar argumentos posicionais.
 
 ## Comentários
 
-```rust
+```rust showLineNumbers
 // Comentário de uma linha
 
 /* Comentário
@@ -68,7 +69,7 @@ fn exemplo() {}
 
 Todo projeto Cargo tem um manifesto:
 
-```toml
+```toml showLineNumbers
 [package]
 name = "primeiro_projeto"
 version = "0.1.0"
@@ -85,7 +86,7 @@ edition = "2021"
 
 ## `cargo run` por baixo dos panos
 
-```bash
+```bash showLineNumbers
 cargo run
 ```
 
@@ -98,7 +99,7 @@ O Cargo:
 
 Em modo release:
 
-```bash
+```bash showLineNumbers
 cargo run --release
 ```
 
@@ -116,16 +117,16 @@ para blocos, como Java e C.
 
 ## Erros comuns de iniciante
 
-:::danger Esquecer o `!` na macro
+:::danger[Esquecer o `!` na macro]
 `println("Olá")` não compila. O correto é `println!("Olá")`.
 :::
 
-:::danger Usar `'` em vez de `"` para strings
+:::danger[Usar `'` em vez de `"` para strings]
 Aspas simples delimitam um `char`; aspas duplas delimitam `&str`.
 `'Olá'` é inválido.
 :::
 
-:::tip Leia a mensagem de erro
+:::tip[Leia a mensagem de erro]
 O compilador do Rust costuma indicar a linha, o motivo e uma sugestão de
 correção. Ler a mensagem inteira economiza muito tempo.
 :::
@@ -136,6 +137,11 @@ correção. Ler a mensagem inteira economiza muito tempo.
 - `println!` é uma macro de formatação.
 - O `Cargo.toml` descreve o projeto e suas dependências.
 - `cargo run` compila e executa.
+
+<LessonComplete
+    moduleId="rust-basic-module-1"
+    lessonId="4-estrutura-basica"
+/>
 
 No próximo tópico vamos trabalhar com
 [variáveis, constantes e tipos primitivos](./5-variaveis-tipos.md).

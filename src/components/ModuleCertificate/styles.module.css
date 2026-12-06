@@ -1,0 +1,246 @@
+.card {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--ifm-color-emphasis-100),
+    var(--ifm-background-color) 65%
+  );
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.title {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.25rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.5;
+}
+
+.completed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #2e8555;
+  border-radius: 4px;
+  background-color: rgba(46, 133, 85, 0.1);
+  font-size: 0.9rem;
+}
+
+.completed strong {
+  color: #2e8555;
+}
+
+[data-theme='dark'] .completed {
+  background-color: rgba(46, 133, 85, 0.18);
+}
+
+[data-theme='dark'] .completed strong {
+  color: #6bd39a;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.input {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: var(--ifm-global-radius);
+  background-color: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font-size: 1rem;
+}
+
+.input:focus {
+  border-color: var(--ifm-color-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ifm-color-primary-lightest);
+}
+
+.button {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: var(--ifm-global-radius);
+  background-color: var(--ifm-color-primary);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--ifm-color-primary-dark);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.locked {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 8px;
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.lockHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--ifm-color-emphasis-300);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--ifm-color-primary);
+  transition: width 180ms ease;
+}
+
+.count {
+  flex-shrink: 0;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson,
+.lessonDone {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+}
+
+.lesson {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.lessonDone {
+  color: var(--ifm-color-emphasis-800);
+}
+
+.lessonDone .lessonLink {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.lessonMark {
+  width: 1em;
+  flex-shrink: 0;
+  text-align: center;
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.lessonDone .lessonMark {
+  color: var(--ifm-color-primary);
+}
+
+.lessonLink {
+  color: inherit;
+}
+
+.lessonLink:hover {
+  color: var(--ifm-color-primary);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.8rem;
+}
+
+.error,
+.success {
+  margin: 0.9rem 0 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--ifm-global-radius);
+  font-size: 0.9rem;
+}
+
+.error {
+  background-color: rgba(197, 0, 0, 0.1);
+  color: #c50000;
+}
+
+.success {
+  background-color: rgba(46, 133, 85, 0.12);
+  color: #2e8555;
+}
+
+[data-theme='dark'] .error {
+  color: #ff8989;
+}
+
+[data-theme='dark'] .success {
+  color: #6bd39a;
+}
+
+.note {
+  margin: 1rem 0 0 0;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.8rem;
+}
