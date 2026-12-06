@@ -212,7 +212,7 @@ function drawSignature(doc, centerX, vivid) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(...RUST_MUTED);
-  doc.text("Instrutor — Let's Rust", centerX, signatureY + 12, {
+  doc.text("Instrutor: Let's Rust", centerX, signatureY + 12, {
     align: 'center',
   });
 }

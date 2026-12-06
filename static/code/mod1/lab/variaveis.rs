@@ -1,4 +1,4 @@
-// Laboratório — passo 2: variáveis, mutabilidade e constantes.
+// Laboratório, passo 2: variáveis, mutabilidade e constantes.
 
 const LIMITE: u32 = 100;
 

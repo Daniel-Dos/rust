@@ -1,4 +1,4 @@
-// Laboratório — passo 4: tipos e operadores.
+// Laboratório, passo 4: tipos e operadores.
 //
 // Tarefa: calcule o IMC de Ana (`peso / altura²`) e imprima com
 // duas casas decimais.
@@ -11,4 +11,7 @@ fn main() {
 
     println!("{nome} tem {idade} anos, {altura:.2} m. Ativa? {ativa}");
     println!("Nascimento aproximado: {}", 2026 - idade as u16);
+
+    // TODO: defina o peso de Ana e calcule o IMC com `peso / (altura * altura)`.
+    // Depois imprima o resultado com duas casas decimais usando `{:.2}`.
 }

@@ -17,6 +17,7 @@ fn main() {
 
     // Com `mut`, o tipo é fixo:
     let mut numero = 10;
+    println!("numero antes: {numero}");
     numero = 20; // ok
     // numero = "vinte"; // ERRO: expected integer, found &str
     println!("numero = {numero}");

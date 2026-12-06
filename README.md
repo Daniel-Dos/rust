@@ -11,13 +11,37 @@ O Let's Rust nasceu para ser um material direto ao ponto: teoria curta, exemplos
 comentados e prática desde a primeira aula. O objetivo é levar o desenvolvedor
 dos fundamentos da linguagem até a construção de serviços reais com Rust.
 
+O curso segue o [Rust Book](https://doc.rust-lang.org/book/) como referência e
+usa **Rust 1.100** com **edition 2024**.
+
+## Conteúdo publicado
+
+### Módulo 01: Introdução e fundamentos da linguagem Rust
+
+- História e propósito do Rust
+- Características da linguagem
+- Instalação com `rustup`, `cargo` e o primeiro projeto
+- Estrutura básica de um programa
+- Variáveis, mutabilidade, shadowing e constantes
+- Tipos primitivos, tuplas, arrays e operadores
+- Laboratório com desafios e soluções de referência
+
+### Módulo 02: Controle de fluxo, coleções e modelagem de dados
+
+- `if` como expressão, `loop`, `while`, `for` e `match`
+- Vetores (`Vec<T>`) e mapas (`HashMap`)
+- Structs, métodos e tuple structs
+- Enums, `Option<T>` e `if let`
+- Laboratório: CRUD de produtos com `Vec` e com `HashMap`, mais um desafio de
+  estoque e status
+
 ## Recursos
 
 - **Trilhas** básica, intermediária e avançada no mesmo site.
 - **Editor interativo** com destaque de sintaxe, numeração de linhas e execução
   de código via [Rust Playground](https://play.rust-lang.org/).
 - **Laboratórios** organizados em abas, com arquivos `.rs` carregados
-  diretamente de `static/code/`.
+  diretamente de `static/code/`, tarefas em `TODO` e soluções recolhidas.
 - **Certificado de conclusão em PDF** gerado no navegador, com nome do aluno,
   módulo e data de conclusão.
 - **Progresso das aulas** salvo localmente, liberando o certificado apenas
@@ -29,7 +53,7 @@ dos fundamentos da linguagem até a construção de serviços reais com Rust.
 
 | Trilha | Status |
 | --- | --- |
-| Básico | Módulo 01 completo; módulos 02–10 em produção |
+| Básico | Módulos 01 e 02 completos; módulos 03 a 10 em produção |
 | Intermediário | Em construção |
 | Avançado | Em construção |
 
@@ -38,13 +62,15 @@ dos fundamentos da linguagem até a construção de serviços reais com Rust.
 ```text
 .
 ├── docs/
-│   ├── rust-basic/          # trilha básica (10 módulos planejados)
+│   ├── rust-basic/          # trilha básica (módulos 01 e 02 publicados)
 │   ├── rust-middle/         # trilha intermediária (em construção)
 │   └── rust-advanced/       # trilha avançada (em construção)
 ├── src/
 │   ├── components/
+│   │   ├── CourseCertificate/    # certificado final do curso
 │   │   ├── HomepageFeatures/    # seção de destaque da home
 │   │   ├── LessonComplete/      # botão e barra de progresso das aulas
+│   │   ├── LessonFigure/        # ilustrações do Ferris nas aulas
 │   │   └── ModuleCertificate/   # formulário e geração do PDF
 │   ├── lib/
 │   │   ├── modules.js           # aulas exigidas por módulo
@@ -54,7 +80,7 @@ dos fundamentos da linguagem até a construção de serviços reais com Rust.
 │   ├── css/custom.css           # identidade visual (paleta Rust)
 │   └── pages/                   # homepage
 ├── static/
-│   ├── code/                # exemplos .rs usados pelos laboratórios
+│   ├── code/                # exemplos .rs das aulas e dos laboratórios
 │   └── img/                 # Ferris, arte do certificado e imagens do site
 ├── docusaurus.config.ts
 ├── sidebars.ts
@@ -71,7 +97,7 @@ dos fundamentos da linguagem até a construção de serviços reais com Rust.
 ```bash
 git clone https://github.com/Daniel-Dos/rust.git
 cd rust
-npm install
+npm ci
 npm start
 ```
 
@@ -88,6 +114,7 @@ npm start
 
 | Comando | Descrição |
 | --- | --- |
+| `npm ci` | Instala as dependências de forma reproduzível |
 | `npm start` | Inicia o servidor de desenvolvimento |
 | `npm run build` | Gera o site estático em `build/` |
 | `npm run serve` | Serve localmente o conteúdo de `build/` |
@@ -95,12 +122,29 @@ npm start
 | `npm run typecheck` | Verifica os tipos TypeScript |
 | `npm run deploy` | Faz o deploy via script do Docusaurus |
 
+## Qualidade e validação
+
+Antes de publicar qualquer alteração, rode:
+
+```bash
+npm run typecheck
+npm run build
+```
+
+O `docusaurus.config.ts` usa `onBrokenLinks: 'throw'`, então um link quebrado
+derruba o build. Os exemplos em `static/code/` devem compilar com edition 2024 e
+sem warnings:
+
+```bash
+rustc --edition 2024 -o /tmp/exemplo static/code/mod2/vec.rs
+```
+
 ## Certificado de conclusão
 
 O certificado é gerado inteiramente no navegador, sem enviar dados para
 servidores:
 
-1. Em cada aula, o aluno usa o botão **“Marcar aula como concluída”**.
+1. Em cada aula, o aluno usa o botão **"Marcar aula como concluída"**.
 2. O progresso é salvo em `localStorage` na chave
    `lets-rust:progress:v1`.
 3. Na página de conclusão, o componente `ModuleCertificate` verifica se todas
@@ -121,11 +165,11 @@ O nome do aluno é guardado em `lets-rust:student-name`.
 1. Cadastre as aulas do módulo em `src/lib/modules.js`:
 
    ```js
-   'rust-basic-module-2': {
-     name: 'Módulo 02 — Controle de fluxo e coleções básicas',
-     path: 'rust-basic/rust-module-2',
+   'rust-basic-module-3': {
+     name: 'Módulo 03: Funções, métodos e pattern matching',
+     path: 'rust-basic/rust-module-3',
      lessons: [
-       {id: '1-if-else', slug: 'if-else', title: 'if/else e match'},
+       {id: '1-funcoes', slug: 'funcoes', title: 'Funções'},
        // ...
      ],
    },
@@ -137,8 +181,8 @@ O nome do aluno é guardado em `lets-rust:student-name`.
    import LessonComplete from '@site/src/components/LessonComplete';
 
    <LessonComplete
-       moduleId="rust-basic-module-2"
-       lessonId="1-if-else"
+       moduleId="rust-basic-module-3"
+       lessonId="1-funcoes"
    />
    ```
 
@@ -148,8 +192,8 @@ O nome do aluno é guardado em `lets-rust:student-name`.
    import ModuleCertificate from '@site/src/components/ModuleCertificate';
 
    <ModuleCertificate
-       moduleId="rust-basic-module-2"
-       moduleName="Módulo 02 — Controle de fluxo e coleções básicas"
+       moduleId="rust-basic-module-3"
+       moduleName="Módulo 03: Funções, métodos e pattern matching"
    />
    ```
 

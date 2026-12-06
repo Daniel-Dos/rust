@@ -8,14 +8,15 @@
 // `published` indica se o módulo já tem aulas disponíveis.
 export const MODULES = {
   'rust-basic-module-1': {
-    name: 'Módulo 01 — Introdução e fundamentos da linguagem Rust',
+    name: 'Módulo 01: Introdução e fundamentos da linguagem Rust',
     path: 'rust-basic/rust-module-1',
     published: true,
     syllabus: [
       'História e propósito do Rust',
+      'Características da linguagem',
       'Instalação com rustup, cargo e o primeiro projeto',
       'Estrutura básica de um programa',
-      'Variáveis, mutabilidade e constantes',
+      'Variáveis, mutabilidade, shadowing e constantes',
       'Tipos primitivos, tuplas e arrays',
       'Operadores',
     ],
@@ -54,29 +55,66 @@ export const MODULES = {
     ],
   },
   'rust-basic-module-2': {
-    name: 'Módulo 02 — Controle de fluxo e coleções básicas',
+    name: 'Módulo 02: Controle de fluxo, coleções e modelagem de dados',
     path: 'rust-basic/rust-module-2',
-    published: false,
-    syllabus: ['`if`/`else` e `match`', '`loop`, `while` e `for`', '`Vec` e `HashMap`'],
-    lab: 'Implementar um CRUD (Create, Read, Update e Delete) em memória usando `Vec` e `HashMap`.',
-    lessons: [],
+    published: true,
+    syllabus: [
+      '`if` como expressão, `loop`, `while` e `for`',
+      'Vetores (`Vec<T>`)',
+      'Mapas (`HashMap`)',
+      'Structs, métodos e organização de dados',
+      'Enums, `Option<T>`, `match` e `if let`',
+    ],
+    lab: 'CRUD de produtos em memória com `Vec` e `HashMap`, incluindo estoque e `enum Status`.',
+    lessons: [
+      {
+        id: '1-controle-fluxo',
+        slug: 'controle-fluxo',
+        title: 'Controle de fluxo',
+      },
+      {
+        id: '2-vetores',
+        slug: 'vetores',
+        title: 'Vetores (`Vec<T>`)',
+      },
+      {
+        id: '3-mapas',
+        slug: 'mapas',
+        title: 'Mapas (`HashMap`)',
+      },
+      {
+        id: '4-structs',
+        slug: 'structs',
+        title: 'Structs',
+      },
+      {
+        id: '5-enums-option',
+        slug: 'enums-option',
+        title: 'Enums e `Option`',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório: CRUD',
+      },
+    ],
   },
   'rust-basic-module-3': {
-    name: 'Módulo 03 — Funções, structs e enums',
+    name: 'Módulo 03: Funções, métodos e pattern matching',
     path: 'rust-basic/rust-module-3',
     published: false,
     syllabus: [
-      'Funções e múltiplos retornos',
-      'Métodos com `impl`',
-      'Enums e `Option`',
-      'Pattern matching',
-      'Boas práticas e design idiomático',
+      'Funções com parâmetros, retorno e escopo',
+      'Métodos com `impl`, `self`, `&self` e `&mut self`',
+      '`match` com guards e bindings',
+      '`if let` e `while let`',
+      'Design idiomático com tipos',
     ],
-    lab: 'Refatorar o CRUD usando `struct` e `enum`.',
+    lab: 'Refatorar o CRUD em funções e métodos, validando entradas com `match`.',
     lessons: [],
   },
   'rust-basic-module-4': {
-    name: 'Módulo 04 — Ownership, borrowing e lifetimes',
+    name: 'Módulo 04: Ownership, borrowing e lifetimes',
     path: 'rust-basic/rust-module-4',
     published: false,
     syllabus: [
@@ -90,7 +128,7 @@ export const MODULES = {
     lessons: [],
   },
   'rust-basic-module-5': {
-    name: 'Módulo 05 — Traits e generics',
+    name: 'Módulo 05: Traits e generics',
     path: 'rust-basic/rust-module-5',
     published: false,
     syllabus: [
@@ -104,7 +142,7 @@ export const MODULES = {
     lessons: [],
   },
   'rust-basic-module-6': {
-    name: 'Módulo 06 — Tratamento de erros',
+    name: 'Módulo 06: Tratamento de erros',
     path: 'rust-basic/rust-module-6',
     published: false,
     syllabus: [
@@ -118,7 +156,7 @@ export const MODULES = {
     lessons: [],
   },
   'rust-basic-module-7': {
-    name: 'Módulo 07 — Coleções e iteradores',
+    name: 'Módulo 07: Coleções e iteradores',
     path: 'rust-basic/rust-module-7',
     published: false,
     syllabus: [
@@ -131,7 +169,7 @@ export const MODULES = {
     lessons: [],
   },
   'rust-basic-module-8': {
-    name: 'Módulo 08 — Módulos, crates e Cargo',
+    name: 'Módulo 08: Módulos, crates e Cargo',
     path: 'rust-basic/rust-module-8',
     published: false,
     syllabus: [
@@ -144,7 +182,7 @@ export const MODULES = {
     lessons: [],
   },
   'rust-basic-module-9': {
-    name: 'Módulo 09 — Testes e qualidade de código',
+    name: 'Módulo 09: Testes e qualidade de código',
     path: 'rust-basic/rust-module-9',
     published: false,
     syllabus: [
@@ -158,7 +196,7 @@ export const MODULES = {
     lessons: [],
   },
   'rust-basic-module-10': {
-    name: 'Módulo 10 — Web, async e deploy',
+    name: 'Módulo 10: Web, async e deploy',
     path: 'rust-basic/rust-module-10',
     published: false,
     syllabus: [

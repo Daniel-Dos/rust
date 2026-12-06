@@ -12,7 +12,7 @@ cada módulo. Este é o certificado final do **Curso Básico de Rust**.
 
 Ele é liberado quando todos os 10 módulos estiverem publicados e concluídos. O
 PDF inclui uma capa com o seu nome e a data de conclusão, seguida do conteúdo
-programático completo — a ementa de cada módulo e seu laboratório.
+programático completo: a ementa de cada módulo e seu laboratório.
 
 <CourseCertificate
     courseId="rust-basic"

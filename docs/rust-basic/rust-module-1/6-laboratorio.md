@@ -9,7 +9,10 @@ import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonComplete from '@site/src/components/LessonComplete';
 import LessonFigure from '@site/src/components/LessonFigure';
 
-# Laboratório — primeiros passos em Rust
+# Laboratório: primeiros passos em Rust
+
+**Objetivo:** praticar variáveis, mutabilidade, tipos, tuplas e arrays em um
+projeto Cargo real.
 
 Neste laboratório você vai criar um projeto do zero, praticar variáveis e tipos
 e resolver um pequeno desafio.
@@ -44,7 +47,7 @@ pode ser editado e executado diretamente no Rust Playground.
 
 ## Exercícios
 
-<Tabs groupId="laboratorio-modulo-1" defaultValue="passo-1">
+<Tabs className="lab-tabs" groupId="laboratorio-modulo-1" defaultValue="passo-1">
   <TabItem value="passo-1" label="1 · Hello world" default>
 
   Substitua o conteúdo de `src/main.rs` por:
@@ -76,6 +79,16 @@ pode ser editado e executado diretamente no Rust Playground.
   2. Crie uma constante com o nome do curso e imprima-a.
   3. Explique, em um comentário, a diferença entre `let`, `let mut` e `const`.
 
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
+
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/variaveis-solucao.rs"
+      allowExecute={true}
+      allowEdit={true} />
+
+  </details>
+
   </TabItem>
   <TabItem value="passo-3" label="3 · Shadowing">
 
@@ -86,6 +99,19 @@ pode ser editado e executado diretamente no Rust Playground.
       src="code/mod1/lab/shadowing.rs"
       allowExecute={true}
       allowEdit={true} />
+
+  O `parse()` devolve um `Result`, que você vai estudar no Módulo 06. Aqui,
+  `unwrap()` extrai o número e encerra o programa se o texto não for numérico.
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
+
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/shadowing-solucao.rs"
+      allowExecute={true}
+      allowEdit={true} />
+
+  </details>
 
   </TabItem>
   <TabItem value="passo-4" label="4 · Tipos">
@@ -98,6 +124,16 @@ pode ser editado e executado diretamente no Rust Playground.
       allowExecute={true}
       allowEdit={true} />
 
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
+
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/tipos-solucao.rs"
+      allowExecute={true}
+      allowEdit={true} />
+
+  </details>
+
   </TabItem>
   <TabItem value="passo-5" label="5 · Tuplas">
 
@@ -109,29 +145,51 @@ pode ser editado e executado diretamente no Rust Playground.
       allowExecute={true}
       allowEdit={true} />
 
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
+
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/tuplas-solucao.rs"
+      allowExecute={true}
+      allowEdit={true} />
+
+  </details>
+
   </TabItem>
   <TabItem value="desafio" label="Desafio">
 
-  Escolha **um** dos desafios abaixo e implemente no seu projeto:
+  Escolha **um** dos desafios abaixo e complete os TODOs no arquivo:
 
-  1. **Conversor de temperaturas** — converter Celsius para Fahrenheit (e vice-versa).
-  2. **Calculadora de IMC** — ler peso e altura fixos e exibir a classificação.
-  3. **Tabuada formatada** — imprimir a tabuada de um número de 1 a 10.
+  1. **Conversor de temperaturas**: converter Celsius para Fahrenheit e
+     Fahrenheit para Celsius.
+  2. **Calculadora de IMC**: usar peso e altura fixos e exibir o IMC.
+  3. **Tabuada formatada**: imprimir a tabuada de um número de 1 a 10.
 
-  Referência para o desafio:
+  O desafio 3 usa `for`, que será detalhado no Módulo 02. Tente mesmo assim.
 
   <InteractiveCodeSnippet
       src="code/mod1/lab/desafio.rs"
       allowExecute={true}
       allowEdit={true} />
 
+  <details>
+  <summary>Soluções de referência (tente antes de abrir)</summary>
+
+  <InteractiveCodeSnippet
+      src="code/mod1/lab/desafio-solucao.rs"
+      allowExecute={true}
+      allowEdit={true} />
+
+  </details>
+
   </TabItem>
 </Tabs>
 
-## Checklist de entrega
+## Critérios de aceite
 
 - [ ] O projeto compila sem erros (`cargo build`).
-- [ ] `cargo run` executa e mostra a saída esperada.
+- [ ] `cargo run` executa e mostra a saída esperada em cada exercício.
+- [ ] As cinco práticas estão concluídas e o desafio escolhido não deixou `TODO` pendente.
 - [ ] `cargo fmt` foi executado.
 - [ ] `cargo clippy` não aponta erros (avisos são aceitáveis).
 - [ ] O código está comentado e legível.

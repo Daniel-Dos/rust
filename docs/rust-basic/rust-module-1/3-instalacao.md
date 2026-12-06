@@ -8,8 +8,9 @@ import LessonFigure from '@site/src/components/LessonFigure';
 
 # Instalação e primeiro projeto
 
-Neste tópico você vai instalar o Rust, conhecer as ferramentas do ecossistema e
-criar seu primeiro projeto com o `cargo`.
+**Objetivo:** deixar o Rust instalado, criar um projeto com `cargo` e executá-lo.
+
+Neste tópico você instala o Rust e conhece as ferramentas do ecossistema.
 
 ## Instalando com rustup
 
@@ -24,14 +25,19 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ### Windows
 
-Baixe e execute o instalador em [rustup.rs](https://rustup.rs/). No Windows, o rustup pode
-instalar as ferramentas de build do Visual Studio automaticamente.
+Baixe e execute o instalador em [rustup.rs](https://rustup.rs/). No Windows,
+instale também as **Build Tools do Visual Studio** (o compilador C++ da
+Microsoft), que fornecem o linker usado pelo Rust. O `rustup` avisa se elas
+estiverem faltando.
 
-Após a instalação, reinicie o terminal ou execute:
+Após a instalação, no Linux e no macOS, reinicie o terminal ou execute:
 
 ```bash showLineNumbers
 source "$HOME/.cargo/env"
 ```
+
+No Windows, basta abrir um terminal novo: o instalador ajusta o `PATH`
+automaticamente.
 
 ## Verificando a instalação
 
@@ -48,9 +54,9 @@ este curso basta que seja recente.
 
 O rustup trabalha com canais:
 
-- `stable` — versão estável, recomendada para o curso.
-- `beta` — prévia da próxima estável.
-- `nightly` — recursos experimentais.
+- `stable`: versão estável, recomendada para o curso.
+- `beta`: prévia da próxima estável.
+- `nightly`: recursos experimentais.
 
 Comandos úteis:
 
@@ -59,6 +65,9 @@ rustup update              # atualiza as toolchains
 rustup component add clippy rustfmt rust-analyzer
 rustup show                # mostra a toolchain ativa
 ```
+
+O `clippy` e o `rustfmt` já vêm na instalação padrão. Rode o `component add` para
+garantir que eles e o `rust-analyzer` estejam presentes.
 
 ## Criando o primeiro projeto
 
@@ -140,7 +149,7 @@ Você pode usar o editor que preferir. Duas opções com bom suporte a Rust:
 ### RustRover (JetBrains)
 
 IDE completa e específica para Rust, com integração ao Cargo, Clippy, rustfmt,
-depurador e executor de testes. É **gratuita para uso não comercial** — o que
+depurador e executor de testes. É **gratuita para uso não comercial**, o que
 inclui estudos e projetos pessoais. Para uso comercial, é necessária uma
 assinatura.
 

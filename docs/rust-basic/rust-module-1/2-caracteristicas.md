@@ -8,16 +8,17 @@ import LessonFigure from '@site/src/components/LessonFigure';
 
 # Características da linguagem
 
+**Objetivo:** reconhecer o que o Rust oferece e o que isso muda na prática.
+
 Rust combina controle de baixo nível com garantias de alto nível. Neste tópico
-veremos as características que definem a linguagem e o que elas significam na
-prática.
+veremos as características que definem a linguagem.
 
 ## Segurança de memória sem garbage collector
 
 <LessonFigure
     name="seguranca"
     alt="Ferris segurando um escudo contra setas com os rótulos Null Pointer e Segfault."
-    caption="Segurança de memória: o compilador barra null pointers e segfaults antes da execução."
+    caption="Segurança de memória: o compilador barra erros de C/C++ antes da execução."
     align="right"
 />
 
@@ -67,21 +68,22 @@ Em Rust, criar threads é simples, mas o mais importante é o que o compilador
 verifica **antes** de o programa rodar. Dois traits definem o que pode ser usado
 entre threads:
 
-- **`Send`** — o valor pode ser **transferido** para outra thread.
-- **`Sync`** — uma referência ao valor pode ser **compartilhada** entre threads.
+- **`Send`**: o valor pode ser **transferido** para outra thread.
+- **`Sync`**: uma referência ao valor pode ser **compartilhada** entre threads.
 
 Se um tipo não implementa o trait necessário, o código não compila. É por isso
-que condições de corrida de dados (data races) são barradas em tempo de
+que condições de corrida de dados (*data races*) são barradas em tempo de
 compilação, e não descobertas em produção.
 
 No exemplo abaixo, `thread::spawn` cria uma nova thread e executa a closure
-nela. O `move` transfere a posse de `mensagem` para a thread nova — sem ele, o
+nela. O `move` transfere a posse de `mensagem` para a thread nova. Sem ele, o
 compilador não permitiria que a closure usasse um valor que pertence ao `main`.
 Já `join()` espera a thread terminar. Como `join()` retorna um `Result`,
-`unwrap()` apenas propaga o erro caso a thread tenha entrado em pânico.
+`unwrap()` faz o programa principal entrar em pânico se a thread tiver falhado.
+Aqui ele serve apenas para manter o exemplo curto.
 
-:::info[Amostra visual — não precisa decorar]
-O exemplo abaixo usa `thread`, closures, `move` e `unwrap()` — assuntos que
+:::info[Amostra visual: não precisa decorar]
+O exemplo abaixo usa `thread`, closures, `move` e `unwrap()`, assuntos que
 aparecem mais adiante no curso. Aqui ele serve apenas para mostrar, na prática,
 como o compilador verifica a segurança entre threads antes da execução.
 :::
@@ -118,14 +120,14 @@ adotar Rust aos poucos, substituindo partes críticas de sistemas existentes.
 
 ## Ecossistema
 
-O [crates.io](https://crates.io/) concentra milhares de bibliotecas. Algumas das
-mais usadas:
+O [crates.io](https://crates.io/) concentra dezenas de milhares de bibliotecas.
+Algumas das mais usadas:
 
-- `serde` — serialização e desserialização.
-- `tokio` — runtime assíncrono.
-- `axum` — framework web.
-- `sqlx` — acesso a banco de dados assíncrono.
-- `clap` — construção de CLIs.
+- `serde`: serialização e desserialização.
+- `tokio`: runtime assíncrono.
+- `axum`: framework web.
+- `sqlx`: acesso a banco de dados assíncrono.
+- `clap`: construção de CLIs.
 
 ## Curva de aprendizado
 

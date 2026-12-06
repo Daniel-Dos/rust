@@ -74,13 +74,14 @@ certificado do módulo em PDF, com a data de conclusão.
 
 <ModuleCertificate
     moduleId="rust-basic-module-1"
-    moduleName="Módulo 01 — Introdução e fundamentos da linguagem Rust"
+    moduleName="Módulo 01: Introdução e fundamentos da linguagem Rust"
 />
 
 ## Próximo módulo
 
-No **Módulo 02 — Controle de fluxo e coleções básicas**, você vai aprender
-`if`/`else`, `match`, laços, `Vec` e `HashMap`, e começar a construir um CRUD em
-memória.
+No **Módulo 02: Controle de fluxo, coleções e modelagem de dados**, você vai
+aprender `if`, `match`, laços, `Vec`, `HashMap`, structs e enums, e vai
+construir um CRUD de produtos em memória. Siga para o
+[módulo 02](../rust-module-2/index.md).
 
 Continue praticando e bem-vindo ao mundo do Rust! 🦀

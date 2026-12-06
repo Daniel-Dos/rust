@@ -5,7 +5,7 @@ sidebar_label: Desafio final
 
 # Desafio final
 
-Ao longo do curso você construiu, módulo a módulo, um CRUD em memória — e
+Ao longo do curso você construiu, módulo a módulo, um CRUD em memória e
 depois o transformou em um serviço com persistência e deploy.
 
 O desafio final é evoluir esse projeto para uma aplicação completa:

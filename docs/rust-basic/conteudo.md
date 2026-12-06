@@ -5,12 +5,13 @@ sidebar_label: Conteúdo programático
 
 # Conteúdo programático
 
-## Módulo 01 – Introdução e fundamentos da linguagem
+## Módulo 01: Introdução e fundamentos da linguagem Rust
 
 - História e propósito do Rust
+- Características da linguagem
 - Instalação com `rustup`, `cargo` e o primeiro projeto
 - Estrutura básica de um programa
-- Variáveis, mutabilidade e constantes
+- Variáveis, mutabilidade, shadowing e constantes
 - Tipos primitivos, tuplas e arrays
 - Operadores
 
@@ -20,34 +21,36 @@ Hello world, manipulação de variáveis, tipos, tuplas e arrays com `cargo run`
 
 ---
 
-## Módulo 02 – Controle de fluxo e coleções básicas
+## Módulo 02: Controle de fluxo, coleções e modelagem de dados
 
-- `if`/`else` e `match`
-- `loop`, `while` e `for`
-- `Vec` e `HashMap`
-
-### 📌 Laboratório
-
-Implementar um CRUD (Create, Read, Update e Delete) em memória usando `Vec` e
-`HashMap`.
-
----
-
-## Módulo 03 – Funções, structs e enums
-
-- Funções e múltiplos retornos
-- Métodos com `impl`
-- Enums e `Option`
-- Pattern matching
-- Boas práticas e design idiomático
+- `if` como expressão, `loop`, `while` e `for`
+- Vetores (`Vec<T>`)
+- Mapas (`HashMap`)
+- Structs, métodos e organização de dados
+- Enums, `Option<T>`, `match` e `if let`
 
 ### 📌 Laboratório
 
-Refatorar o CRUD usando `struct` e `enum`.
+CRUD de produtos em memória com `Vec` e `HashMap`, incluindo estoque e
+`enum Status`.
 
 ---
 
-## Módulo 04 – Ownership, borrowing e lifetimes
+## Módulo 03: Funções, métodos e pattern matching
+
+- Funções com parâmetros, retorno e escopo
+- Métodos com `impl`, `self`, `&self` e `&mut self`
+- `match` com guards e bindings
+- `if let` e `while let`
+- Design idiomático com tipos
+
+### 📌 Laboratório
+
+Refatorar o CRUD em funções e métodos, validando entradas com `match`.
+
+---
+
+## Módulo 04: Ownership, borrowing e lifetimes
 
 - O modelo de memória do Rust
 - Ownership e `move`
@@ -61,7 +64,7 @@ Exercícios de empréstimo, referências e slices.
 
 ---
 
-## Módulo 05 – Traits e generics
+## Módulo 05: Traits e generics
 
 - Traits
 - Implementações padrão
@@ -75,7 +78,7 @@ Criar um repositório genérico com traits.
 
 ---
 
-## Módulo 06 – Tratamento de erros
+## Módulo 06: Tratamento de erros
 
 - `panic!` e `Result`
 - O operador `?`
@@ -89,7 +92,7 @@ Criar funções com tratamento de erros e logging estruturado.
 
 ---
 
-## Módulo 07 – Coleções e iteradores
+## Módulo 07: Coleções e iteradores
 
 - `Vec`, `HashMap`, `HashSet` e `BTreeMap`
 - Closures
@@ -102,7 +105,7 @@ Construir um pipeline de processamento de dados com `Iterator`.
 
 ---
 
-## Módulo 08 – Módulos, crates e Cargo
+## Módulo 08: Módulos, crates e Cargo
 
 - `mod` e visibilidade com `pub`
 - Organização de projetos (`bin` e `lib`)
@@ -115,7 +118,7 @@ Organizar o projeto CRUD em múltiplos módulos e um workspace.
 
 ---
 
-## Módulo 09 – Testes e qualidade de código
+## Módulo 09: Testes e qualidade de código
 
 - Testes unitários
 - Testes de integração
@@ -129,7 +132,7 @@ Criar testes unitários e de integração para o CRUD.
 
 ---
 
-## Módulo 10 – Web, async e deploy
+## Módulo 10: Web, async e deploy
 
 - HTTP com `axum`
 - JSON, status codes e validação

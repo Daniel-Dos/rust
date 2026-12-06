@@ -8,8 +8,8 @@ import LessonComplete from '@site/src/components/LessonComplete';
 
 # Variáveis, constantes e tipos primitivos
 
-Neste tópico você aprende como o Rust trata dados: imutabilidade por padrão,
-sombra (shadowing), constantes e os tipos primitivos da linguagem.
+**Objetivo:** declarar e alterar dados em Rust, escolher o tipo certo e entender
+por que a linguagem começa imutável.
 
 ## Variáveis e mutabilidade
 
@@ -54,10 +54,13 @@ A diferença em relação a `mut`:
     allowExecute={true}
     allowEdit={true} />
 
-- `const NOME: Tipo = valor;` — avaliada em tempo de compilação, sem endereço
-  fixo.
-- `static NOME: Tipo = valor;` — tem endereço fixo e vive por todo o programa.
+- `const NOME: Tipo = valor;`: avaliada em tempo de compilação e embutida no
+  código onde é usada, sem endereço fixo.
+- `static NOME: Tipo = valor;`: tem endereço fixo e vive por todo o programa.
 - O tipo **é obrigatório** em constantes e estáticos.
+
+`static mut` permite alterar o valor global, mas exige `unsafe`. Como o curso
+evita `unsafe` por enquanto, prefira `const` sempre que possível.
 
 :::tip[Convenção]
 Constantes e estáticos usam `SCREAMING_SNAKE_CASE`, como `LIMITE_MAXIMO`.
@@ -78,15 +81,17 @@ Constantes e estáticos usam `SCREAMING_SNAKE_CASE`, como `LIMITE_MAXIMO`.
 | `i16` / `u16` | -32.768 a 32.767 / 0 a 65.535 |
 | `i32` / `u32` | ±2,1 bilhões / 0 a 4,2 bilhões |
 | `i64` / `u64` | ±9,2 quintilhões / 0 a 18,4 quintilhões |
-| `i128` / `u128` | faixas muito grandes |
+| `i128` / `u128` | cerca de ±1,7 × 10³⁸ / 0 a 3,4 × 10³⁸ |
 | `isize` / `usize` | dependem da arquitetura (32/64 bits) |
 
 O padrão para inteiros é `i32`. `usize` é usado em índices e tamanhos.
 
 ### Overflow
 
-Em modo **debug**, um overflow provoca `panic`. Em modo **release**, o valor
-dá a volta (*wrap*), a menos que você use operações explícitas:
+Em modo **debug**, um overflow provoca `panic`. Em modo **release**, o valor dá
+a volta (*wrap*) por padrão, pois as verificações de overflow são desligadas para
+ganhar desempenho. Quando você precisa de um comportamento explícito, use os
+métodos da biblioteca padrão:
 
 ```rust showLineNumbers
 fn main() {
@@ -96,21 +101,26 @@ fn main() {
 }
 ```
 
+`wrapping_add` devolve o resultado depois da volta; `checked_add` devolve
+`None` quando o valor não cabe no tipo. Use a versão que expressa a sua
+intenção.
+
 ### Ponto flutuante
 
-- `f32` — precisão simples.
-- `f64` — precisão dupla (padrão).
+- `f32`: precisão simples.
+- `f64`: precisão dupla (padrão).
 
 ### `bool` e `char`
 
-- `bool` — `true` ou `false`.
-- `char` — um caractere Unicode, delimitado por aspas simples (`'R'`), ocupa
+- `bool`: `true` ou `false`.
+- `char`: um caractere Unicode, delimitado por aspas simples (`'R'`), ocupa
   4 bytes.
 
 ### `&str` e `String`
 
-- `&str` — empréstimo de texto, geralmente literais e slices.
-- `String` — texto alocado no heap e mutável.
+- `&str`: empréstimo de texto, geralmente literais e slices.
+- `String`: texto alocado no heap, que pode crescer e ser alterado.
+  `String::from("Olá")` cria uma `String` a partir de um literal.
 
 A diferença fica clara no módulo 04, quando estudarmos ownership. Por enquanto,
 basta saber que literais como `"Olá"` são `&str`.
@@ -125,7 +135,7 @@ basta saber que literais como `"Olá"` são `&str`.
 - **Tupla:** tamanho fixo, elementos de tipos diferentes, acesso por `.0`, `.1`.
 - **Array:** tamanho fixo, elementos do mesmo tipo, acesso por índice.
 
-Para coleções que crescem, usaremos `Vec` no módulo 07.
+Para coleções que crescem, usaremos `Vec` no Módulo 02.
 
 ## Operadores
 
@@ -153,17 +163,22 @@ Categorias principais:
 fn main() {
     let preco = 19.9;
     let quantidade = 3;
+    let total = preco * (quantidade as f64);
 
-    println!("Total: R$ {}", preco * quantidade as f64);
-    println!("Total formatado: R$ {:.2}", preco * quantidade as f64);
-    println!("Debug: {:?}", (preco, quantidade));
+    println!("Total: R$ {total:.2}");              // R$ 59.70
+    println!("Uma casa decimal: R$ {total:.1}");   // R$ 59.7
+    println!("Debug: {:?}", (preco, quantidade));  // (19.9, 3)
 }
 ```
 
-- `{}` — exibição padrão.
-- `{:?}` — formato de depuração (*debug*).
-- `{:.2}` — duas casas decimais.
-- `{nome}` — interpolação direta de variáveis.
+- `{}`: exibição padrão.
+- `{:?}`: formato de depuração (*debug*).
+- `{:.2}`: duas casas decimais.
+- `{nome}`: interpolação direta de variáveis.
+
+Os parênteses em `(quantidade as f64)` deixam claro que a conversão acontece
+antes da multiplicação. Sem eles o resultado seria o mesmo, porque `as` tem
+precedência maior que `*`, mas o código fica mais fácil de ler.
 
 ## Resumo
 

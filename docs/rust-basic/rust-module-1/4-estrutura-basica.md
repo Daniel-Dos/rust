@@ -8,6 +8,9 @@ import LessonComplete from '@site/src/components/LessonComplete';
 
 # Estrutura básica de um programa
 
+**Objetivo:** ler um programa Rust e reconhecer o papel de `fn main`, `println!`,
+ponto e vírgula e chaves.
+
 Um programa Rust começa na função `main`. A partir dela, o código é organizado
 em funções, módulos e crates.
 
@@ -32,12 +35,12 @@ em funções, módulos e crates.
 </div>
 </div>
 
-- **`fn main()`** — função de entrada, chamada quando o programa inicia.
-- **`println!`** — macro que imprime no terminal. O `!` diferencia uma macro de
+- **`fn main()`**: função de entrada, chamada quando o programa inicia.
+- **`println!`**: macro que imprime no terminal. O `!` diferencia uma macro de
   uma função comum.
-- **`;`** — termina instruções (*statements*). Expressões que retornam valor não
-  levam ponto e vírgula.
-- **`{}`** — delimita blocos e escopos.
+- **`;`**: termina instruções (*statements*). A última expressão de um bloco, que
+  vira o valor desse bloco, não leva ponto e vírgula.
+- **`{}`**: delimita blocos e escopos.
 
 ## A macro `println!`
 
@@ -55,12 +58,13 @@ fn main() {
 
 :::tip[Por que a versão é texto?]
 `1.100` sem aspas é um número de ponto flutuante (`f64`) e seria exibido como
-`1.1` — o zero à direita não existe em ponto flutuante. Por isso a versão fica
-como string: assim o texto `1.100` aparece exatamente como foi escrito.
+`1.1`. O zero à direita não existe em ponto flutuante, então a versão fica como
+string para que o texto `1.100` apareça exatamente como foi escrito.
 :::
 
-As chaves `{}` são espaços reservados. Você pode usar variáveis diretamente
-dentro delas (como em `{nome}`) ou passar argumentos posicionais.
+Dentro da string de formatação, `{}` é um espaço reservado. Você pode usar
+variáveis diretamente dentro das chaves (como em `{nome}`) ou passar argumentos
+posicionais.
 
 ## Comentários
 
@@ -88,10 +92,10 @@ edition = "2024"
 # dependências externas entram aqui
 ```
 
-- `name` — nome do pacote.
-- `version` — versão no formato semântico.
-- `edition` — edição da linguagem (`2024` é a usada neste curso).
-- `[dependencies]` — crates externas.
+- `name`: nome do pacote.
+- `version`: versão no formato semântico.
+- `edition`: edição da linguagem (`2024` é a usada neste curso).
+- `[dependencies]`: crates externas.
 
 ## `cargo run` por baixo dos panos
 

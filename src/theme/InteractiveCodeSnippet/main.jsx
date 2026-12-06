@@ -5,7 +5,7 @@ import Editor from 'react-simple-code-editor';
 
 // Use a MESMA instância de Prism que o Docusaurus usa nos code blocks.
 // O pacote `prismjs` exporta outra instância, onde a gramática de Rust não é
-// registrada — isso causava o erro "The language \"rust\" has no grammar."
+// registrada. Isso causava o erro "The language \"rust\" has no grammar."
 // nos editores interativos.
 import {Prism} from 'prism-react-renderer';
 import {useColorMode, usePrismTheme} from '@docusaurus/theme-common';
@@ -52,7 +52,7 @@ function themeToCss(theme, selector) {
 }
 
 // API oficial do Rust Playground. Executa apenas a biblioteca padrão e um
-// conjunto de crates populares — suficiente para os exemplos do curso.
+// conjunto de crates populares, suficiente para os exemplos do curso.
 const PLAYGROUND_URL = 'https://play.rust-lang.org/execute';
 const REQUEST_TIMEOUT_MS = 20000;
 

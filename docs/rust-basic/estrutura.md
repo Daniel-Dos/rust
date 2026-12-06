@@ -14,10 +14,10 @@ práticos em cada módulo.
 
 O conteúdo é dividido em três trilhas:
 
-- **Básico** — fundamentos da linguagem, ownership, erros, coleções, testes e
+- **Básico:** fundamentos da linguagem, ownership, erros, coleções, testes e
   uma primeira API.
-- **Intermediário** — tópicos de aprofundamento (em construção).
-- **Avançado** — arquitetura, performance e sistemas distribuídos (em
+- **Intermediário:** tópicos de aprofundamento (em construção).
+- **Avançado:** arquitetura, performance e sistemas distribuídos (em
   construção).
 
 Cada módulo da trilha básica segue o mesmo formato:
@@ -31,7 +31,7 @@ Cada módulo da trilha básica segue o mesmo formato:
 
 - Familiaridade com alguma linguagem de programação.
 - `rustup`, `cargo` e um editor de sua preferência instalados.
-- Vontade de aprender — o compilador do Rust é um ótimo professor.
+- Vontade de aprender: o compilador do Rust é um ótimo professor.
 
 ## Como acompanhar
 

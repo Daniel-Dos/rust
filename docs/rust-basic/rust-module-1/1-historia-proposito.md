@@ -7,9 +7,12 @@ import LessonComplete from '@site/src/components/LessonComplete';
 
 # História e propósito do Rust
 
+**Objetivo:** entender de onde o Rust veio e qual problema ele resolve, para que
+os próximos tópicos façam sentido.
+
 Rust nasceu de um problema bem concreto: como escrever software de sistemas
 rápido e seguro sem abrir mão de controle sobre a memória? A resposta da
-linguagem foi criar um modelo de propriedade (ownership) verificado em tempo de
+linguagem foi criar um modelo de propriedade (*ownership*) verificado em tempo de
 compilação.
 
 ## Linha do tempo
@@ -32,11 +35,13 @@ o programador a responsabilidade de evitar erros como:
 - vazamentos de memória;
 - condições de corrida entre threads.
 
-Já linguagens com *garbage collector* (Java, Go, C#) resolvem boa parte disso,
-mas cobram um preço em previsibilidade e, em alguns casos, performance.
+Já linguagens com coletor de lixo (*garbage collector*, o mecanismo que libera
+memória automaticamente), como Java, Go e C#, resolvem boa parte disso, mas
+cobram um preço em previsibilidade e, em alguns casos, performance.
 
 O Rust ocupa um meio-termo: **segurança de memória sem coletor de lixo**, com
-verificações feitas em tempo de compilação.
+verificações feitas em tempo de compilação. Se o programa compila, boa parte
+desses erros simplesmente não pode acontecer.
 
 :::tip[O compilador como professor]
 No começo, o compilador do Rust parece exigente. Com o tempo, você percebe que

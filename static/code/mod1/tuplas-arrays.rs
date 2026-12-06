@@ -1,6 +1,6 @@
 // Tuplas e arrays: duas formas de agrupar valores.
 //
-// - Tupla: tamanho fixo, tipos podem ser diferentes. Acesso por índice (`.0`).
+// - Tupla: tamanho fixo, tipos podem ser diferentes. Acesso por posição (`.0`, `.1`).
 // - Array: tamanho fixo, todos os elementos do mesmo tipo.
 
 fn main() {
@@ -20,10 +20,13 @@ fn main() {
     println!("Primeira nota: {}", notas[0]);
     println!("Quantidade de notas: {}", notas.len());
 
-    // O compilador impede acesso fora dos limites.
-    // println!("{}", notas[10]); // ERRO em tempo de compilação
+    // O acesso é verificado: com um índice fixo fora da faixa, o compilador
+    // já aponta o erro; com um índice calculado em tempo de execução, o
+    // programa entra em pânico em vez de ler memória indevida.
+    // println!("{}", notas[10]); // ERRO: index out of bounds
 
-    // Iterando sobre o array.
+    // Iterando sobre o array. O `for` será detalhado no Módulo 02;
+    // aqui ele apenas percorre os elementos.
     let mut soma = 0.0;
     for nota in notas {
         soma += nota;
