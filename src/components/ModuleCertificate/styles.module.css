@@ -13,12 +13,36 @@
 .header {
   display: flex;
   align-items: flex-start;
-  gap: 0.9rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
 }
 
-.icon {
-  font-size: 2rem;
-  line-height: 1;
+.headerText {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.illustration {
+  flex: 0 0 auto;
+  width: clamp(6rem, 16vw, 8.75rem);
+  height: auto;
+  margin-left: auto;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 12px;
+  background-color: #fffdf8;
+  box-shadow: 0 8px 20px rgba(43, 26, 22, 0.12);
+}
+
+[data-theme='dark'] .illustration {
+  border-color: var(--ifm-color-emphasis-300);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 576px) {
+  .illustration {
+    width: 7rem;
+    margin-left: 0;
+  }
 }
 
 .title {

@@ -18,6 +18,12 @@ import {
 const CERTIFICATES_KEY = 'lets-rust:certificates:v1';
 const STUDENT_NAME_KEY = 'lets-rust:student-name';
 
+const DIPLOMA_IMAGE =
+  require('@site/static/img/ferris/web/ferris-diploma.webp').default;
+
+const DIPLOMA_ALT =
+  'Ferris usando capelo e segurando um diploma de Rust com laço vermelho.';
+
 function loadCertificates() {
   try {
     const raw = window.localStorage.getItem(CERTIFICATES_KEY);
@@ -155,10 +161,7 @@ export default function ModuleCertificate({
   return (
     <div className={styles.card}>
       <div className={styles.header}>
-        <span className={styles.icon} aria-hidden="true">
-          🎓
-        </span>
-        <div>
+        <div className={styles.headerText}>
           <h3 className={styles.title}>{title}</h3>
           <p className={styles.subtitle}>
             {unlocked
@@ -166,6 +169,15 @@ export default function ModuleCertificate({
               : 'O certificado é liberado depois que você conclui todas as aulas do módulo.'}
           </p>
         </div>
+        <img
+          src={DIPLOMA_IMAGE}
+          alt={DIPLOMA_ALT}
+          className={styles.illustration}
+          width={700}
+          height={560}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
       {!unlocked && hasLessons && (
