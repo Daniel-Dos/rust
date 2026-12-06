@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap do projeto Let's Rust (GitHub Pages em /rust/)
+Sitemap: https://daniel-dos.github.io/rust/sitemap.xml
