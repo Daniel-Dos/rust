@@ -69,7 +69,8 @@
 }
 
 [data-theme='dark'] .badgeProgress {
-  color: var(--ifm-color-primary-lightest);
+  background-color: rgba(206, 66, 43, 0.28);
+  color: #ffffff;
 }
 
 .syllabus {
