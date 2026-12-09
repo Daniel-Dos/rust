@@ -87,28 +87,31 @@ mais um relatório heterogêneo.
 
 ## Módulo 06: Tratamento de erros
 
-- `panic!` e `Result`
-- O operador `?`
-- Erros customizados
-- `thiserror` e `anyhow`
-- Logging com `log` e `tracing`
+- `panic!`, `Result` e `Option`: quando abortar e quando retornar
+- O operador `?`, `From` e propagação de erros
+- Erros customizados com `Display`, `Error` e `source`
+- `thiserror` em bibliotecas e `anyhow` em aplicações
+- Logging estruturado com `log` e `tracing`
+- Erros em APIs: `Box<dyn Error>`, erro opaco e fronteiras de camada
 
 ### 📌 Laboratório
 
-Criar funções com tratamento de erros e logging estruturado.
+CRUD falível com erros tipados, contexto e logging estruturado.
 
 ---
 
 ## Módulo 07: Coleções e iteradores
 
-- `Vec`, `HashMap`, `HashSet` e `BTreeMap`
-- Closures
-- Iteradores e adaptadores
-- `collect` e consumo de iteradores
+- `Vec` e slices: operações avançadas
+- `HashMap`, `HashSet`, `BTreeMap` e `BTreeSet`: escolha e operações
+- Closures, captura e `move`
+- `Iterator`, adaptadores e laziness
+- Consumo com `collect`, `fold`, `sum` e `partition`
+- Iteradores customizados, `impl Iterator` e `IntoIterator`
 
 ### 📌 Laboratório
 
-Construir um pipeline de processamento de dados com `Iterator`.
+Pipeline de pedidos com coleções, closures e iteradores.
 
 ---
 

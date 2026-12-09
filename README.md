@@ -69,6 +69,27 @@ usa **Rust 1.100** com **edition 2024**.
 - Laboratório: repositório genérico com traits, com dispatch estático e trait
   objects, mais um relatório heterogêneo com `Box<dyn Resumo>`
 
+### Módulo 06: Tratamento de erros
+
+- `panic!`, `Result` e `Option`: falha recuperável, ausência e bug
+- `?`, `From` e propagação de erros, incluindo `?` em `Option` e no `main`
+- Erros customizados com `Display`, `Error`, `source` e `From`
+- `thiserror` em bibliotecas e `anyhow` em aplicações
+- Logging estruturado com `log` e `tracing`, spans e campos
+- Erros em APIs: `Box<dyn Error>`, erro opaco e fronteiras de camada
+- Laboratório: CRUD falível com erros tipados, contexto e logging
+
+### Módulo 07: Coleções e iteradores
+
+- `Vec` e slices além do básico: capacidade, `split_at`, `chunks`, `windows`,
+  ordenação e busca binária
+- `HashSet`, `BTreeMap` e `BTreeSet`, com escolha de estrutura
+- Closures, captura, `move` e os traits `Fn`, `FnMut` e `FnOnce`
+- `Iterator`, laziness, adaptadores e `IntoIterator`
+- Consumo com `collect`, `fold`, `sum`, `any`, `partition` e `Result`
+- Iteradores customizados, `impl Iterator` e `IntoIterator`
+- Laboratório: pipeline de pedidos com coleções, closures e iteradores
+
 ## Recursos
 
 - **Trilhas** básica, intermediária e avançada no mesmo site.
@@ -87,7 +108,7 @@ usa **Rust 1.100** com **edition 2024**.
 
 | Trilha | Status |
 | --- | --- |
-| Básico | Módulos 01 a 05 completos; módulos 06 a 10 em produção |
+| Básico | Módulos 01 a 07 completos; módulos 08 a 10 em construção |
 | Intermediário | Em construção |
 | Avançado | Em construção |
 
@@ -96,7 +117,7 @@ usa **Rust 1.100** com **edition 2024**.
 ```text
 .
 ├── docs/
-│   ├── rust-basic/          # trilha básica (módulos 01 a 05 publicados)
+│   ├── rust-basic/          # trilha básica (módulos 01 a 07 publicados)
 │   ├── rust-middle/         # trilha intermediária (em construção)
 │   └── rust-advanced/       # trilha avançada (em construção)
 ├── src/

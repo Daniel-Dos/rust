@@ -1,0 +1,121 @@
+.figure {
+  margin: 1.5rem auto;
+}
+
+.full {
+  max-width: 720px;
+}
+
+.medium {
+  max-width: 620px;
+}
+
+.small {
+  max-width: 420px;
+}
+
+.floatRight {
+  float: right;
+  max-width: 380px;
+  margin: 0.25rem 0 1rem 1.75rem;
+}
+
+.floatLeft {
+  float: left;
+  max-width: 380px;
+  margin: 0.25rem 1.75rem 1rem 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg text {
+  font-family: var(--ifm-font-family-base);
+}
+
+.box {
+  fill: var(--iterator-box-bg);
+  stroke: var(--iterator-box-stroke);
+  stroke-width: 1.5;
+}
+
+.lazyPanel {
+  fill: var(--ifm-background-surface-color);
+  stroke: var(--ifm-color-emphasis-300);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.value {
+  fill: var(--ifm-font-color-base);
+  font-size: 13px;
+}
+
+.note {
+  fill: var(--ifm-color-emphasis-700);
+  font-size: 12.5px;
+}
+
+.mutedText {
+  fill: var(--ifm-color-emphasis-600);
+  font-size: 12.5px;
+}
+
+.arrow {
+  stroke: var(--ifm-color-emphasis-600);
+  stroke-width: 1.7;
+  fill: none;
+}
+
+.arrowHead {
+  fill: var(--ifm-color-emphasis-600);
+}
+
+.ok {
+  stroke: var(--iterator-ok);
+}
+
+.accent {
+  stroke: var(--ifm-color-primary);
+}
+
+.caption {
+  margin-top: 0.55rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+:root {
+  --iterator-ok: #18794e;
+  --iterator-box-bg: #f6f7f9;
+  --iterator-box-stroke: #c9ccd1;
+}
+
+[data-theme='dark'] {
+  --iterator-ok: #4ac26b;
+  --iterator-box-bg: #242526;
+  --iterator-box-stroke: #4b4f55;
+}
+
+@media (max-width: 576px) {
+  .figure,
+  .full,
+  .medium,
+  .small {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .floatRight,
+  .floatLeft {
+    float: none;
+    max-width: 100%;
+    margin: 1.5rem auto;
+  }
+}
