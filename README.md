@@ -57,6 +57,18 @@ usa **Rust 1.100** com **edition 2024**.
 - Laboratório: refatoração do CRUD para uma API com empréstimos, slices e as
   structs com referência `Vitrine<'a>` e `Relatorio<'a>`
 
+### Módulo 05: Traits e generics
+
+- Generics em funções, structs e enums, com monomorphization
+- Traits, métodos default, `Self` e a diferença para interfaces
+- Trait bounds, `where` e `impl Trait` em argumentos e no retorno
+- Traits da biblioteca padrão, `From`/`Into` e a orphan rule
+- Trait objects, `&dyn`/`Box<dyn>`, vtables e dyn compatibility
+- Associated types, supertraits, impl condicional e o guia de decisão entre
+  generics, `dyn` e enum
+- Laboratório: repositório genérico com traits, com dispatch estático e trait
+  objects, mais um relatório heterogêneo com `Box<dyn Resumo>`
+
 ## Recursos
 
 - **Trilhas** básica, intermediária e avançada no mesmo site.
@@ -75,7 +87,7 @@ usa **Rust 1.100** com **edition 2024**.
 
 | Trilha | Status |
 | --- | --- |
-| Básico | Módulos 01, 02, 03 e 04 completos; módulos 05 a 10 em produção |
+| Básico | Módulos 01 a 05 completos; módulos 06 a 10 em produção |
 | Intermediário | Em construção |
 | Avançado | Em construção |
 
@@ -84,7 +96,7 @@ usa **Rust 1.100** com **edition 2024**.
 ```text
 .
 ├── docs/
-│   ├── rust-basic/          # trilha básica (módulos 01 a 04 publicados)
+│   ├── rust-basic/          # trilha básica (módulos 01 a 05 publicados)
 │   ├── rust-middle/         # trilha intermediária (em construção)
 │   └── rust-advanced/       # trilha avançada (em construção)
 ├── src/

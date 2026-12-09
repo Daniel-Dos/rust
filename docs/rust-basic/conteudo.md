@@ -71,15 +71,17 @@ guarda referência.
 
 ## Módulo 05: Traits e generics
 
-- Traits
-- Implementações padrão
-- Generics
-- Trait bounds
-- Trait objects (`dyn`)
+- Generics em funções, structs e enums, com monomorphization
+- Traits: contratos, métodos default e implementação
+- Trait bounds, `where` e `impl Trait`
+- Traits da biblioteca padrão e a orphan rule
+- Trait objects, dispatch dinâmico e dyn compatibility
+- Associated types, supertraits e quando escolher generics ou `dyn`
 
 ### 📌 Laboratório
 
-Criar um repositório genérico com traits.
+Criar um repositório genérico com traits, com dispatch estático e trait objects,
+mais um relatório heterogêneo.
 
 ---
 

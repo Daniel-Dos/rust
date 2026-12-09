@@ -204,16 +204,54 @@ export const MODULES = {
   'rust-basic-module-5': {
     name: 'Módulo 05: Traits e generics',
     path: 'rust-basic/rust-module-5',
-    published: false,
+    published: true,
     syllabus: [
-      'Traits',
-      'Implementações padrão',
-      'Generics',
-      'Trait bounds',
-      'Trait objects (`dyn`)',
+      'Generics em funções, structs e enums, com monomorphization',
+      'Traits: contratos, métodos default e implementação',
+      'Trait bounds, `where` e `impl Trait`',
+      'Traits da biblioteca padrão e a orphan rule',
+      'Trait objects, dispatch dinâmico e dyn compatibility',
+      'Associated types, supertraits e quando escolher generics ou `dyn`',
     ],
-    lab: 'Criar um repositório genérico com traits.',
-    lessons: [],
+    lab: 'Repositório genérico com traits, dispatch estático e trait objects, mais um relatório heterogêneo.',
+    lessons: [
+      {
+        id: '1-generics',
+        slug: 'generics',
+        title: 'Generics',
+      },
+      {
+        id: '2-traits',
+        slug: 'traits',
+        title: 'Traits',
+      },
+      {
+        id: '3-trait-bounds',
+        slug: 'trait-bounds',
+        title: 'Trait bounds e impl Trait',
+      },
+      {
+        id: '4-traits-std',
+        slug: 'traits-std',
+        title: 'Traits da biblioteca padrão',
+      },
+      {
+        id: '5-trait-objects',
+        slug: 'trait-objects',
+        title: 'Trait objects',
+      },
+      {
+        id: '6-arquitetura-traits',
+        slug: 'arquitetura-traits',
+        title: 'Arquitetura: generics, dyn e associated types',
+      },
+      {
+        id: '7-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-basic-module-6': {
     name: 'Módulo 06: Tratamento de erros',
