@@ -50,7 +50,7 @@ Rust não converte números, textos ou ponteiros em verdadeiro/falso. Em
 JavaScript, `if ("texto")` executa o bloco; em Python, `if []` não executa. Em
 Rust, os dois casos são erro de compilação:
 
-```rust
+```rust showLineNumbers
 fn main() {
     let nome = "Rust";
 
@@ -74,7 +74,7 @@ E toda variável tem **um único tipo**, decidido em tempo de compilação.
 
 Veja um caso em que os dois braços produzem texto, então `categoria` é `&str`:
 
-```rust
+```rust showLineNumbers
 fn main() {
     let idade = 20;
     let categoria = if idade >= 18 { "adulto" } else { "menor" };
@@ -86,7 +86,7 @@ O compilador olha os dois braços para descobrir o tipo do resultado. Se um
 devolve número e o outro devolve texto, não há um tipo único para `categoria`:
 
 :::danger[Braços incompatíveis]
-```rust
+```rust showLineNumbers
 fn main() {
     let idade = 20;
     let categoria = if idade >= 18 { 1 } else { "menor" };

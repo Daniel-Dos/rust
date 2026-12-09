@@ -1,7 +1,9 @@
 // Configuração dos módulos e trilhas do curso.
 //
-// `lessons` são as aulas que o aluno precisa marcar como concluídas antes de
-// liberar o certificado do módulo. O `slug` é usado para montar o link da aula
+// `lessons` são as aulas exibidas no progresso e no checklist do certificado.
+// Liste apenas as aulas de conteúdo e o laboratório: a página de conclusão não
+// entra na lista. `optional: true` marca uma aula que não bloqueia o
+// certificado, como o laboratório. O `slug` é usado para montar o link da aula
 // na lista de progresso do certificado.
 //
 // `syllabus` e `lab` alimentam a página e o PDF do certificado do curso.
@@ -51,6 +53,7 @@ export const MODULES = {
         id: '6-laboratorio',
         slug: 'laboratorio',
         title: 'Laboratório',
+        optional: true,
       },
     ],
   },
@@ -96,22 +99,55 @@ export const MODULES = {
         id: '6-laboratorio',
         slug: 'laboratorio',
         title: 'Laboratório: CRUD',
+        optional: true,
       },
     ],
   },
   'rust-basic-module-3': {
     name: 'Módulo 03: Funções, métodos e pattern matching',
     path: 'rust-basic/rust-module-3',
-    published: false,
+    published: true,
     syllabus: [
       'Funções com parâmetros, retorno e escopo',
-      'Métodos com `impl`, `self`, `&self` e `&mut self`',
-      '`match` com guards e bindings',
-      '`if let` e `while let`',
-      'Design idiomático com tipos',
+      'Métodos, funções associadas e os três receptores: `self`, `&self` e `&mut self`',
+      'Pattern matching com destructuring, guards, `|`, faixas e `@`',
+      '`if let`, `while let` e `let else`',
+      'Design idiomático com tipos: enums, newtypes e validação no construtor',
     ],
-    lab: 'Refatorar o CRUD em funções e métodos, validando entradas com `match`.',
-    lessons: [],
+    lab: 'Refatorar o CRUD em funções e métodos, validando entradas com `match` e `let else`.',
+    lessons: [
+      {
+        id: '1-funcoes',
+        slug: 'funcoes',
+        title: 'Funções',
+      },
+      {
+        id: '2-metodos',
+        slug: 'metodos',
+        title: 'Métodos e funções associadas',
+      },
+      {
+        id: '3-pattern-matching',
+        slug: 'pattern-matching',
+        title: 'Pattern matching',
+      },
+      {
+        id: '4-if-let-while-let',
+        slug: 'if-let-while-let',
+        title: '`if let`, `while let` e `let else`',
+      },
+      {
+        id: '5-design-tipos',
+        slug: 'design-tipos',
+        title: 'Design idiomático com tipos',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-basic-module-4': {
     name: 'Módulo 04: Ownership, borrowing e lifetimes',
@@ -248,7 +284,12 @@ export function getCourseModules(courseId) {
     return [];
   }
 
-  return course.modules.map(getModuleConfig).filter(Boolean);
+  return course.modules
+    .map((moduleId) => {
+      const config = getModuleConfig(moduleId);
+      return config ? {id: moduleId, ...config} : null;
+    })
+    .filter(Boolean);
 }
 
 export function buildLessonPath(moduleId, slug) {

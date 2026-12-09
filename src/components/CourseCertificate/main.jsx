@@ -207,6 +207,7 @@ export default function CourseCertificate({
             </div>
             <span className={baseStyles.count}>
               {progress.completedLessons}/{progress.totalLessons} aulas
+              obrigatórias
             </span>
           </div>
 
@@ -262,7 +263,8 @@ export default function CourseCertificate({
 
           <p className={baseStyles.hint}>
             O certificado final será liberado quando todos os{' '}
-            {courseModules.length} módulos forem publicados e concluídos.
+            {courseModules.length} módulos forem publicados e concluídos. Os
+            laboratórios são opcionais e não entram na contagem.
           </p>
         </div>
       )}

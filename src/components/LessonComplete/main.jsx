@@ -13,6 +13,9 @@ import {
 export default function LessonComplete({moduleId, lessonId}) {
   const [completed, setCompleted] = useState(false);
   const [progress, setProgress] = useState({completedCount: 0, total: 0});
+  const isOptional = getModuleLessons(moduleId).some(
+    (lesson) => lesson.id === lessonId && lesson.optional,
+  );
 
   useEffect(() => {
     const refresh = () => {
@@ -46,12 +49,22 @@ export default function LessonComplete({moduleId, lessonId}) {
     <section className={styles.box} aria-label="Progresso do módulo">
       <div className={styles.text}>
         <strong className={styles.heading}>
-          {completed ? 'Aula concluída 🦀' : 'Concluiu esta aula?'}
+          {isOptional
+            ? completed
+              ? 'Laboratório concluído 🦀'
+              : 'Laboratório opcional'
+            : completed
+              ? 'Aula concluída 🦀'
+              : 'Concluiu esta aula?'}
         </strong>
         <span className={styles.description}>
-          {completed
-            ? 'Bom trabalho! Continue para a próxima aula.'
-            : 'Marque a aula como concluída para acompanhar seu progresso no módulo.'}
+          {isOptional
+            ? completed
+              ? 'Bom trabalho! O laboratório é opcional e não conta para o certificado.'
+              : 'Marcar ajuda a acompanhar seus estudos, mas não é exigido para liberar o certificado.'
+            : completed
+              ? 'Bom trabalho! Continue para a próxima aula.'
+              : 'Marque a aula como concluída para acompanhar seu progresso no módulo.'}
         </span>
       </div>
 
@@ -62,11 +75,11 @@ export default function LessonComplete({moduleId, lessonId}) {
           aria-valuemin={0}
           aria-valuemax={progress.total}
           aria-valuenow={progress.completedCount}
-          aria-label="Aulas concluídas no módulo">
+          aria-label="Aulas obrigatórias concluídas no módulo">
           <div className={styles.fill} style={{width: `${percentage}%`}} />
         </div>
         <span className={styles.count}>
-          {progress.completedCount} de {progress.total} aulas
+          {progress.completedCount} de {progress.total} aulas obrigatórias
         </span>
       </div>
 

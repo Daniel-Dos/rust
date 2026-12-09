@@ -17,6 +17,11 @@ projeto Cargo real.
 Neste laboratório você vai criar um projeto do zero, praticar variáveis e tipos
 e resolver um pequeno desafio.
 
+:::info[Laboratório opcional]
+Este laboratório não é exigido para o certificado do módulo. Faça quando quiser
+praticar.
+:::
+
 ## Preparação
 
 <div className="row">

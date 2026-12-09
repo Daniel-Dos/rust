@@ -17,6 +17,11 @@ o CRUD de produtos nas versões `Vec` e `HashMap`.
 Cada aula tem uma prática curta aqui, e o desafio final fecha o módulo com
 estoque e status. Todos os exemplos podem ser editados e executados aqui mesmo.
 
+:::info[Laboratório opcional]
+Este laboratório não é exigido para o certificado do módulo. Faça quando quiser
+praticar.
+:::
+
 ## Preparação
 
 <div className="row">

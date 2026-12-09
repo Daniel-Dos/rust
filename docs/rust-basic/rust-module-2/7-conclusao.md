@@ -16,7 +16,8 @@ que decidem, repetem e modelam dados.
 - `loop` com `break` que devolve valor, `while`, `for` em intervalos e coleções.
 - `break` e `continue` com rótulos em laços aninhados.
 - `match` com padrões, `|`, faixas e o curinga `_`.
-- `Vec<T>`: `new`, `vec!`, `push`, `pop`, `.get()` e iteração com `&` e `&mut`.
+- `Vec<T>`: `new`, `vec!`, `push`, `pop`, `.get()`, iteração com `&` e `&mut`,
+  e `*` para alterar um valor emprestado.
 - `HashMap`: `insert`, `get`, `remove`, iteração e `entry().or_insert()`.
 - Structs, field init shorthand, struct update, métodos com `&self` e
   `&mut self`, e tuple structs.
@@ -91,7 +92,7 @@ ficou de fora. Isso protege o programa quando um enum ganha uma variante nova.
 ## Checklist do módulo
 
 - [ ] li as aulas 1 a 5 e executei os exemplos;
-- [ ] completei as cinco práticas do laboratório;
+- [ ] completei as cinco práticas do laboratório (opcional);
 - [ ] implementei o CRUD com `Vec<Produto>`;
 - [ ] implementei o CRUD com `HashMap<u32, Produto>`;
 - [ ] comparei as duas versões e sei justificar a escolha;
@@ -113,8 +114,9 @@ costuma apontar a linha e a correção.
 
 ## Certificado de conclusão
 
-Concluiu as aulas e o laboratório? Informe seu nome completo para gerar o
-certificado do módulo em PDF, com a data de conclusão.
+Concluiu as aulas obrigatórias? O laboratório é opcional e pode ser feito
+quando quiser. Informe seu nome completo para gerar o certificado do módulo em
+PDF, com a data de conclusão.
 
 <ModuleCertificate
     moduleId="rust-basic-module-2"

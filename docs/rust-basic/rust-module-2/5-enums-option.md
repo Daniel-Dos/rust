@@ -52,7 +52,7 @@ texto. Você só precisa nomear o que vai usar. O exemplo também usa
 `match &comando` para acessar os dados internos sem mover o enum.
 
 :::danger[`match` precisa cobrir todos os casos]
-```rust
+```rust showLineNumbers
 enum Status {
     Ativo,
     Inativo,
@@ -82,7 +82,7 @@ programa descobre em tempo de execução, com uma exceção.
 
 Em Rust, a ausência é explícita no tipo:
 
-```rust
+```rust showLineNumbers
 // Definição simplificada do `Option` da biblioteca padrão.
 enum Option<T> {
     Some(T), // existe um valor do tipo T
@@ -119,7 +119,7 @@ caixa e tratar os dois casos. O exemplo abaixo reúne as três ferramentas:
 :::
 
 :::danger[`unwrap()` entra em pânico]
-```rust
+```rust showLineNumbers
 fn main() {
     let numeros = vec![10, 20];
     let n = numeros.get(9).unwrap(); // pânico: called `Option::unwrap()` on a `None` value

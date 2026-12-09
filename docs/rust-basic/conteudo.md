@@ -38,15 +38,18 @@ CRUD de produtos em memória com `Vec` e `HashMap`, incluindo estoque e
 
 ## Módulo 03: Funções, métodos e pattern matching
 
-- Funções com parâmetros, retorno e escopo
-- Métodos com `impl`, `self`, `&self` e `&mut self`
-- `match` com guards e bindings
-- `if let` e `while let`
-- Design idiomático com tipos
+- Funções com parâmetros tipados, retorno, statements e expressões
+- Escopo, ordem de declaração e retorno antecipado
+- Métodos, funções associadas, `Self` e múltiplos blocos `impl`
+- Os três receptores: `self`, `&self` e `&mut self`
+- Pattern matching com destructuring, `|`, faixas `..=`, `_`, `..`, guards e `@`
+- `if let` com `else`, `while let` e `let else`
+- Design idiomático com tipos: enums, newtypes e validação no construtor
 
 ### 📌 Laboratório
 
-Refatorar o CRUD em funções e métodos, validando entradas com `match`.
+Refatorar o CRUD em funções e métodos, validando entradas com `match` e
+`let else`.
 
 ---
 

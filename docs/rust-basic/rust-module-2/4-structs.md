@@ -76,7 +76,7 @@ Em Java, um campo de objeto sem inicialização ganha o valor padrão do tipo
 só nasce quando **todos** os campos foram preenchidos.
 
 :::danger[Campo faltando]
-```rust
+```rust showLineNumbers
 struct Produto {
     id: u32,
     nome: String,
@@ -125,7 +125,7 @@ Três pontos importantes:
 Quando a variável tem o mesmo nome do campo, basta citá-la uma vez. O mesmo
 espírito de `this.nome = nome` em um construtor Java, mas sem a repetição:
 
-```rust
+```rust showLineNumbers
 struct Produto {
     nome: String,
     preco: f64,
@@ -149,7 +149,7 @@ motivo em detalhe; por enquanto, trate a variável como "entregue" à struct.
 
 Para criar uma instância parecida com outra, informe só o que muda e use `..`:
 
-```rust
+```rust showLineNumbers
 #[derive(Debug)]
 struct Produto {
     id: u32,
@@ -255,7 +255,7 @@ comportamentos. Você verá usos quando estudar traits.
 Quem vem de outras linguagens tenta declarar `nome: &str` na struct. O
 compilador recusa:
 
-```rust
+```rust showLineNumbers
 struct Produto {
     nome: &str, // erro: missing lifetime specifier
 }
@@ -265,7 +265,7 @@ Uma struct que guarda uma referência precisa declarar por quanto tempo essa
 referência é válida. São os *lifetimes*, que você estuda no Módulo 04. Por
 enquanto, use `String`: a struct é dona do texto e não depende de ninguém.
 
-```rust
+```rust showLineNumbers
 struct Produto {
     nome: String, // a struct é dona do nome
 }

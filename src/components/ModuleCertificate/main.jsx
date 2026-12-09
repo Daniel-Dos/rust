@@ -52,14 +52,15 @@ export default function ModuleCertificate({
 }) {
   const inputId = useId();
   const moduleLessons = getModuleLessons(moduleId);
+  const requiredLessons = moduleLessons.filter((lesson) => !lesson.optional);
 
   const [studentName, setStudentName] = useState('');
   const [completion, setCompletion] = useState(null);
   const [progress, setProgress] = useState({
     completed: [],
-    pending: moduleLessons,
+    pending: requiredLessons,
     completedCount: 0,
-    total: moduleLessons.length,
+    total: requiredLessons.length,
     isComplete: false,
   });
   const [isGenerating, setIsGenerating] = useState(false);
@@ -166,7 +167,7 @@ export default function ModuleCertificate({
           <p className={styles.subtitle}>
             {unlocked
               ? 'Informe seu nome completo para gerar o certificado em PDF com o nome do módulo e a data de conclusão.'
-              : 'O certificado é liberado depois que você conclui todas as aulas do módulo.'}
+              : 'O certificado é liberado depois que você conclui todas as aulas obrigatórias do módulo. O laboratório é opcional.'}
           </p>
         </div>
         <img
@@ -194,14 +195,14 @@ export default function ModuleCertificate({
               aria-valuemin={0}
               aria-valuemax={progress.total}
               aria-valuenow={progress.completedCount}
-              aria-label="Aulas concluídas no módulo">
+              aria-label="Aulas obrigatórias concluídas no módulo">
               <div
                 className={styles.fill}
                 style={{width: `${percentage}%`}}
               />
             </div>
             <span className={styles.count}>
-              {progress.completedCount}/{progress.total} aulas
+              {progress.completedCount}/{progress.total} aulas obrigatórias
             </span>
           </div>
 
@@ -226,6 +227,9 @@ export default function ModuleCertificate({
                   ) : (
                     <span>{lesson.title}</span>
                   )}
+                  {lesson.optional && (
+                    <span className={styles.optionalTag}>opcional</span>
+                  )}
                 </li>
               );
             })}
@@ -233,7 +237,8 @@ export default function ModuleCertificate({
 
           <p className={styles.hint}>
             Use o botão <strong>“Marcar aula como concluída”</strong> ao final de
-            cada aula. Seu progresso fica salvo apenas neste navegador.
+            cada aula obrigatória. O laboratório é opcional e não conta para o
+            certificado. Seu progresso fica salvo apenas neste navegador.
           </p>
         </div>
       )}

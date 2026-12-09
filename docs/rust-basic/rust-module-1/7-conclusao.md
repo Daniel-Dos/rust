@@ -69,8 +69,9 @@ a causa e frequentemente uma sugestão pronta.
 
 ## Certificado de conclusão
 
-Concluiu as aulas e o laboratório? Informe seu nome completo para gerar o
-certificado do módulo em PDF, com a data de conclusão.
+Concluiu as aulas obrigatórias? O laboratório é opcional e pode ser feito
+quando quiser. Informe seu nome completo para gerar o certificado do módulo em
+PDF, com a data de conclusão.
 
 <ModuleCertificate
     moduleId="rust-basic-module-1"

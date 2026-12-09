@@ -43,7 +43,7 @@ O compilador infere o tipo de um vetor pelos valores que entram nele. Se o vetor
 nunca recebe valor, não há de onde inferir:
 
 :::danger[Tipo não inferido]
-```rust
+```rust showLineNumbers
 fn main() {
     let v = Vec::new();
     println!("{}", v.len());
@@ -65,7 +65,7 @@ existem duas formas equivalentes:
 - `"Ana".to_string()`: a que você encontra com mais frequência em código de
   terceiros.
 
-```rust
+```rust showLineNumbers
 fn main() {
     let mut nomes: Vec<String> = Vec::new();
     nomes.push(String::from("Ana"));
@@ -125,10 +125,30 @@ vetor:
     allowExecute={true}
     allowEdit={true} />
 
-O `*` em `*preco *= 1.1` significa "o valor apontado por esta referência". Você
-vai ver esse operador sempre que precisar alterar algo através de `&mut`.
-Ownership é o tema do Módulo 04; por ora, guarde a regra: **`&` lê, `&mut`
-altera, sem `&` o laço leva o vetor**.
+### O que é o `*`?
+
+No laço com `&mut`, cada `preco` é uma **referência** (`&mut f64`), não o número.
+O `*` é o operador de **desreferência**: ele abre a referência e chega ao valor.
+
+```rust showLineNumbers
+let mut precos = vec![10.0, 20.0];
+for preco in &mut precos {
+    *preco *= 1.1; // altera o valor apontado, não a referência
+}
+```
+
+Guarde a relação entre os símbolos:
+
+| Escrita | O que faz |
+| --- | --- |
+| `&valor` | cria uma referência para leitura |
+| `&mut valor` | cria uma referência para alteração |
+| `*referencia` | acessa o valor por trás da referência |
+
+Você vai encontrar `*` sempre que precisar **alterar algo através de `&mut`**.
+O modelo completo de ownership e borrowing fica para o Módulo 04; por ora, a
+regra é: **`&` lê, `&mut` altera, `*` abre a referência para mexer no valor, e
+sem `&` o laço leva o vetor**.
 
 ### `let mut` e `&mut` não são a mesma coisa
 
@@ -151,7 +171,7 @@ O compilador impede que você altere o vetor enquanto alguém o está lendo. Um
 apontar para memória inválida:
 
 :::danger[Empréstimo conflitante]
-```rust
+```rust showLineNumbers
 fn main() {
     let mut numeros = vec![1, 2, 3];
 
@@ -190,7 +210,7 @@ problema, como uma semana de 7 dias ou uma matriz 3x3.
 O terceiro erro merece um exemplo, porque surpreende quem vem de linguagens com
 coleta de lixo:
 
-```rust
+```rust showLineNumbers
 fn main() {
     let nomes = vec![String::from("Ana")];
 

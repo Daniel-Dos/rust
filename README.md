@@ -35,17 +35,28 @@ usa **Rust 1.100** com **edition 2024**.
 - Laboratório: CRUD de produtos com `Vec` e com `HashMap`, mais um desafio de
   estoque e status
 
+### Módulo 03: Funções, métodos e pattern matching
+
+- Funções: parâmetros tipados, retorno, statements e expressões, escopo
+- Métodos, funções associadas, `Self` e os receptores `self`, `&self` e
+  `&mut self`
+- Pattern matching com destructuring, `|`, faixas, `_`, `..`, guards e `@`
+- `if let` com `else`, `while let` e `let else`
+- Design idiomático com tipos: enums, newtypes e validação no construtor
+- Laboratório: refatoração do CRUD em funções e métodos, com soluções
+  recolhidas
+
 ## Recursos
 
 - **Trilhas** básica, intermediária e avançada no mesmo site.
 - **Editor interativo** com destaque de sintaxe, numeração de linhas e execução
   de código via [Rust Playground](https://play.rust-lang.org/).
-- **Laboratórios** organizados em abas, com arquivos `.rs` carregados
+- **Laboratórios** opcionais, organizados em abas, com arquivos `.rs` carregados
   diretamente de `static/code/`, tarefas em `TODO` e soluções recolhidas.
 - **Certificado de conclusão em PDF** gerado no navegador, com nome do aluno,
   módulo e data de conclusão.
-- **Progresso das aulas** salvo localmente, liberando o certificado apenas
-  quando todas as aulas do módulo forem concluídas.
+- **Progresso das aulas** salvo localmente, liberando o certificado quando todas
+  as aulas obrigatórias do módulo forem concluídas. O laboratório é opcional.
 - Tema claro/escuro, layout responsivo e navegação por sidebar.
 - 100% estático: sem login, sem banco de dados e sem backend.
 
@@ -53,7 +64,7 @@ usa **Rust 1.100** com **edition 2024**.
 
 | Trilha | Status |
 | --- | --- |
-| Básico | Módulos 01 e 02 completos; módulos 03 a 10 em produção |
+| Básico | Módulos 01, 02 e 03 completos; módulos 04 a 10 em produção |
 | Intermediário | Em construção |
 | Avançado | Em construção |
 
@@ -62,7 +73,7 @@ usa **Rust 1.100** com **edition 2024**.
 ```text
 .
 ├── docs/
-│   ├── rust-basic/          # trilha básica (módulos 01 e 02 publicados)
+│   ├── rust-basic/          # trilha básica (módulos 01 a 03 publicados)
 │   ├── rust-middle/         # trilha intermediária (em construção)
 │   └── rust-advanced/       # trilha avançada (em construção)
 ├── src/
@@ -148,7 +159,7 @@ servidores:
 2. O progresso é salvo em `localStorage` na chave
    `lets-rust:progress:v1`.
 3. Na página de conclusão, o componente `ModuleCertificate` verifica se todas
-   as aulas do módulo foram marcadas.
+   as aulas obrigatórias do módulo foram marcadas. O laboratório é opcional.
 4. Se estiver tudo concluído, o aluno informa o nome e baixa um **PDF A4
    paisagem** gerado com [jsPDF](https://github.com/parallax/jsPDF).
 5. O certificado emitido fica salvo em `lets-rust:certificates:v1`, permitindo
@@ -162,15 +173,18 @@ O nome do aluno é guardado em `lets-rust:student-name`.
 
 ### Adicionar o certificado a um novo módulo
 
-1. Cadastre as aulas do módulo em `src/lib/modules.js`:
+1. Cadastre as aulas do módulo em `src/lib/modules.js`. Liste somente as aulas
+   de conteúdo e o laboratório (com `optional: true`); a página de conclusão não
+   entra em `lessons`:
 
    ```js
-   'rust-basic-module-3': {
-     name: 'Módulo 03: Funções, métodos e pattern matching',
-     path: 'rust-basic/rust-module-3',
+   'rust-basic-module-4': {
+     name: 'Módulo 04: Ownership, borrowing e lifetimes',
+     path: 'rust-basic/rust-module-4',
      lessons: [
-       {id: '1-funcoes', slug: 'funcoes', title: 'Funções'},
+       {id: '1-modelo-memoria', slug: 'modelo-memoria', title: 'O modelo de memória'},
        // ...
+       {id: '6-laboratorio', slug: 'laboratorio', title: 'Laboratório', optional: true},
      ],
    },
    ```
@@ -181,8 +195,8 @@ O nome do aluno é guardado em `lets-rust:student-name`.
    import LessonComplete from '@site/src/components/LessonComplete';
 
    <LessonComplete
-       moduleId="rust-basic-module-3"
-       lessonId="1-funcoes"
+       moduleId="rust-basic-module-4"
+       lessonId="1-modelo-memoria"
    />
    ```
 
@@ -192,8 +206,8 @@ O nome do aluno é guardado em `lets-rust:student-name`.
    import ModuleCertificate from '@site/src/components/ModuleCertificate';
 
    <ModuleCertificate
-       moduleId="rust-basic-module-3"
-       moduleName="Módulo 03: Funções, métodos e pattern matching"
+       moduleId="rust-basic-module-4"
+       moduleName="Módulo 04: Ownership, borrowing e lifetimes"
    />
    ```
 

@@ -51,14 +51,25 @@ export function markLessonComplete(moduleId, lessonId, completed = true) {
 export function getModuleProgress(moduleId, lessons = []) {
   const progress = loadProgress();
   const moduleProgress = progress[moduleId] ?? {};
-  const pending = lessons.filter((lesson) => !moduleProgress[lesson.id]);
-  const completed = lessons.filter((lesson) => moduleProgress[lesson.id]);
+  const isDone = (lesson) => Boolean(moduleProgress[lesson.id]);
+
+  // Aulas com `optional: true` (como o laboratório) aparecem no checklist, mas
+  // não bloqueiam o certificado.
+  const requiredLessons = lessons.filter((lesson) => !lesson.optional);
+  const optionalLessons = lessons.filter((lesson) => lesson.optional);
+  const completed = lessons.filter(isDone);
+  const completedRequired = requiredLessons.filter(isDone);
+  const pending = requiredLessons.filter((lesson) => !isDone(lesson));
 
   return {
     completed,
+    completedRequired,
     pending,
-    completedCount: completed.length,
-    total: lessons.length,
+    optional: optionalLessons,
+    optionalCompletedCount: optionalLessons.filter(isDone).length,
+    optionalTotal: optionalLessons.length,
+    completedCount: completedRequired.length,
+    total: requiredLessons.length,
     isComplete: lessons.length > 0 && pending.length === 0,
   };
 }
@@ -75,7 +86,7 @@ export function getCourseProgress(courseId) {
   }));
 
   const totalLessons = modules.reduce(
-    (total, module) => total + module.lessons.length,
+    (total, module) => total + module.progress.total,
     0,
   );
   const completedLessons = modules.reduce(

@@ -51,7 +51,7 @@ apresentada na [aula 2](./2-vetores.md).
 
 O `insert` devolvendo `Option` é útil para detectar substituições:
 
-```rust
+```rust showLineNumbers
 use std::collections::HashMap;
 
 fn main() {
@@ -78,7 +78,7 @@ quando o programa inicia. Consequências práticas:
 - a ordem não é alfabética nem de inserção;
 - dois mapas com o mesmo conteúdo podem imprimir em ordens diferentes.
 
-```rust
+```rust showLineNumbers
 use std::collections::HashMap;
 
 fn main() {
@@ -116,8 +116,9 @@ resolve em uma linha:
 
 - `entry(chave)` devolve a entrada daquela chave.
 - `or_insert(0)` insere `0` **apenas** se a chave não existir.
-- O retorno é `&mut u32`, por isso o `*` antes do `+=`: sem ele, você estaria
-  tentando somar em uma referência, não no número.
+- O retorno é `&mut u32`, por isso o `*` antes do `+=`. É a mesma desreferência
+  da aula de vetores: sem ela, você tentaria somar em uma referência, não no
+  número.
 
 No fim do exemplo, o mapa de contagem guarda quantas vezes cada palavra
 aparece, o caso de uso clássico de `entry`.
@@ -158,7 +159,7 @@ O último erro acontece porque `mapa["chave"]` existe e compila, mas entra em
 pânico se a chave não estiver lá:
 
 :::danger[`mapa["chave"]` não é seguro]
-```rust
+```rust showLineNumbers
 use std::collections::HashMap;
 
 fn main() {

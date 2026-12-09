@@ -26,7 +26,7 @@ quando um valor realmente precisa mudar.
 - A anotação de tipo é opcional quando o compilador consegue inferir.
 
 :::danger[Reatribuir sem `mut`]
-```rust
+```rust showLineNumbers
 let x = 10;
 x = 11; // ERRO: cannot assign twice to immutable variable
 ```

@@ -20,7 +20,7 @@ quer começar com o pé direito.
 3. [Instalação e primeiro projeto](./3-instalacao.md)
 4. [Estrutura básica de um programa](./4-estrutura-basica.md)
 5. [Variáveis, constantes e tipos primitivos](./5-variaveis-tipos.md)
-6. [Laboratório](./6-laboratorio.md)
+6. [Laboratório](./6-laboratorio.md) (opcional)
 7. [Conclusão](./7-conclusao.md)
 
 📌 **Laboratório:** Hello world, variáveis, mutabilidade, tipos, tuplas e

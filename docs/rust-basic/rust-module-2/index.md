@@ -41,8 +41,8 @@ Ao final do módulo, você será capaz de:
    `&mut self`, field init shorthand e tuple structs.
 5. [Enums e `Option`](./5-enums-option.md): variantes com dados diferentes,
    `match`, `if let` e por que Rust não tem `null`.
-6. [Laboratório](./6-laboratorio.md): CRUD de produtos em memória, em duas
-   versões, com um desafio de estoque e status.
+6. [Laboratório](./6-laboratorio.md) (opcional): CRUD de produtos em memória,
+   em duas versões, com um desafio de estoque e status.
 7. [Conclusão](./7-conclusao.md): resumo, quiz e certificado do módulo.
 
 ## Laboratório

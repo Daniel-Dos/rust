@@ -231,6 +231,17 @@
   color: var(--ifm-color-primary);
 }
 
+.optionalTag {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
 .hint {
   margin: 0;
   color: var(--ifm-color-emphasis-600);
