@@ -36,6 +36,15 @@ Do Módulo 02, você já sabe:
 
 O que segue é o que não cabia naquela introdução.
 
+:::info[`derive` para chaves e comparações]
+`#[derive(Hash, Eq, PartialEq)]` gera as implementações que `HashMap` e
+`HashSet` exigem de uma chave: `Hash` calcula o código de hash e `Eq` compara
+igualdade total. `PartialEq` vem junto porque `Eq` o exige. O `derive` foi
+apresentado no Módulo 02 e aprofundado no Módulo 03; aqui ele aparece nos
+laboratórios junto com `Debug`, `Clone` e `Copy`. `f64` não pode ser chave
+porque não implementa `Eq` nem `Hash`.
+:::
+
 ## `HashSet`: unicidade
 
 `HashSet<T>` guarda valores únicos, sem valor associado. É a estrutura certa
