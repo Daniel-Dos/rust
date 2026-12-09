@@ -28,7 +28,7 @@ O `docusaurus.config.ts` usa `onBrokenLinks: 'throw'`; links quebrados derrubam 
 
 ```text
 docs/
-├── rust-basic/          # trilha básica (Módulos 01 a 03 completos; 04 a 10 em construção)
+├── rust-basic/          # trilha básica (Módulos 01 a 04 completos; 05 a 10 em construção)
 ├── rust-middle/         # trilha intermediária
 └── rust-advanced/       # trilha avançada
 src/

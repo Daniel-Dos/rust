@@ -46,6 +46,17 @@ usa **Rust 1.100** com **edition 2024**.
 - Laboratório: refatoração do CRUD em funções e métodos, com soluções
   recolhidas
 
+### Módulo 04: Ownership, borrowing e lifetimes
+
+- Modelo de memória: stack, heap, `len` e `capacity` de `String`
+- Ownership, `move`, `Copy`, `clone` e a ordem de `drop`
+- Borrowing, a regra um `&mut` ou vários `&` e as non-lexical lifetimes (NLL)
+- Slices com `&str`, `&[T]` e `&mut [T]`, além de APIs que aceitam empréstimo
+- Lifetimes em funções, as três regras de elision e o borrow checker
+- Lifetimes em structs e métodos, `'static` e temporários na edition 2024
+- Laboratório: refatoração do CRUD para uma API com empréstimos, slices e as
+  structs com referência `Vitrine<'a>` e `Relatorio<'a>`
+
 ## Recursos
 
 - **Trilhas** básica, intermediária e avançada no mesmo site.
@@ -64,7 +75,7 @@ usa **Rust 1.100** com **edition 2024**.
 
 | Trilha | Status |
 | --- | --- |
-| Básico | Módulos 01, 02 e 03 completos; módulos 04 a 10 em produção |
+| Básico | Módulos 01, 02, 03 e 04 completos; módulos 05 a 10 em produção |
 | Intermediário | Em construção |
 | Avançado | Em construção |
 
@@ -73,7 +84,7 @@ usa **Rust 1.100** com **edition 2024**.
 ```text
 .
 ├── docs/
-│   ├── rust-basic/          # trilha básica (módulos 01 a 03 publicados)
+│   ├── rust-basic/          # trilha básica (módulos 01 a 04 publicados)
 │   ├── rust-middle/         # trilha intermediária (em construção)
 │   └── rust-advanced/       # trilha avançada (em construção)
 ├── src/
@@ -182,9 +193,9 @@ O nome do aluno é guardado em `lets-rust:student-name`.
      name: 'Módulo 04: Ownership, borrowing e lifetimes',
      path: 'rust-basic/rust-module-4',
      lessons: [
-       {id: '1-modelo-memoria', slug: 'modelo-memoria', title: 'O modelo de memória'},
+       {id: '1-modelo-memoria', slug: 'modelo-memoria', title: 'Modelo de memória'},
        // ...
-       {id: '6-laboratorio', slug: 'laboratorio', title: 'Laboratório', optional: true},
+       {id: '7-laboratorio', slug: 'laboratorio', title: 'Laboratório', optional: true},
      ],
    },
    ```

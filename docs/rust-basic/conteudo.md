@@ -55,15 +55,17 @@ Refatorar o CRUD em funções e métodos, validando entradas com `match` e
 
 ## Módulo 04: Ownership, borrowing e lifetimes
 
-- O modelo de memória do Rust
-- Ownership e `move`
-- Borrowing e referências
-- Slices
-- Lifetimes
+- O modelo de memória: stack, heap e a representação de `String`
+- Ownership, `move`, `Copy`, `clone` e `drop`
+- Borrowing, NLL e as regras que o borrow checker aplica
+- Slices: `&str`, `&[T]` e APIs que aceitam empréstimo
+- Lifetimes: anotação, elision e o borrow checker na prática
+- Lifetimes em structs e métodos, `'static` e pegadinhas da edition 2024
 
 ### 📌 Laboratório
 
-Exercícios de empréstimo, referências e slices.
+Exercícios de empréstimo, referências e slices sobre o CRUD, com um struct que
+guarda referência.
 
 ---
 

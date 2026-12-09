@@ -152,16 +152,54 @@ export const MODULES = {
   'rust-basic-module-4': {
     name: 'Módulo 04: Ownership, borrowing e lifetimes',
     path: 'rust-basic/rust-module-4',
-    published: false,
+    published: true,
     syllabus: [
-      'O modelo de memória do Rust',
-      'Ownership e `move`',
-      'Borrowing e referências',
-      'Slices',
-      'Lifetimes',
+      'O modelo de memória: stack, heap e a representação de `String`',
+      'Ownership, `move`, `Copy`, `clone` e `drop`',
+      'Borrowing, NLL e as regras que o borrow checker aplica',
+      'Slices: `&str`, `&[T]` e APIs que aceitam empréstimo',
+      'Lifetimes: anotação, elision e o borrow checker na prática',
+      "Lifetimes em structs e métodos, `'static` e pegadinhas da edition 2024",
     ],
-    lab: 'Exercícios de empréstimo, referências e slices.',
-    lessons: [],
+    lab: 'Exercícios de empréstimo, referências e slices sobre o CRUD, com um struct que guarda referência.',
+    lessons: [
+      {
+        id: '1-modelo-memoria',
+        slug: 'modelo-memoria',
+        title: 'Modelo de memória',
+      },
+      {
+        id: '2-ownership-move',
+        slug: 'ownership-move',
+        title: 'Ownership e move',
+      },
+      {
+        id: '3-borrowing',
+        slug: 'borrowing',
+        title: 'Borrowing e referências',
+      },
+      {
+        id: '4-slices',
+        slug: 'slices',
+        title: 'Slices',
+      },
+      {
+        id: '5-lifetimes-funcoes',
+        slug: 'lifetimes-funcoes',
+        title: 'Lifetimes e o borrow checker',
+      },
+      {
+        id: '6-lifetimes-structs',
+        slug: 'lifetimes-structs',
+        title: 'Lifetimes em structs e métodos',
+      },
+      {
+        id: '7-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-basic-module-5': {
     name: 'Módulo 05: Traits e generics',
