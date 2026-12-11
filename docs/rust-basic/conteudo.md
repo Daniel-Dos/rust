@@ -165,3 +165,12 @@ Criar testes unitários e de integração para o CRUD.
 
 Construir a API `catalogo-api` com workspace, CRUD em `axum`, SQLite com
 migrations, observabilidade e imagem Docker.
+
+---
+
+## Desafio final (opcional)
+
+Projeto de uma API de biblioteca com autores, livros e empréstimos, em workspace
+com `axum`, `sqlx` e SQLite. Cobre modelagem, transações, concorrência,
+observabilidade, Docker e CI, com milestones e rubrica. Não é exigido para o
+certificado. [Ver o desafio final](./objetivo.md).

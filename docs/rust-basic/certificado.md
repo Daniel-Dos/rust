@@ -26,6 +26,11 @@ programático completo: a ementa de cada módulo e seu laboratório.
 - O certificado final só é liberado quando todos os módulos estiverem publicados e concluídos.
 - O PDF é gerado no navegador, com o mesmo visual dos certificados de módulo.
 
+:::note[Desafio final]
+O [desafio final](./objetivo.md) é opcional. Ele não entra na contagem de aulas
+e não bloqueia a emissão do certificado.
+:::
+
 :::info[Curso em construção]
 Enquanto novos módulos estiverem sendo publicados, esta página mostra o
 progresso geral e a ementa de cada módulo.

@@ -1,0 +1,180 @@
+.figure {
+  margin: 1.5rem auto;
+}
+
+.full {
+  max-width: 900px;
+}
+
+.medium {
+  max-width: 760px;
+}
+
+.small {
+  max-width: 480px;
+}
+
+.floatRight {
+  float: right;
+  max-width: 440px;
+  margin: 0.25rem 0 1rem 1.75rem;
+}
+
+.floatLeft {
+  float: left;
+  max-width: 440px;
+  margin: 0.25rem 1.75rem 1rem 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.svg text {
+  font-family: var(--ifm-font-family-base);
+}
+
+.band {
+  fill: var(--sysd-band-bg);
+  stroke: var(--sysd-band-stroke);
+  stroke-width: 1.5;
+}
+
+.box {
+  fill: var(--sysd-box-bg);
+  stroke: var(--sysd-box-stroke);
+  stroke-width: 1.4;
+}
+
+.chip {
+  fill: var(--sysd-chip-bg);
+  stroke: var(--sysd-box-stroke);
+  stroke-width: 1.2;
+}
+
+.dashed {
+  stroke-dasharray: 5 4;
+}
+
+.notePanel {
+  fill: var(--ifm-background-surface-color);
+  stroke: var(--ifm-color-emphasis-300);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.diagramTitle {
+  fill: var(--ifm-font-color-base);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.crateTitle {
+  fill: var(--ifm-font-color-base);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.value {
+  fill: var(--ifm-font-color-base);
+  font-size: 13px;
+}
+
+.smallValue {
+  fill: var(--ifm-font-color-base);
+  font-size: 12px;
+}
+
+.subValue {
+  fill: var(--ifm-color-emphasis-700);
+  font-size: 11.5px;
+}
+
+.chipLabel {
+  fill: var(--ifm-font-color-base);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 12.5px;
+}
+
+.panelLabel {
+  fill: var(--ifm-color-emphasis-800);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mutedText {
+  fill: var(--ifm-color-emphasis-600);
+  font-size: 12px;
+}
+
+.arrow {
+  stroke: var(--ifm-color-emphasis-600);
+  stroke-width: 1.7;
+  fill: none;
+}
+
+.arrowHead {
+  fill: var(--ifm-color-emphasis-600);
+}
+
+.client {
+  stroke: var(--sysd-client);
+}
+
+.accent {
+  stroke: var(--ifm-color-primary);
+}
+
+.ok {
+  stroke: var(--sysd-ok);
+}
+
+.caption {
+  margin-top: 0.55rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+:root {
+  --sysd-ok: #18794e;
+  --sysd-client: #6b4fbb;
+  --sysd-band-bg: #eef0f3;
+  --sysd-band-stroke: #dde0e5;
+  --sysd-box-bg: #fafbfc;
+  --sysd-chip-bg: #ffffff;
+  --sysd-box-stroke: #c4c8ce;
+}
+
+[data-theme='dark'] {
+  --sysd-ok: #4ac26b;
+  --sysd-client: #b39ddb;
+  --sysd-band-bg: #1e1f20;
+  --sysd-band-stroke: #3a3d42;
+  --sysd-box-bg: #242526;
+  --sysd-chip-bg: #2c2d2e;
+  --sysd-box-stroke: #4b4f55;
+}
+
+@media (max-width: 576px) {
+  .figure,
+  .full,
+  .medium,
+  .small {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .floatRight,
+  .floatLeft {
+    float: none;
+    max-width: 100%;
+    margin: 1.5rem auto;
+  }
+}

@@ -170,6 +170,11 @@ projeto próprio: um serviço pequeno com API, banco, logs e deploy. Depois diss
 a trilha intermediária aprofunda tópicos como concorrência avançada, macros,
 `async` em traits e arquitetura.
 
+Se quiser um projeto guiado para fechar a trilha, o
+[desafio final](../objetivo.md) propõe uma API de biblioteca com autores, livros
+e empréstimos, dividida em milestones e com rubrica de autoavaliação. Ele é
+opcional e não bloqueia o certificado.
+
 Consulte também o [certificado do curso](../certificado.md) e a
 [ementa](../conteudo.md) para revisar o caminho percorrido.
 

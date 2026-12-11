@@ -38,7 +38,8 @@ Cada módulo da trilha básica segue o mesmo formato:
 1. Leia a página de [conteúdo programático](./conteudo.md).
 2. Siga os módulos na ordem proposta.
 3. Faça o laboratório de cada módulo antes de avançar.
-4. Ao final, encare o [desafio final](./objetivo.md).
+4. Ao final, encare o [desafio final](./objetivo.md), que é opcional e não
+   bloqueia o certificado.
 
 :::tip
 Rust é uma linguagem que recompensa a prática. Digite os exemplos, quebre o

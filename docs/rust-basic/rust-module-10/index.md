@@ -103,6 +103,8 @@ Este é o último módulo da trilha básica. Com ele você consegue entregar um
 serviço pequeno de ponta a ponta: API, banco, logs, métricas, container e
 pipeline.
 
-O próximo passo é consultar o [certificado do curso](../certificado.md), revisar
-a [ementa](../conteudo.md) e escolher um projeto próprio para aplicar o que
-aprendeu.
+Se quiser um projeto maior para praticar, o [desafio final](../objetivo.md)
+(opcional) propõe uma API de biblioteca completa, com milestones, critérios de
+aceite e rubrica. Depois, consulte o [certificado do curso](../certificado.md),
+revise a [ementa](../conteudo.md) e escolha um projeto próprio para aplicar o
+que aprendeu.
