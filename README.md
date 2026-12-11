@@ -111,6 +111,16 @@ usa **Rust 1.100** com **edition 2024**.
 - Cobertura com `cargo llvm-cov` e pipeline no GitHub Actions
 - Laboratório: suíte de testes e CI no CRUD
 
+### Módulo 10: Axum, HTTP, async e deploy
+
+- Web framework com `axum 0.8` e `sqlx 0.9`
+- Roteamento, extrators e `State`
+- Manipulação de JSON e Problem Details (RFC 9457)
+- Health checks (`/health/live`, `/health/ready`) e métricas (`/metrics`)
+- Tracing, request ID e graceful shutdown
+- Deploy com Dockerfile multi-stage e `docker compose`
+- Laboratório: API completa de biblioteca (autores, livros, empréstimos)
+
 ## Recursos
 
 - **Trilhas** básica, intermediária e avançada no mesmo site.
