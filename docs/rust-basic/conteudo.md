@@ -117,10 +117,13 @@ Pipeline de pedidos com coleções, closures e iteradores.
 
 ## Módulo 08: Módulos, crates e Cargo
 
-- `mod` e visibilidade com `pub`
-- Organização de projetos (`bin` e `lib`)
-- `Cargo.toml`, features e workspaces
-- Gerenciamento de dependências
+- `mod` e visibilidade com `pub`, `pub(crate)` e `pub(super)`
+- Paths (`crate::`, `super::`, `self::`), `use` e `pub use`
+- Organização de projetos (`bin` e `lib`, `src/bin/`)
+- `Cargo.toml`, dependências e `Cargo.lock`
+- Features e `#[cfg]`
+- Workspaces e `resolver = "3"`
+- Publicação, rustdoc e MSRV
 
 ### 📌 Laboratório
 
@@ -133,8 +136,9 @@ Organizar o projeto CRUD em múltiplos módulos e um workspace.
 - Testes unitários
 - Testes de integração
 - Doc tests
+- Fixtures, builders e testes orientados a tabela
 - `clippy` e `rustfmt`
-- Cobertura de código
+- Cobertura de código e CI
 
 ### 📌 Laboratório
 

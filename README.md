@@ -90,13 +90,34 @@ usa **Rust 1.100** com **edition 2024**.
 - Iteradores customizados, `impl Iterator` e `IntoIterator`
 - Laboratório: pipeline de pedidos com coleções, closures e iteradores
 
+### Módulo 08: Módulos, crates e Cargo
+
+- `mod`, `pub`, `pub(crate)` e `pub(super)`: namespaces e visibilidade
+- Paths (`crate::`, `super::`, `self::`), `use` e `pub use`
+- Biblioteca e binário: `lib.rs`, `main.rs` e `src/bin/`
+- `Cargo.toml`, dependências semver e `Cargo.lock`
+- Features, `dep:` e `#[cfg]`
+- Workspaces, `resolver = "3"` e dependências compartilhadas
+- Publicação: rustdoc, `cargo package`, MSRV e `cargo publish`
+- Laboratório: CRUD reorganizado em workspace
+
+### Módulo 09: Testes e qualidade de código
+
+- Testes unitários com `#[cfg(test)]`, `assert!`, `assert_eq!` e `assert_ne!`
+- Testes de integração em `tests/`, com `tests/common/mod.rs`
+- Doc tests com `no_run`, `should_panic`, `compile_fail` e `text`
+- Fixtures, builders, testes orientados a tabela e fakes via trait
+- `clippy`, `rustfmt` e configuração de lints
+- Cobertura com `cargo llvm-cov` e pipeline no GitHub Actions
+- Laboratório: suíte de testes e CI no CRUD
+
 ## Recursos
 
 - **Trilhas** básica, intermediária e avançada no mesmo site.
 - **Editor interativo** com destaque de sintaxe, numeração de linhas e execução
   de código via [Rust Playground](https://play.rust-lang.org/).
 - **Laboratórios** opcionais, organizados em abas, com arquivos `.rs` carregados
-  diretamente de `static/code/`, tarefas em `TODO` e soluções recolhidas.
+  diretamente de `static/code/`, tarefas, dicas e critérios de aceite.
 - **Certificado de conclusão em PDF** gerado no navegador, com nome do aluno,
   módulo e data de conclusão.
 - **Progresso das aulas** salvo localmente, liberando o certificado quando todas
@@ -108,7 +129,7 @@ usa **Rust 1.100** com **edition 2024**.
 
 | Trilha | Status |
 | --- | --- |
-| Básico | Módulos 01 a 07 completos; módulos 08 a 10 em construção |
+| Básico | Módulos 01 a 09 completos; módulo 10 em construção |
 | Intermediário | Em construção |
 | Avançado | Em construção |
 
@@ -117,7 +138,7 @@ usa **Rust 1.100** com **edition 2024**.
 ```text
 .
 ├── docs/
-│   ├── rust-basic/          # trilha básica (módulos 01 a 07 publicados)
+│   ├── rust-basic/          # trilha básica (módulos 01 a 09 publicados)
 │   ├── rust-middle/         # trilha intermediária (em construção)
 │   └── rust-advanced/       # trilha avançada (em construção)
 ├── src/
