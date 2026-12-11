@@ -236,6 +236,15 @@ O nome do aluno é guardado em `lets-rust:student-name`.
 > navegador. O certificado é uma declaração de conclusão do próprio aluno, sem
 > validação externa.
 
+###### Desafio final opcional
+
+Além dos 10 módulos básicos, existe o [desafio final](./objetivo.md), que é
+opcional e não bloqueia a emissão do certificado. Ele propõe uma API de
+biblioteca com autores, livros e empréstimos, dividido em marcos e com rubrica
+de autoavaliação. Pode ser feito a qualquer momento, mas costuma ser feito ao
+final da trilha básica.
+
+
 ### Adicionar o certificado a um novo módulo
 
 1. Cadastre as aulas do módulo em `src/lib/modules.js`. Liste somente as aulas
