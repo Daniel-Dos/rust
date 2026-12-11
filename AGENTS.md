@@ -124,7 +124,7 @@ Regras:
 
 - As versões usadas pelo site ficam em `static/img/ferris/web/` (`.webp`); os PNGs são mantidos como fonte.
 - `alt` é obrigatório e deve descrever a imagem e o conceito, não apenas “Ferris”.
-- `name` aceita: `seguranca`, `rapido`, `corrida`, `owner`, `quadro-negro`, `lifetimes`, `match`, `erros`, `cargo` e `lab`.
+- `name` aceita: `axum`, `seguranca`, `rapido`, `corrida`, `owner`, `quadro-negro`, `lifetimes`, `match`, `erros`, `cargo` e `lab`.
 - `size` aceita `full`, `medium` (padrão) e `small`.
 - `align` aceita `center` (padrão), `right` e `left`; use `right` para colocar a imagem ao lado do texto.
 - A imagem é carregada com `loading="lazy"` e `decoding="async"`.

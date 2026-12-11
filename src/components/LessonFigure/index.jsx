@@ -4,6 +4,11 @@ import styles from './styles.module.css';
 
 // Versões web em static/img/ferris/web/.
 const IMAGES = {
+  axum: {
+    src: require('@site/static/img/ferris/web/ferris-web-axum.webp').default,
+    width: 1344,
+    height: 756,
+  },
   cargo: {
     src: require('@site/static/img/ferris/web/ferris-cargo.webp').default,
     width: 694,

@@ -464,16 +464,54 @@ export const MODULES = {
   'rust-basic-module-10': {
     name: 'Módulo 10: Web, async e deploy',
     path: 'rust-basic/rust-module-10',
-    published: false,
+    published: true,
     syllabus: [
-      'HTTP com `axum`',
-      'JSON, status codes e validação',
-      '`async`/`await` com `tokio`',
-      'Banco de dados com `sqlx`',
-      'Docker, `tracing` e observabilidade',
+      '`async`/`await` e Tokio: Future lazy, runtime, tasks, `join!`, `select!`, timeout e `Send`',
+      'HTTP com `axum`: Router, handlers, `State`, extractors, fallback e middleware',
+      'JSON, validação e erros HTTP: `serde`, status codes e Problem Details (RFC 9457)',
+      'Banco de dados com `sqlx`: pool, migrations, `FromRow`, transações e `RETURNING`',
+      'Observabilidade: `tracing`, request id, métricas Prometheus, health checks e graceful shutdown',
+      'Docker e deploy: multi-stage, imagem non-root, compose com Postgres e CI para GHCR',
     ],
-    lab: 'Containerizar o serviço e expor métricas, traces e logs.',
-    lessons: [],
+    lab: 'Construir a API `catalogo-api` com axum, SQLite, observabilidade e imagem Docker.',
+    lessons: [
+      {
+        id: '1-async-tokio',
+        slug: 'async-tokio',
+        title: 'Async/await e Tokio',
+      },
+      {
+        id: '2-axum-http',
+        slug: 'axum-http',
+        title: 'HTTP com axum',
+      },
+      {
+        id: '3-json-validacao',
+        slug: 'json-validacao',
+        title: 'JSON, validação e erros HTTP',
+      },
+      {
+        id: '4-sqlx-banco',
+        slug: 'sqlx-banco',
+        title: 'Banco com sqlx',
+      },
+      {
+        id: '5-observabilidade',
+        slug: 'observabilidade',
+        title: 'Observabilidade',
+      },
+      {
+        id: '6-docker-deploy',
+        slug: 'docker-deploy',
+        title: 'Docker e deploy',
+      },
+      {
+        id: '7-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
 };
 

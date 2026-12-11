@@ -148,12 +148,20 @@ Criar testes unitários e de integração para o CRUD.
 
 ## Módulo 10: Web, async e deploy
 
-- HTTP com `axum`
-- JSON, status codes e validação
-- `async`/`await` com `tokio`
-- Banco de dados com `sqlx`
-- Docker, `tracing` e observabilidade
+- `async`/`await` e Tokio: Future lazy, runtime, `spawn`, `join!`, `select!`,
+  `timeout` e `spawn_blocking`
+- `Send` entre `await`s e o que não pode atravessar um ponto de suspensão
+- HTTP com `axum`: Router, handlers, `State`, extractors, fallback e middleware
+- JSON com `serde`, validação no domínio e status codes
+- Erros HTTP com `IntoResponse` e Problem Details (RFC 9457)
+- Banco de dados com `sqlx`: pool, migrations, queries em runtime, `FromRow`,
+  transações e `RETURNING`
+- Mapeamento de `sqlx::Error` para 404, 409, 503 e 500
+- Observabilidade com `tracing`, logs JSON, request id, métricas Prometheus e
+  health checks
+- Docker multi-stage, imagem non-root, compose com Postgres e CI para GHCR
 
 ### 📌 Laboratório
 
-Containerizar o serviço e expor métricas, traces e logs.
+Construir a API `catalogo-api` com workspace, CRUD em `axum`, SQLite com
+migrations, observabilidade e imagem Docker.

@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS itens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL UNIQUE,
+    preco_centavos INTEGER NOT NULL CHECK (preco_centavos > 0)
+);
