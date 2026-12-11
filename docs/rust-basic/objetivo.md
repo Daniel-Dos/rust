@@ -490,6 +490,67 @@ na segunda.
 
 ## FAQ
 
+## Como executar
+
+Execute the challenge final a partir do repositório `desafio-final-rust`:
+
+### Requisitos prévios
+- [Rust 1.100](https://www.rust-lang.org/tools/install) e [Cargo]
+- [Docker](https://docs.docker.com/engine/install/) e [Docker Compose] (opcional, milestone 4)
+- [Git]
+
+### Passo a passo
+
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/Daniel-Dos/desafio-final-rust.git
+   cd desafio-final-rust
+   ```
+
+2. **Execute o ambiente de desenvolvimento:**
+   ```bash
+   # Modo rápido (SQLite em memória):
+   cargo run --all
+
+   # Com Docker (milestones completos):
+   docker compose up -d
+   ```
+
+3. **Rodando os testes:**
+   ```bash
+   cargo check --workspace
+   cargo test --workspace
+   ```
+
+4. **Validando os marcos (milestones):**
+   O desafio está dividido em 5 marcos. Cada um tem critérios de aceite próprios.
+   - **Milestone 1:** Fundação - workspace, core, migrations, pool e health check
+   - **Milestone 2:** Autores e livros - DTOs, CRUD, validação, erros, filtros e paginação
+   - **Milestone 3:** Empréstimos - transação, disponibilidade, devolução e conflitos
+   - **Milestone 4:** Produção - observabilidade, Docker, compose e CI
+   - **Milestone 5:** Extra opcional - auth, rate limit, OpenAPI ou Postgres
+
+5. **Critérios de aceite finais:**
+   - `cargo fmt --all -- --check` passa
+   - `cargo clippy --all-targets -- -D warnings` passa
+   - `cargo test --workspace` passa (75 testes em 9 suites)
+   - `docker build` e `docker compose up` funcionam
+   - CI do GitHub Actions fica verde
+   - Nenhum handler tem SQL ou regra de negócio diretamente
+   - O core não depende de `axum`, `sqlx`, `tokio` nem `serde`
+
+### Estrutura do repositório
+
+O desafio final usa um workspace Rust com duas crates:
+
+```
+biblioteca-core (lib) - domínio puro: Autor, Livro, Emprestimo, validação, erros
+biblioteca-api (bin) - API HTTP: axum 0.8, sqlx 0.9, tokio 1.54.1, SQLite
+```
+
+A crate `biblioteca-core` não depende de `axum`, `sqlx`, `tokio` nem `serde`.
+A crate `biblioteca-api` orquestra as camadas: `main` → `app` → `routes/` → `service/` → `repo/` → SQLx.
+
 <details>
 <summary>Preciso usar SQLite ou posso usar Postgres?</summary>
 
