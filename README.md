@@ -129,7 +129,7 @@ usa **Rust 1.100** com **edition 2024**.
 
 | Trilha | Status |
 | --- | --- |
-| Básico | Módulos 01 a 09 completos; módulo 10 em construção |
+| Básico | Módulos 01 a 10 completos |
 | Intermediário | Em construção |
 | Avançado | Em construção |
 
