@@ -278,7 +278,7 @@ Valores inválidos na query devolvem 400, não 422.
   `/livros/{id}`.
 - **sqlx 0.9** com SQLite, `runtime-tokio`, `migrate` e `chrono`. Queries em
   runtime com `bind` são suficientes; não é obrigatório usar as macros de
-  verificação.
+  verificação. Se usar `#[derive(FromRow)]`, inclua também a feature `macros`.
 - **SQLite configurado**: `foreign_keys(true)`, WAL, `busy_timeout`, chaves
   estrangeiras com `ON DELETE RESTRICT` e pool pequeno (por exemplo, 5
   conexões). Datas gravadas como texto RFC 3339.
@@ -436,8 +436,10 @@ Seja honesto: a rubrica serve para decidir o que revisar, não para ganhar ponto
 
 ## Como entregar
 
-1. Crie um repositório próprio a partir da branch `starter` da solução de
-   referência, ou comece do zero com a mesma estrutura.
+1. Crie um repositório próprio com a estrutura descrita nesta página e
+   implemente os milestones. A solução de referência serve para comparar
+   depois, não para começar: a branch `starter` foi descontinuada porque
+   entregava o projeto pronto.
 2. Escreva o README: problema, decisões de arquitetura, variáveis de ambiente,
    como rodar, endpoints com exemplos de `curl` e limitações.
 3. Garanta que o CI está verde e marque a entrega com a tag `v1.0`.
@@ -456,7 +458,6 @@ arquitetura pronta antes de modelar tira justamente a parte que ensina.
 :::
 
 - Repositório: [Daniel-Dos/desafio-final-rust](https://github.com/Daniel-Dos/desafio-final-rust)
-- Branch inicial: [starter](https://github.com/Daniel-Dos/desafio-final-rust/tree/starter)
 - Documentação da solução:
   - [arquitetura](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/docs/arquitetura.md)
   - [requisitos](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/docs/requisitos.md)
