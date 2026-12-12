@@ -38,39 +38,19 @@ contendo o payload do panic se ela caiu. Em Java, `Thread.join()` não devolve
 valor nenhum; em Go, goroutine nem tem handle. Aqui, o retorno da thread é um
 valor como outro qualquer.
 
-```rust showLineNumbers
-use std::thread;
-
-fn main() {
-    let handle = thread::spawn(|| 21 * 2);
-
-    // join() espera a thread; unwrap() aqui significa "esta thread não
-    // deveria cair, se cair, propago o panic para a main".
-    let resposta = handle.join().unwrap();
-    println!("resposta: {resposta}"); // resposta: 42
-}
-```
+<InteractiveCodeSnippet
+    src="code/mod11/spawn-join.rs"
+    allowExecute={true}
+    allowEdit={true} />
 
 E se a thread cair no meio? O panic **não** derruba o programa sozinho: ele
 viaja dentro do `Err` do `join`. A linha do panic continua indo para o
 `stderr` (é o panic hook padrão), mas quem chamou decide o que fazer:
 
-```rust showLineNumbers
-use std::thread;
-
-fn main() {
-    let handle = thread::spawn(|| panic!("falhou na thread"));
-
-    match handle.join() {
-        Ok(()) => println!("ok"),
-        Err(_) => println!("join devolveu Err: a thread caiu"),
-    }
-}
-```
-
-```text
-join devolveu Err: a thread caiu
-```
+<InteractiveCodeSnippet
+    src="code/mod11/spawn-join-panic.rs"
+    allowExecute={true}
+    allowEdit={true} />
 
 Tratar o `Err` (logar, tentar de novo, responder erro) em vez de `unwrap()` é
 a diferença entre um worker pool resiliente e um que desaba em cascata,
@@ -87,16 +67,10 @@ metade são os sintomas clássicos.
 
 Tentar usar um `Vec` local dentro de `spawn` sem `move` não compila:
 
-```rust showLineNumbers
-use std::thread;
-
-fn main() {
-    let precos = vec![10, 25, 7, 40];
-    // ERRO de propósito: não adicione `move` ainda.
-    let handle = thread::spawn(|| precos.iter().sum::<i32>());
-    println!("{}", handle.join().unwrap());
-}
-```
+<InteractiveCodeSnippet
+    src="code/mod11/erro-e0373.rs"
+    allowExecute={true}
+    allowEdit={true} />
 
 ```text
 error[E0373]: closure may outlive the current function, but it borrows `precos`, which is owned by the current function
