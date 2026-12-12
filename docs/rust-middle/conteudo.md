@@ -3,17 +3,135 @@ sidebar_position: 2
 sidebar_label: Conteúdo programático
 ---
 
-# Conteúdo programático (em construção)
+# Conteúdo programático
 
-Os tópicos abaixo estão planejados para a trilha intermediária:
+Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
+10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
+módulo a módulo. O Módulo 01 já está publicado; os demais entram em publicação
+na ordem abaixo.
 
-- Async/await a fundo com `tokio`
-- Macros declarativas e procedurais
-- Performance e profiling em Rust
-- Arquitetura de aplicações e workspaces
-- Persistência com `sqlx` e migrations
-- Mensageria e integração entre serviços
+## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
 
-:::info
-Esta trilha será publicada em uma fase futura do curso.
-:::
+- `thread::spawn`, `JoinHandle` e propagação de panic
+- `thread::scope`: emprestar dados locais com segurança
+- `mpsc` e `sync_channel`: fila limitada, backpressure e desconexão
+- `Arc<Mutex<T>>` e `Arc<RwLock<T>>`: guard, poisoning e lock ordering
+- Atomics (`AtomicUsize`, `AtomicBool`) e `Ordering` na prática
+- `Send`/`Sync`, erro E0277 e uma amostra de `rayon`
+
+### 📌 Laboratório
+
+Worker pool `importador-produtos`: fila limitada, N workers, contagens exatas
+via atomics e resultado ordenado.
+
+---
+
+## Módulo 02: Async e Tokio avançados
+
+- Runtime multi-thread vs `current_thread` e `spawn_blocking`
+- Tasks, cancelamento e combinadores `select!`/`join!`
+- Timeouts, retries e backoff
+- Canais e sincronização do Tokio (`watch`, `Notify`, `Semaphore`)
+- `Send` entre `await`s, `!Send` futures e pitfalls de runtime manual
+
+### 📌 Laboratório
+
+Evoluir o `catalogo-api` com importação assíncrona, timeouts, retries e
+shutdown gracioso de tasks.
+
+---
+
+## Módulo 03: Macros
+
+- `macro_rules!`: fragmentos, repetição e higiene
+- Macros exportadas e `#[macro_export]`
+- Proc-macros: derives, attributes e function-like
+- Macros do ecossistema como usuário (`serde`, `tracing`) e quando não criar
+  uma
+
+### 📌 Laboratório
+
+Criar macros declarativas de validação no `catalogo-core`, sem esconder regras
+de negócio.
+
+---
+
+## Módulo 04: Persistência avançada com Postgres e sqlx
+
+- Do SQLite ao Postgres: pool, tipos e diferenças de dialeto
+- Queries compile-time com `query!`/`query_as!` e o cache offline (`.sqlx`)
+- Transações, níveis de isolamento e `RETURNING`
+- Upserts, constraints e mapeamento de erros do Postgres
+
+### 📌 Laboratório
+
+Migrar o `catalogo-api` para Postgres com queries verificadas em compile-time
+e migrations versionadas.
+
+---
+
+## Módulo 05: Arquitetura e serde avançado
+
+- Camadas e composition root no `catalogo-api`
+- `serde` avançado: `flatten`, renames, adapters e formatos
+- Configuração tipada por ambiente e arquivo, com segredos fora do código
+- Erros por camada e fronteiras entre domínio, API e infraestrutura
+
+### 📌 Laboratório
+
+Reorganizar o `catalogo-api` com camada de domínio pura, configuração tipada e
+composição explícita.
+
+---
+
+## Módulo 06: Mensageria com RabbitMQ e SQS
+
+- Produtores e consumidores: ack/nack, redelivery e DLQ
+- Idempotência, correlation id e ordem das mensagens
+- SQS e RabbitMQ locais com Floci no `compose.yaml`
+- Shutdown gracioso de consumers e testes com filas reais
+
+### 📌 Laboratório
+
+Colocar a importação do catálogo em uma fila (SQS ou RabbitMQ via Floci) com
+DLQ e consumo idempotente.
+
+---
+
+## Módulo 07: Segurança
+
+- Validação de entrada, binds parametrizados e menor privilégio
+- Segredos por ambiente, headers de segurança e CORS
+- Autenticação e autorização sem reinventar a roda
+- Auditoria de dependências (`cargo audit`/`cargo deny`) e checklist de
+  hardening
+- Logs sem segredos nem PII
+
+### 📌 Laboratório
+
+Aplicar um checklist de hardening no `catalogo-api` e comprovar cada item com
+um teste.
+
+---
+
+## Módulo 08: Performance e profiling
+
+- Medir antes de otimizar: benches com `criterion`
+- Profiling: flame graphs, `perf` e counters do runtime
+- Alocações, clones e bloqueios escondidos em async
+- Paralelismo com `rayon` quando compensa, e quando não compensa
+- Profile de release: LTO, `codegen-units` e medição pós-otimização
+
+### 📌 Laboratório
+
+Benchmarkar o pipeline de importação do catálogo, achar o gargalo dominante e
+otimizar com medição antes/depois.
+
+---
+
+## Projeto final (opcional)
+
+Ao fim dos 8 módulos, um projeto final opcional junta tudo no `catalogo-api`:
+threads/async, Postgres, mensageria, segurança e performance em um serviço só.
+A página do projeto será publicada junto com ele; por enquanto, não há nada
+para abrir aqui, conclua os módulos na ordem.

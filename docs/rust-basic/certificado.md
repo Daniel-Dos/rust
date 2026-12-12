@@ -1,6 +1,7 @@
 ---
 sidebar_position: 21
 sidebar_label: Certificado do curso
+pagination_next: rust-middle/rust-module-1/index
 ---
 
 import CourseCertificate from '@site/src/components/CourseCertificate';
@@ -31,7 +32,11 @@ O [desafio final](./objetivo.md) é opcional. Ele não entra na contagem de aula
 e não bloqueia a emissão do certificado.
 :::
 
-:::info[Trilhas intermediária e avançada]
-A trilha básica está completa. As trilhas intermediária e avançada ainda estão
-em construção e não entram no certificado do curso básico.
-:::
+## E continue estudando
+
+Com o certificado do básico em mãos, o próximo passo é a
+[trilha intermediária](../rust-middle/estrutura.md), já em publicação: comece
+pelo [Módulo 01: Threads e sincronização](../rust-middle/rust-module-1/index.md)
+ou consulte o [conteúdo programático](../rust-middle/conteudo.md). Cada trilha
+tem o certificado próprio, então o intermediário não entra neste PDF. A trilha
+avançada continua em construção e será anunciada aqui quando abrir.

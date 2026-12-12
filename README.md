@@ -140,7 +140,7 @@ usa **Rust 1.100** com **edition 2024**.
 | Trilha | Status |
 | --- | --- |
 | Básico | Módulos 01 a 10 completos |
-| Intermediário | Em construção |
+| Intermediário | Em publicação (Módulo 01 disponível) |
 | Avançado | Em construção |
 
 ## Estrutura do projeto
@@ -149,7 +149,7 @@ usa **Rust 1.100** com **edition 2024**.
 .
 ├── docs/
 │   ├── rust-basic/          # trilha básica (módulos 01 a 09 publicados)
-│   ├── rust-middle/         # trilha intermediária (em construção)
+│   ├── rust-middle/         # trilha intermediária (Módulo 01 publicado)
 │   └── rust-advanced/       # trilha avançada (em construção)
 ├── src/
 │   ├── components/

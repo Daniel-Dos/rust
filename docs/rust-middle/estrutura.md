@@ -5,8 +5,56 @@ sidebar_label: Estrutura da trilha
 
 # Trilha intermediária
 
-A trilha intermediária está em construção. Ela vai aprofundar temas como
-async/await, macros, otimização de performance, arquitetura de projetos e
-integração com bancos de dados.
+A trilha intermediária aprofunda os temas que a
+[trilha básica](../rust-basic/estrutura.md) só apresentou: concorrência com
+threads, `async` avançado, macros, persistência, arquitetura, mensageria,
+segurança e performance. São **8 módulos**, publicados aos poucos, mais um
+projeto final opcional ao fim, a página do projeto será criada quando ele for
+publicado e, como no básico, não bloqueia certificado nenhum.
 
-Enquanto isso, conclua a [trilha básica](../rust-basic/estrutura.md).
+:::warning[Pré-requisito]
+Conclua a **trilha básica completa** (Módulos 01 a 10) antes desta trilha. O
+módulo 01 intermediário já usa ownership, borrowing, lifetimes, `Result` e
+`Send` sem reexplicar, e o projeto condutor é o `catalogo-api` do
+[Módulo 10 do básico](../rust-basic/rust-module-10/index.md).
+:::
+
+## Projeto condutor
+
+Em vez de exemplos soltos, a trilha evolui **um serviço só**: o `catalogo-api`
+que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
+`sqlx` + SQLite + Docker).
+
+- Threads e sincronização entram primeiro como ferramenta isolada
+  (importação de produtos em paralelo), sem HTTP no caminho: nada de axum,
+  rota ou banco neste módulo. É um binário utilitário separado que só
+  reaproveita os dados do catálogo (SKU, quantidade, preço).
+- Da persistência avançada em diante, cada módulo mexe no `catalogo-api` de
+  verdade: Postgres, configuração, mensageria, hardening e profiling.
+- O projeto final opcional fecha a trilha com o serviço completo em produção.
+
+## Ordem dos módulos
+
+1. **Módulo 01: Threads e sincronização**, disponível (veja o
+   [índice do módulo](./rust-module-1/index.md)): `thread::spawn`/`join`,
+   `thread::scope`, canais com backpressure, `Arc<Mutex>`/`RwLock`, atomics e
+   `Send`/`Sync` em profundidade.
+2. **Módulo 02: Async e Tokio avançados**, em publicação.
+3. **Módulo 03: Macros**, em publicação.
+4. **Módulo 04: Persistência avançada com Postgres e sqlx**, em publicação.
+5. **Módulo 05: Arquitetura e serde avançado**, em publicação.
+6. **Módulo 06: Mensageria com RabbitMQ e SQS**, em publicação.
+7. **Módulo 07: Segurança**, em publicação.
+8. **Módulo 08: Performance e profiling**, em publicação.
+
+A [ementa completa](./conteudo.md) lista o conteúdo e o laboratório de cada
+módulo, publicados ou não. Siga os módulos na ordem: o projeto condutor assume
+o estado deixado pelo módulo anterior.
+
+## Como acompanhar
+
+1. Leia a [conteúdo programático](./conteudo.md).
+2. Faça o laboratório de cada módulo, ele é opcional e não bloqueia o
+   certificado, mas é onde o `catalogo-api` evolui de verdade.
+3. Ao concluir os 8 módulos publicados, gere o
+   [certificado do curso intermediário](./certificado.md).
