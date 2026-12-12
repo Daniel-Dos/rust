@@ -438,8 +438,7 @@ Seja honesto: a rubrica serve para decidir o que revisar, não para ganhar ponto
 
 1. Crie um repositório próprio com a estrutura descrita nesta página e
    implemente os milestones. A solução de referência serve para comparar
-   depois, não para começar: a branch `starter` foi descontinuada porque
-   entregava o projeto pronto.
+   depois, não para começar.
 2. Escreva o README: problema, decisões de arquitetura, variáveis de ambiente,
    como rodar, endpoints com exemplos de `curl` e limitações.
 3. Garanta que o CI está verde e marque a entrega com a tag `v1.0`.
