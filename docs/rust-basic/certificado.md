@@ -31,7 +31,7 @@ O [desafio final](./objetivo.md) é opcional. Ele não entra na contagem de aula
 e não bloqueia a emissão do certificado.
 :::
 
-:::info[Curso em construção]
-Enquanto novos módulos estiverem sendo publicados, esta página mostra o
-progresso geral e a ementa de cada módulo.
+:::info[Trilhas intermediária e avançada]
+A trilha básica está completa. As trilhas intermediária e avançada ainda estão
+em construção e não entram no certificado do curso básico.
 :::

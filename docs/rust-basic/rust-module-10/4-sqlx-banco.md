@@ -90,6 +90,13 @@ Regras práticas:
 O curso usa as funções em runtime, não as macros de verificação em tempo de
 compilação:
 
+:::info[Features do `sqlx`]
+Declare `sqlx` com `runtime-tokio`, `sqlite`, `migrate` e `macros`. O `migrate`
+habilita `sqlx::migrate!`; o `macros` gera o `#[derive(FromRow)]`, mesmo quando
+você usa a API em runtime. Sem essas features, o derive e a macro de migration
+não existem e o build falha.
+:::
+
 ```rust showLineNumbers
 let itens = sqlx::query_as::<_, ItemRow>(
     "SELECT id, nome, preco_centavos FROM itens ORDER BY id",

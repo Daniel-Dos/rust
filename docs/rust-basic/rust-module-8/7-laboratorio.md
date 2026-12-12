@@ -255,7 +255,8 @@ crud/
   **Tarefas:**
 
   1. adicione ao `crud-cli` as dependências `serde = "1"`, `rand = "~0.8.5"` e
-     `anyhow = "=1.0.86"`;
+     `anyhow = "=1.0.86"` (o pin exato é só para praticar o operador `=`; em
+     projeto real, prefira `anyhow = "1"`);
   2. adicione `tempfile = "3"` em `[dev-dependencies]` do `crud-core`;
   3. escreva o intervalo aceito por cada requisito no formato `>=x, <y`;
   4. rode `cargo tree -p crud-cli` e `cargo tree -d`;

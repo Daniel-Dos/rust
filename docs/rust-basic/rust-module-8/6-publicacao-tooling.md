@@ -208,6 +208,10 @@ Ferramentas e o resolver `"3"` usam esse campo para evitar dependências que
 exigem Rust mais novo. Teste a MSRV no CI com uma toolchain fixa, por exemplo
 `cargo +1.85 check --all-features`.
 
+O `1.85` acima é o mínimo exigido pela edition 2024, usado só como exemplo. O
+curso acompanha a versão estável mais recente (Rust 1.100 na referência); não
+confunda a MSRV do pacote com a versão usada para estudar.
+
 ## Publicar crate não é publicar binário
 
 | Biblioteca | Binário |

@@ -54,7 +54,8 @@ use std::num::ParseIntError;
 
 fn ler_idade(texto: &str) -> Result<u8, impl Error> {
     let idade: u8 = texto.parse()?;
-    Ok(idade)
+    // O `impl Error` não fixa o tipo concreto; anote-o para o `?` saber o alvo.
+    Ok::<u8, ParseIntError>(idade)
 }
 ```
 

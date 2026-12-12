@@ -135,7 +135,8 @@ too-many-arguments-threshold = 6
 ```
 
 Com `msrv`, o `clippy` deixa de sugerir APIs que não existem na sua versão
-mínima de Rust.
+mínima de Rust. O valor `1.85` é o mínimo da edition 2024 usado como exemplo; o
+curso em si usa a versão estável de referência (Rust 1.100).
 
 ## Silenciando com critério
 

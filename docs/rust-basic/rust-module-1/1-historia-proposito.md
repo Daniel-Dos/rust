@@ -20,7 +20,8 @@ compilação.
 | Ano | Marco |
 | --- | --- |
 | 2006 | Graydon Hoare começa o projeto como um experimento pessoal na Mozilla |
-| 2010 | Primeiro release público da linguagem |
+| 2010 | Anúncio público da linguagem |
+| 2012 | Primeiro release numerado (`0.1`) |
 | 2015 | Lançamento do **Rust 1.0**, com garantia de estabilidade |
 | 2021 | Criação da **Rust Foundation**, com apoio de Mozilla, AWS, Google, Microsoft e Huawei |
 | Hoje | Adoção no kernel do Linux, Windows, Android, Firefox, AWS, Cloudflare, Discord e muitos outros |
