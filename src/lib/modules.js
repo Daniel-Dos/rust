@@ -609,15 +609,48 @@ export const MODULES = {
   'rust-middle-module-3': {
     name: 'Módulo 03: Macros',
     path: 'rust-middle/rust-module-3',
-    published: false,
+    published: true,
     syllabus: [
-      '`macro_rules!`: fragmentos, repetição e higiene',
-      'Macros exportadas e `#[macro_export]`',
-      'Proc-macros: derives, attributes e function-like',
-      'Macros do ecossistema como usuário (`serde`, `tracing`) e quando não criar uma',
+      '`macro_rules!`: braços, fragmentos e expansão em compilação',
+      'Repetição `$( ... ),*`, separadores e higiene com `$crate`',
+      '`#[macro_export]`, `cargo expand` e limites da macro declarativa',
+      'Proc-macros: derive, attribute e function-like com `syn` e `quote`',
+      'Macros do ecossistema e o critério para não criar uma',
     ],
-    lab: 'Criar macros declarativas de validação no `catalogo-core`, sem esconder regras de negócio.',
-    lessons: [],
+    lab: 'Macros de validação `validar_campos!` e `validar_ou_erro!` no `catalogo-core`, acumulando erros e mapeando para a borda HTTP.',
+    lessons: [
+      {
+        id: '1-macro-rules',
+        slug: 'macro-rules',
+        title: 'Fundamentos de macro_rules!',
+      },
+      {
+        id: '2-repeticao-higiene',
+        slug: 'repeticao-higiene',
+        title: 'Repetição e higiene',
+      },
+      {
+        id: '3-exportacao-manutencao',
+        slug: 'exportacao-manutencao',
+        title: 'Exportação e manutenção',
+      },
+      {
+        id: '4-proc-macros',
+        slug: 'proc-macros',
+        title: 'Proc-macros',
+      },
+      {
+        id: '5-ecossistema-quando-nao-usar',
+        slug: 'ecossistema-quando-nao-usar',
+        title: 'Ecossistema e quando não usar',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-middle-module-4': {
     name: 'Módulo 04: Persistência avançada com Postgres e sqlx',

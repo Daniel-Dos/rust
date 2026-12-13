@@ -82,6 +82,8 @@ atomics). Você vai comparar os dois modelos o tempo todo.
 
 ## O que vem depois
 
-O Módulo 03 aprofunda macros; os demais seguem em publicação e aparecem na
-sidebar assim que forem liberados. Enquanto isso, revise a
-[ementa](../conteudo.md) e o [certificado do curso](../certificado.md).
+O [Módulo 03: Macros](../rust-module-3/index.md) aprofunda `macro_rules!` e
+proc-macros, sempre com o `catalogo-core` e o `catalogo-api` como projeto
+condutor. Os demais módulos da trilha aparecem na sidebar assim que forem
+publicados. Enquanto isso, revise a
+[ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o

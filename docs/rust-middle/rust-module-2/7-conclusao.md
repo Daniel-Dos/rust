@@ -98,9 +98,9 @@ está esperando por um evento, sem valor. Para shutdown com vários workers,
 <details>
 <summary>8. O erro diz que o future não é <code>Send</code> por causa de um <code>MutexGuard</code>. O que fazer?</summary>
 
-O guard do `std::sync::Mutex` está vivo em um `await`. Solte o guard antes (copie
-o valor, feche o escopo) — preferível — ou troque para `tokio::sync::Mutex`, cujo
-guard é `Send`. Não use `unsafe impl Send`.
+O guard do `std::sync::Mutex` está vivo em um `await`. Solte o guard antes
+(copie o valor, feche o escopo), que é a opção preferível, ou troque para
+`tokio::sync::Mutex`, cujo guard é `Send`. Não use `unsafe impl Send`.
 </details>
 
 ## Checklist do módulo
@@ -142,9 +142,10 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O **Módulo 03: Macros** aprofunda `macro_rules!` e proc-macros, sempre com o
-`catalogo-api` como projeto condutor. Os demais módulos da trilha aparecem na
-sidebar assim que forem publicados. Enquanto isso, revise a
+O [Módulo 03: Macros](../rust-module-3/index.md) aprofunda `macro_rules!` e
+proc-macros, sempre com o `catalogo-core` como projeto condutor. Os demais
+módulos da trilha aparecem na sidebar assim que forem publicados. Enquanto isso,
+revise a
 [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 

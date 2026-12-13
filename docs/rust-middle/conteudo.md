@@ -42,18 +42,18 @@ timeout/retry, semáforo e parada coordenada.
 
 ---
 
-## Módulo 03: Macros
+## [Módulo 03: Macros](./rust-module-3/index.md)
 
-- `macro_rules!`: fragmentos, repetição e higiene
-- Macros exportadas e `#[macro_export]`
-- Proc-macros: derives, attributes e function-like
-- Macros do ecossistema como usuário (`serde`, `tracing`) e quando não criar
-  uma
+- `macro_rules!`: braços, fragmentos e expansão em compilação
+- Repetição `$( ... ),*`, separadores e higiene com `$crate`
+- `#[macro_export]`, `cargo expand` e limites da macro declarativa
+- Proc-macros: derives, attributes e function-like com `syn` e `quote`
+- Macros do ecossistema e o critério para não criar uma
 
 ### 📌 Laboratório
 
-Criar macros declarativas de validação no `catalogo-core`, sem esconder regras
-de negócio.
+Macros de validação `validar_campos!` e `validar_ou_erro!` no `catalogo-core`,
+acumulando erros e mapeando para a borda HTTP.
 
 ---
 

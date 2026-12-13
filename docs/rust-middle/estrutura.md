@@ -42,7 +42,9 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
 2. **Módulo 02: Async e Tokio avançados**, disponível (veja o
    [índice do módulo](./rust-module-2/index.md)): runtime, tasks, cancelamento,
    timeouts/retries/backoff, canais do Tokio e futures `!Send`.
-3. **Módulo 03: Macros**, em publicação.
+3. **Módulo 03: Macros**, disponível (veja o
+   [índice do módulo](./rust-module-3/index.md)): `macro_rules!`, repetição e
+   higiene, exportação, proc-macros e quando não criar uma macro.
 4. **Módulo 04: Persistência avançada com Postgres e sqlx**, em publicação.
 5. **Módulo 05: Arquitetura e serde avançado**, em publicação.
 6. **Módulo 06: Mensageria com RabbitMQ e SQS**, em publicação.

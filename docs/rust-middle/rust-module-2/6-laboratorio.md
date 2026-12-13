@@ -16,7 +16,7 @@ import LessonComplete from '@site/src/components/LessonComplete';
 
 **Objetivo:** montar um importador assíncrono com fila limitada, consumidores
 concorrentes, busca de preço com timeout e retry, limite de concorrência e
-parada coordenada — tudo no Playground, com saída determinística.
+parada coordenada, sempre no Playground e com saída determinística.
 
 :::info[Laboratório opcional]
 Este laboratório não é exigido para o certificado. Ele combina as aulas 1 a 5;
