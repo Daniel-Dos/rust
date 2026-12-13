@@ -563,16 +563,48 @@ export const MODULES = {
   'rust-middle-module-2': {
     name: 'Módulo 02: Async e Tokio avançados',
     path: 'rust-middle/rust-module-2',
-    published: false,
+    published: true,
     syllabus: [
-      'Runtime multi-thread vs `current_thread` e `spawn_blocking`',
-      'Tasks, cancelamento e combinadores `select!`/`join!`',
-      'Timeouts, retries e backoff',
-      'Canais e sincronização do Tokio (`watch`, `Notify`, `Semaphore`)',
-      '`Send` entre `await`s, `!Send` futures e pitfalls de runtime manual',
+      'Runtime `multi_thread` vs `current_thread`, tasks, `JoinSet` e `spawn_blocking`',
+      'Cancelamento com `abort` e `select!`, cancel-safety e parada cooperativa',
+      'Timeouts por tentativa, retries com limite, backoff exponencial e jitter',
+      'Canais e sincronização do Tokio: `mpsc`, `watch`, `Notify` e `Semaphore`',
+      '`Send` entre `await`s, futures `!Send`, `LocalSet` e runtime manual',
     ],
-    lab: 'Evoluir o `catalogo-api` com importação assíncrona, timeouts, retries e shutdown gracioso de tasks.',
-    lessons: [],
+    lab: 'Importador assíncrono com fila limitada, consumidores concorrentes, timeout/retry, semáforo e parada coordenada.',
+    lessons: [
+      {
+        id: '1-runtime-tasks',
+        slug: 'runtime-tasks',
+        title: 'Runtime e tasks',
+      },
+      {
+        id: '2-cancelamento',
+        slug: 'cancelamento',
+        title: 'Cancelamento',
+      },
+      {
+        id: '3-timeouts-retries-backoff',
+        slug: 'timeouts-retries-backoff',
+        title: 'Timeouts, retries e backoff',
+      },
+      {
+        id: '4-canais-tokio',
+        slug: 'canais-tokio',
+        title: 'Canais e sincronização do Tokio',
+      },
+      {
+        id: '5-send-local-runtime',
+        slug: 'send-local-runtime',
+        title: 'Send, futures locais e runtime manual',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-middle-module-3': {
     name: 'Módulo 03: Macros',

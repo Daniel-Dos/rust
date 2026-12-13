@@ -95,7 +95,8 @@ Nada de `unsafe` aqui: tudo é `std`, sem dependência nova.
 
 ## O que vem depois
 
-Os próximos módulos da trilha intermediária aprofundam `async`/Tokio,
-persistência e o restante do percurso; estão em publicação e aparecem na
-sidebar assim que forem publicados. Enquanto isso, revise a
-[ementa](../conteudo.md) e o [certificado do curso](../certificado.md).
+O [Módulo 02: Async e Tokio avançados](../rust-module-2/index.md) aprofunda
+runtime, cancelamento, timeouts/retries, canais do Tokio e futures `!Send`. Os
+demais módulos da trilha aparecem na sidebar assim que forem publicados.
+Enquanto isso, revise a [ementa](../conteudo.md) e o
+[certificado do curso](../certificado.md).

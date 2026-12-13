@@ -150,8 +150,9 @@ em PDF, com a data de conclusão.
 
 ## O que vem depois
 
-Os próximos módulos da trilha intermediária, `async`/Tokio avançado,
-persistência, arquitetura e o restante do percurso, estão em publicação e
+O [Módulo 02: Async e Tokio avançados](../rust-module-2/index.md) já está
+disponível: runtime, tasks, cancelamento, timeouts/retries/backoff, canais do
+Tokio e futures `!Send`, sempre evoluindo o `catalogo-api`. Os módulos seguintes
 aparecem na sidebar assim que forem publicados. Enquanto isso, revise a
 [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md), e aplique o pool de
