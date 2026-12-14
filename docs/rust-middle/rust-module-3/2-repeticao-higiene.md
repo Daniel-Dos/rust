@@ -47,6 +47,10 @@ Três partes para ler:
 operação faz sentido: lista vazia é válida para `soma!`, não para “validar
 campos”.
 
+As chaves duplas em `=> {{ ... }}` têm dois papéis: a de fora delimita a
+expansão do braço; a de dentro cria um bloco Rust, necessário para abrigar
+`let` e a expressão final.
+
 Na expansão, você repete **só** o trecho que precisa do argumento. Se você
 repetir o inicializador `let mut total = 0;`, a macro gera um `let` por item e
 o resultado nunca acumula. A regra é: o que é código comum fica fora do
@@ -105,7 +109,11 @@ nem `self::item`; escreva `$crate::item`. `$crate` resolve sempre para o crate
 ```rust showLineNumbers
 macro_rules! preco_formatado {
     ($reais:expr) => {
-        format!("R$ {},{:02}", $crate::centavos!($reais) / 100, $crate::centavos!($reais) % 100)
+        format!(
+            "R$ {},{:02}",
+            $crate::centavos!($reais) / 100,
+            $crate::centavos!($reais) % 100
+        )
     };
 }
 ```

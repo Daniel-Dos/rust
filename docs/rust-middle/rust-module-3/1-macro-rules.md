@@ -30,7 +30,7 @@ e **sobre o quê** a metaprogramação roda explica boa parte do resto:
 
 | Linguagem | Mecanismo mais próximo | Roda | O que recebe |
 | --- | --- | --- | --- |
-| C | `#define` (pré-processador) | antes do parse | texto puro |
+| C | `#define` (pré-processador) | antes do parse | tokens de pré-processamento |
 | Go | nenhum; `go generate` + ferramenta | antes do build | arquivos `.go` |
 | Java | processador de anotações (Lombok, MapStruct) | durante a compilação | AST de anotações |
 | Python | decoradores e metaclasses | em runtime, ao definir | objetos |
@@ -38,8 +38,8 @@ e **sobre o quê** a metaprogramação roda explica boa parte do resto:
 
 Rust fica no meio do caminho entre C e Java: casa **sintaxe** (como o
 pré-processador) mas produz código que o compilador valida (como um processador
-de anotações). Não existe `eval` nem concatenação de strings no estilo C: uma
-expansão inválida é erro de compilação, não surpresa em runtime:
+de anotações). Não existe `eval` nem substituição textual de tokens como no C:
+uma expansão inválida é erro de compilação, não surpresa em runtime:
 
 ```rust showLineNumbers
 macro_rules! soma_tres {
@@ -52,6 +52,13 @@ fn main() {
     println!("{}", soma_tres!(1, 2, 3)); // vira 1 + 2 + 3
 }
 ```
+
+:::info[Macros didáticas]
+`soma_tres!` e, mais adiante, `total!` existem só para mostrar a sintaxe. Em
+código real, somar ou multiplicar valores é trabalho de função: ela é testável,
+aparece no autocomplete e devolve mensagem de erro melhor. O critério completo
+está na [aula 5](./5-ecossistema-quando-nao-usar.md).
+:::
 
 Dois efeitos práticos dessa escolha:
 
@@ -125,15 +132,28 @@ macro_rules! rotulo {
 }
 ```
 
-Três detalhes que costumam morder:
+Quatro detalhes que costumam morder:
 
 1. **ordem importa**: `$nome:ident` antes de `$nome:expr` é proposital. Um
    `ident` também casa como `expr`; invertendo, o primeiro braço nunca seria
    alcançado para nomes.
 2. **cada braço é uma lista de tokens**: `=>` separa padrão e expansão, e a
    expansão precisa ser uma expressão, um bloco ou uma sequência de itens.
-3. **A vírgula é literal**: `($nome:expr)` não aceita `rotulo!(42,)`. Se quiser
-   aceitar a vírgula final, escreva o padrão.
+   Quando ela tem `let`, escreva `{{ ... }}`: as chaves externas delimitam a
+   expansão do braço e as internas formam um bloco Rust válido.
+3. **A vírgula é literal**: `($nome:expr)` não aceita `rotulo!(42,)`. O padrão
+   precisa prever a vírgula; `$(,)?` a torna opcional, como a próxima aula
+   detalha:
+
+   ```rust showLineNumbers
+   macro_rules! rotulo {
+       ($nome:expr $(,)?) => { $nome.to_string() };
+   }
+   ```
+
+4. **o delimitador é livre**: toda macro aceita `()`, `[]` ou `{}` na chamada e
+   no padrão. `vec![...]`, `println!(...)` e `vec! { ... }` usam o mesmo
+   mecanismo; a escolha é estilística.
 
 ## Fragmentos: o que cada `$x:...` aceita
 
@@ -195,9 +215,9 @@ função não consegue.
 | --- | --- | --- |
 | Braço genérico antes do específico | o específico nunca é alcançado | ordene do mais restrito ao mais amplo |
 | Fragmento `expr` para sintaxe livre | erro de parse no argumento | use `tt` e monte manualmente |
-| Esquecer vírgula no padrão | chamada com vírgula não casa | inclua `,` ou `$(,)?` |
+| Esquecer vírgula no padrão | chamada com vírgula não casa | inclua `,` no padrão ou `$(,)?` |
 | Esperar que a macro veja tipos | ela só vê sintaxe | deixe o compilador checar após expandir |
-| Expansão sem bloco | erro de expressão no meio de `match` | use `{{ ... }}` quando precisar de statements |
+| Expansão com `let` sem bloco | erro de expressão no meio de `match` | use `{{ ... }}` quando precisar de statements |
 | Nome do módulo conflitando | erro de macro não encontrada | `#[macro_export]` e `crate::` (próximas aulas) |
 
 </div>
