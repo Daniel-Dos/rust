@@ -3,7 +3,7 @@
 macro_rules! rotulo {
     // Um braço por formato aceito: ident, expressão simples e par de valores.
     ($nome:ident) => {
-        stringify!($nome).to_owned()
+        stringify!($nome).to_string()
     };
     ($nome:expr) => {
         $nome.to_string()

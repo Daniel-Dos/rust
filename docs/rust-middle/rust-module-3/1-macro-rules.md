@@ -15,116 +15,103 @@ Ao final desta aula, você será capaz de:
 
 - explicar o que uma macro faz em tempo de compilação e por que não é
   substituição de texto;
-- escrever `macro_rules!` com um ou mais braços;
+- criar uma `macro_rules!` do zero, com um ou mais braços;
 - escolher o fragmento certo para cada argumento;
 - reconhecer uma chamada de macro no código que já escreve.
 
-## Uma macro é um casador de padrões de sintaxe
+## O que uma macro faz
 
-Uma função recebe **valores**. Uma macro recebe **código-fonte** e devolve
-mais código-fonte. O compilador expande a chamada antes de checar tipos, como
-se você tivesse digitado o resultado.
+Uma função recebe **valores**. Uma macro recebe **código-fonte** e devolve mais
+código-fonte. O compilador expande a chamada antes de checar tipos, como se você
+tivesse digitado o resultado.
 
-Cada linguagem resolveu isso de um jeito diferente, e a diferença de **quando**
-e **sobre o quê** a metaprogramação roda explica boa parte do resto:
+Não é substituição de texto: o compilador casa a **estrutura dos tokens** do
+argumento, e a expansão precisa ser Rust válido. Se a macro gerar algo inválido,
+o erro aparece na compilação, não em runtime.
 
-| Linguagem | Mecanismo mais próximo | Roda | O que recebe |
-| --- | --- | --- | --- |
-| C | `#define` (pré-processador) | antes do parse | tokens de pré-processamento |
-| Go | nenhum; `go generate` + ferramenta | antes do build | arquivos `.go` |
-| Java | processador de anotações (Lombok, MapStruct) | durante a compilação | AST de anotações |
-| Python | decoradores e metaclasses | em runtime, ao definir | objetos |
-| Rust | `macro_rules!` e proc-macros | durante a compilação | tokens/AST |
+:::info[Vindo de C]
+Em C, `#define` substitui texto antes do parse. Em Rust, a macro recebe tokens e
+a expansão é validada pelo compilador: não há concatenação de strings, e sim
+tokens que precisam formar Rust válido.
+:::
 
-Rust fica no meio do caminho entre C e Java: casa **sintaxe** (como o
-pré-processador) mas produz código que o compilador valida (como um processador
-de anotações). Não existe `eval` nem substituição textual de tokens como no C:
-uma expansão inválida é erro de compilação, não surpresa em runtime:
+## Criando a primeira macro
+
+Comece com o menor exemplo possível: uma macro que calcula o quadrado de uma
+expressão. A definição tem nome, padrão e expansão; a chamada usa `!` para
+deixar claro que é macro, não função.
 
 ```rust showLineNumbers
-macro_rules! soma_tres {
-    ($a:expr, $b:expr, $c:expr) => {
-        $a + $b + $c
+macro_rules! quadrado {
+    ($valor:expr) => {
+        $valor * $valor
     };
 }
 
 fn main() {
-    println!("{}", soma_tres!(1, 2, 3)); // vira 1 + 2 + 3
+    println!("{}", quadrado!(5));     // 25
+    println!("{}", quadrado!(1 + 2)); // 9
 }
 ```
 
-:::info[Macros didáticas]
-`soma_tres!` e, mais adiante, `total!` existem só para mostrar a sintaxe. Em
-código real, somar ou multiplicar valores é trabalho de função: ela é testável,
-aparece no autocomplete e devolve mensagem de erro melhor. O critério completo
-está na [aula 5](./5-ecossistema-quando-nao-usar.md).
-:::
+Lendo de fora para dentro:
 
-Dois efeitos práticos dessa escolha:
+| Parte | O que faz |
+| --- | --- |
+| `macro_rules! quadrado` | abre a definição e dá o nome da macro |
+| `($valor:expr)` | padrão: um argumento chamado `$valor`, capturado como expressão |
+| `=>` | separa o padrão da expansão |
+| `$valor * $valor` | expansão: o código em que a chamada se transforma |
+| `;` | separa esta regra da próxima (o último `;` é opcional) |
+| `quadrado!(5)` | chamada: o compilador substitui por `5 * 5` |
 
-- o compilador valida a expansão: um argumento errado gera erro de Rust normal,
-  com span apontando o local da chamada;
-- a macro não vê tipos. Ela sabe que recebeu uma **expressão**, não que ela é
-  `i64` ou `String`. Quem resolve tipos é o compilador depois da expansão.
+Três detalhes importantes:
 
-## Rust × Go × Java × Python: onde a macro entra
+- `$valor` é uma **metavariável**: ela guarda o fragmento que casou com o padrão
+  (uma expressão, neste caso), não o valor calculado.
+- `expr` é o **fragmento**: diz que `$valor` aceita uma expressão. Na próxima
+  seção você vê os fragmentos mais usados.
+- no mesmo escopo textual, a definição precisa vir **antes** da chamada. A aula
+  3 mostra como exportar a macro para outros módulos e crates.
 
-Go não tem macro: não existe expansão em tempo de compilação. O que existe é
-**geração de código por ferramenta**: `//go:generate` marca um comando que você
-roda à mão (`go generate`) para escrever arquivos `.go` antes do build
-(`stringer`, `mockgen`, `sqlc`). O resultado é código comum, versionado no
-repositório; não há sintaxe nova.
+O fragmento `expr` captura a expressão inteira como uma unidade. Por isso
+`quadrado!(1 + 2)` equivale a `(1 + 2) * (1 + 2)` e imprime `9`: a
+multiplicação não “vaza” para os operandos. É diferente de uma substituição cega
+de texto.
 
-Java chega mais perto com **processador de anotações**: ele roda durante a
-compilação, lê a anotação e gera `.java` (é assim que Lombok e MapStruct
-funcionam). Python fica no outro extremo: o decorador roda **em runtime**, no
-momento em que a função ou classe é definida, e envolve o objeto: não gera
-sintaxe nova.
+## Fragmentos mais usados: o que cada `$x:...` aceita
 
-Em Rust, `#[derive(Serialize)]` e `println!` fazem o mesmo trabalho **dentro** do
-compilador, sem arquivo intermediário:
+Depois de `expr`, os fragmentos que você mais vai encontrar são:
 
-| Necessidade | Rust | Go | Java | Python |
-| --- | --- | --- | --- | --- |
-| Variádicos com formato | `println!` (checagem em compilação) | `fmt.Printf` (runtime; `go vet` ajuda) | `String.format` (runtime) | f-string/`format` (runtime) |
-| Código derivado de um tipo | `#[derive(...)]` | gerador + `//go:generate` | processador de anotações | `@dataclass` (runtime) |
-| Açúcar de sintaxe local | `macro_rules!` | helper explícito | anotação + processor | decorador |
-| Comportamento por tipo | trait ou generics | interface ou generics | interface ou generics | duck typing / `Protocol` |
-| Depurar o que foi gerado | `cargo expand` | debugger, arquivo no repo | debugger, fontes em `target/` | `inspect`, debugger |
+| Fragmento | Casa com | Exemplo |
+| --- | --- | --- |
+| `expr` | qualquer expressão | `1 + 2`, `&sku`, `vec![1]` |
+| `ident` | identificador | `quantidade`, `sku` |
+| `ty` | tipo | `Vec<String>`, `u32` |
+| `literal` | literal | `"SKU-001"`, `42`, `true` |
+| `path` | caminho | `std::io::Result` |
+| `tt` | **um** token ou grupo delimitado | `[1, 2]`, `+`, `nome` |
+| `block` | bloco `{ ... }` | `{ let x = 1; x }` |
+| `stmt` | statement sem o `;` final | `let x = 1` |
+| `item` | item (fn, struct...) | `fn f() {}` |
 
-Um contraste que aparece no dia a dia:
-
-```go showLineNumbers
-// Go: o verbo errado só aparece na saída, em runtime.
-fmt.Printf("sku: %d\n", "SKU-001") // imprime sku: %!d(string=SKU-001)
-```
-
-```rust showLineNumbers
-// Rust: o tipo que não implementa `Display` não compila.
-let itens: Vec<i32> = vec![1, 2];
-println!("itens: {}", itens); // erro[E0277]: `Vec<i32>` não implementa `Display`
-```
-
-Java e Python ficam no meio: `String.format("%d", "SKU-001")` compila e lança
-`IllegalFormatConversionException` ao executar; `f"{valor:d}"` com `str` lança
-`ValueError` na hora de formatar. Em Rust, o tipo incompatível nem gera binário.
-
-E o custo é o inverso: em Go e Java, o código gerado é visível e depurável com o
-debugger comum, mas exige rodar a ferramenta e manter o arquivo gerado; em
-Python, o decorador é fácil de escrever e impossível de checar antes de rodar;
-em Rust, a expansão é invisível, o que dá mais poder e exige `cargo expand`
-quando algo dá errado. Nenhuma das quatro é melhor em tudo: cada uma troca
-poder de metaprogramação por previsibilidade.
+`tt` é a válvula de escape: quando a gramática do argumento é livre (DSL
+própria, como `html!` ou `sql!`), você casa token por token e monta o que
+quiser. Para o resto, prefira o fragmento mais específico possível, que dá
+mensagens de erro melhores.
 
 ## Braços: a macro escolhe pelo formato, não pelo valor
 
-Cada braço começa com um padrão. O compilador tenta os braços **na ordem** e
-usa o primeiro que casa:
+Agora que você sabe o que cada `$x:...` aceita, dá para combinar formatos. Uma
+macro pode ter várias regras; o compilador tenta os braços **na ordem** e usa o
+primeiro que casa. Por exemplo, um rótulo que aceite um nome, um número ou um par
+valor/unidade precisa de três formatos — uma função não daria conta dessa
+variedade de sintaxe:
 
 ```rust showLineNumbers
 macro_rules! rotulo {
     // 1) um identificador vira o próprio nome, como string
-    ($nome:ident) => { stringify!($nome).to_owned() };
+    ($nome:ident) => { stringify!($nome).to_string() };
     // 2) uma expressão vira texto pelo Display
     ($nome:expr) => { $nome.to_string() };
     // 3) um par vira "valor unidade"
@@ -132,15 +119,19 @@ macro_rules! rotulo {
 }
 ```
 
+`stringify!` devolve o nome como `&str`; `.to_string()` alinha o tipo com os
+outros braços, que também devolvem `String`.
+
 Quatro detalhes que costumam morder:
 
 1. **ordem importa**: `$nome:ident` antes de `$nome:expr` é proposital. Um
    `ident` também casa como `expr`; invertendo, o primeiro braço nunca seria
    alcançado para nomes.
 2. **cada braço é uma lista de tokens**: `=>` separa padrão e expansão, e a
-   expansão precisa ser uma expressão, um bloco ou uma sequência de itens.
-   Quando ela tem `let`, escreva `{{ ... }}`: as chaves externas delimitam a
-   expansão do braço e as internas formam um bloco Rust válido.
+   expansão precisa ser válida na posição da chamada (expressão, statement,
+   item, tipo ou padrão). Quando ela tem `let`, escreva `{{ ... }}`: as chaves
+   externas delimitam a expansão do braço e as internas formam um bloco Rust
+   válido.
 3. **A vírgula é literal**: `($nome:expr)` não aceita `rotulo!(42,)`. O padrão
    precisa prever a vírgula; `$(,)?` a torna opcional, como a próxima aula
    detalha:
@@ -154,25 +145,6 @@ Quatro detalhes que costumam morder:
 4. **o delimitador é livre**: toda macro aceita `()`, `[]` ou `{}` na chamada e
    no padrão. `vec![...]`, `println!(...)` e `vec! { ... }` usam o mesmo
    mecanismo; a escolha é estilística.
-
-## Fragmentos: o que cada `$x:...` aceita
-
-| Fragmento | Casa com | Exemplo |
-| --- | --- | --- |
-| `expr` | qualquer expressão | `1 + 2`, `&sku`, `vec![1]` |
-| `ident` | identificador | `quantidade`, `sku` |
-| `ty` | tipo | `Vec<String>`, `u32` |
-| `literal` | literal | `"SKU-001"`, `42`, `true` |
-| `path` | caminho | `std::io::Result` |
-| `tt` | **um** token qualquer | `(`, `+`, `nome` |
-| `block` | bloco `{ ... }` | `{ let x = 1; x }` |
-| `stmt` | statement | `let x = 1;` |
-| `item` | item (fn, struct...) | `fn f() {}` |
-
-`tt` é a válvula de escape: quando a gramática do argumento é livre (DSL
-própria, como `html!` ou `sql!`), você casa token por token e monta o que
-quiser. Para o resto, prefira o fragmento mais específico possível, que dá
-mensagens de erro melhores.
 
 ## Exemplo: uma macro com três formatos
 
@@ -199,11 +171,22 @@ O que observar:
   intermediária. Se você trocar por `total!("2", 1050)`, o erro aparece na
   expansão, apontando `*`.
 
-:::info[Macros do dia a dia]
-`println!`, `format!`, `vec!`, `assert_eq!`, `matches!` e `write!` são todas
-`macro_rules!`. Elas existem porque precisam aceitar **quantidade variável** de
-argumentos e checar a string de formato em tempo de compilação, algo que uma
-função não consegue.
+:::tip[Experimente]
+No snippet acima, tente:
+
+- criar um `cubo!` que eleva a expressão ao cubo e chamar `cubo!(1 + 2)`;
+- inverter os braços `ident` e `expr` e comparar `rotulo!(quantidade)`;
+- chamar `rotulo!(42,)`, ler o erro e ajustar o braço de expressão para
+  `($nome:expr $(,)?)`.
+:::
+
+:::info[Macros didáticas]
+`quadrado!` e `total!` existem só para mostrar a sintaxe. Em código real,
+calcular valores é trabalho de função: ela é testável, aparece no autocomplete
+e devolve mensagem de erro melhor. A expansão repete os tokens:
+`quadrado!(proximo())` chamaria `proximo()` duas vezes — outro motivo para
+preferir função. O critério completo está na
+[aula 5](./5-ecossistema-quando-nao-usar.md).
 :::
 
 <div className="row">
@@ -214,11 +197,12 @@ função não consegue.
 | Erro | O que acontece | Correção |
 | --- | --- | --- |
 | Braço genérico antes do específico | o específico nunca é alcançado | ordene do mais restrito ao mais amplo |
-| Fragmento `expr` para sintaxe livre | erro de parse no argumento | use `tt` e monte manualmente |
 | Esquecer vírgula no padrão | chamada com vírgula não casa | inclua `,` no padrão ou `$(,)?` |
+| Usar `tt` para expressão | você remonta os tokens e a precedência pode mudar | prefira `expr` |
+| Expandir o argumento mais de uma vez | efeito colateral duplicado | avalie em uma variável na expansão |
 | Esperar que a macro veja tipos | ela só vê sintaxe | deixe o compilador checar após expandir |
-| Expansão com `let` sem bloco | erro de expressão no meio de `match` | use `{{ ... }}` quando precisar de statements |
-| Nome do módulo conflitando | erro de macro não encontrada | `#[macro_export]` e `crate::` (próximas aulas) |
+| Expansão com `let` sem bloco | erro de expressão no ponto da chamada | use `{{ ... }}` quando precisar de statements |
+| Definir depois de usar | erro de macro não encontrada | mova a definição para cima |
 
 </div>
 <div className="col col--5">
@@ -237,16 +221,19 @@ função não consegue.
 
 - Macro recebe sintaxe e devolve sintaxe; a expansão é validada pelo compilador
   antes da checagem de tipos.
+- Para criar uma: `macro_rules! nome`, um padrão entre parênteses, `=>` e a
+  expansão.
 - Braços são testados na ordem; o padrão é decidido pelo **formato**, não pelo
   valor.
 - Escolha o fragmento mais específico que funcione; `tt` é para sintaxe livre.
-- Sem `#[macro_export]`, a macro só existe onde foi definida (assunto da aula 3).
+- `expr` captura a expressão inteira; a expansão repete tokens, então cuidado
+  com efeitos colaterais.
 
 <LessonComplete
     moduleId="rust-middle-module-3"
     lessonId="1-macro-rules"
 />
 
-Agora que uma macro de um argumento funciona, o próximo passo é aceitar listas
-de tamanho variável. Próxima aula:
+Agora que uma macro com número fixo de argumentos funciona, o próximo passo é
+aceitar listas de tamanho variável. Próxima aula:
 [Repetição e higiene](./2-repeticao-higiene.md).

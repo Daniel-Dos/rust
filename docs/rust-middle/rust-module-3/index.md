@@ -21,7 +21,7 @@ repetem nos handlers e nas rotinas de importação. A meta não é esconder regr
 de negócio dentro de macro, mas eliminar repetição mecânica sem perder
 mensagem de erro, teste nem legibilidade.
 
-Macro em Rust não é pré-processador de texto como no C: o compilador casa
+Macro em Rust não é substituição de texto como no C: o compilador casa
 **padrões de sintaxe** e gera código já validado. Isso muda o que dá para
 fazer e, principalmente, o que aparece quando você erra.
 

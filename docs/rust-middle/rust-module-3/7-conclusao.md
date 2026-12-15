@@ -40,16 +40,17 @@ Responda antes de abrir cada resposta.
 
 Porque o padrão casa **tokens e fragmentos de sintaxe** e a expansão precisa ser
 Rust válido. O compilador valida o resultado e emite erros normais, com span no
-local da chamada. Não há `eval` nem concatenação de strings como no `#define` do
-C.
+local da chamada. Não há `eval`: a expansão é feita em tokens, não concatenando
+strings.
 </details>
 
 <details>
 <summary>2. Para que serve o fragmento <code>tt</code>?</summary>
 
-Para casar **um** token qualquer. É a válvula de escape quando a gramática do
-argumento é livre (DSLs como `sql!` e `html!`). Para o resto, prefira `expr`,
-`ident`, `ty` ou `literal`, que produzem mensagens de erro melhores.
+Para casar **um** token ou grupo delimitado. É a válvula de escape quando a
+gramática do argumento é livre (DSLs como `sql!` e `html!`). Para o resto,
+prefira `expr`, `ident`, `ty` ou `literal`, que produzem mensagens de erro
+melhores.
 </details>
 
 <details>
