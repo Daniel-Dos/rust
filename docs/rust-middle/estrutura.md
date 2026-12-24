@@ -52,7 +52,10 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
 5. **Módulo 05: Arquitetura e serde avançado**, disponível (veja o
    [índice do módulo](./rust-module-5/index.md)): camadas e domínio puro,
    composition root, `serde` avançado, configuração tipada e erros por camada.
-6. **Módulo 06: Mensageria com RabbitMQ e SQS**, em publicação.
+6. **Módulo 06: Mensageria com RabbitMQ e SQS**, disponível (veja o
+   [índice do módulo](./rust-module-6/index.md)): fundamentos de entrega e
+   DLQ, RabbitMQ com `lapin`, SQS via Floci, idempotência e ordem, shutdown
+   gracioso e operação.
 7. **Módulo 07: Segurança**, em publicação.
 8. **Módulo 08: Performance e profiling**, em publicação.
 

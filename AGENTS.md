@@ -61,7 +61,7 @@ static/
 
 - A página de conclusão do módulo renderiza `<ModuleCertificate ... />` com `moduleId` e `moduleName`, e **não** recebe `<LessonComplete>` nem entra em `lessons`.
 - Use links relativos entre aulas (`./5-variaveis-tipos.md`).
-- Todo bloco de código em MDX deve abrir com `showLineNumbers`, como nos Módulos 01 e 02: `rust showLineNumbers`, `bash showLineNumbers`, `toml showLineNumbers`. A única exceção são saídas de programa em `text`, que não recebem numeração.
+- Todo bloco de código em MDX deve abrir com `showLineNumbers`, como nos Módulos 01 e 02: `rust showLineNumbers`, `bash showLineNumbers`, `toml showLineNumbers`. As únicas exceções são saídas de programa em `text`, que não recebem numeração, e diagramas em blocos `mermaid`.
 - Exemplos completos, compiláveis e comentados quando necessário.
 - Referência de Rust do curso: **Rust 1.100** e **edition 2024**. Antes de afirmar APIs, comportamento, mensagens de erro ou saídas, consulte as fontes oficiais na versão de referência:
   - [Rust Book](https://doc.rust-lang.org/book/): linguagem, capítulos conceituais e exemplos;
@@ -173,7 +173,7 @@ O `especialista-cursos-rust` cuida da qualidade didática e editorial; mudanças
 - [ ] Nenhum link quebrado.
 - [ ] Conteúdo consistente com a ementa e o módulo anterior/próximo.
 - [ ] Exemplos de código compilam.
-- [ ] Todo bloco de código em MDX usa `showLineNumbers`, exceto saídas em `text`.
+- [ ] Todo bloco de código em MDX usa `showLineNumbers`, exceto saídas em `text` e diagramas `mermaid`.
 - [ ] APIs, comportamento e mensagens conferidos no Rust Book, no Edition Guide e na documentação oficial.
 - [ ] Módulo aderente à ementa (`conteudo.md`) e à entrada de `modules.js`.
 - [ ] Texto adequado a quem já programa, sem tutorial de conceitos universais.

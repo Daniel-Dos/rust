@@ -7,7 +7,7 @@ sidebar_label: Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
-módulo a módulo. Os Módulos 01 a 05 já estão publicados; os demais entram em
+módulo a módulo. Os Módulos 01 a 06 já estão publicados; os demais entram em
 publicação na ordem abaixo.
 
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
@@ -88,17 +88,23 @@ tipada, composição explícita e erros por camada.
 
 ---
 
-## Módulo 06: Mensageria com RabbitMQ e SQS
+## [Módulo 06: Mensageria com RabbitMQ e SQS](./rust-module-6/index.md)
 
-- Produtores e consumidores: ack/nack, redelivery e DLQ
-- Idempotência, correlation id e ordem das mensagens
-- SQS e RabbitMQ locais com Floci no `compose.yaml`
-- Shutdown gracioso de consumers e testes com filas reais
+- Fundamentos: fila, competing consumers, ack/nack, redelivery, DLQ e
+  at-least-once versus exactly-once efetivo
+- RabbitMQ com `lapin`: topologia durável, publisher confirm, prefetch, DLX e
+  reconstrução de consumo
+- SQS com Floci: fila e DLQ com Redrive Policy, long polling, visibility
+  timeout, FIFO, batching e clientes em outras linguagens
+- Idempotência com inbox no Postgres, `correlation_id`, poison message, retry
+  com backoff e ordem
+- Shutdown gracioso com `CancellationToken`, testes com filas reais,
+  observabilidade e checklist de operação
 
 ### 📌 Laboratório
 
-Colocar a importação do catálogo em uma fila (SQS ou RabbitMQ via Floci) com
-DLQ e consumo idempotente.
+Publicar e consumir a importação do catálogo em SQS via Floci, com ack/nack,
+DLQ, inbox idempotente no Postgres e shutdown gracioso.
 
 ---
 

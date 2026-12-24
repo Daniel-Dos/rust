@@ -747,15 +747,48 @@ export const MODULES = {
   'rust-middle-module-6': {
     name: 'Módulo 06: Mensageria com RabbitMQ e SQS',
     path: 'rust-middle/rust-module-6',
-    published: false,
+    published: true,
     syllabus: [
-      'Produtores e consumidores: ack/nack, redelivery e DLQ',
-      'Idempotência, correlation id e ordem das mensagens',
-      'SQS e RabbitMQ locais com Floci no `compose.yaml`',
-      'Shutdown gracioso de consumers e testes com filas reais',
+      'Fundamentos de mensageria: fila, ack/nack, redelivery, DLQ e at-least-once',
+      'RabbitMQ com `lapin`: topologia durável, publisher confirm, prefetch e DLX',
+      'SQS com Floci: fila e DLQ, long polling, visibilidade, FIFO e batching',
+      'Idempotência no Postgres, `correlation_id`, poison message e ordem',
+      'Shutdown gracioso com `CancellationToken`, testes com fila real e operação',
     ],
-    lab: 'Colocar a importação do catálogo em uma fila (SQS ou RabbitMQ via Floci) com DLQ e consumo idempotente.',
-    lessons: [],
+    lab: 'Publicar e consumir a importação do catálogo em SQS via Floci, com ack/nack, DLQ, inbox idempotente no Postgres e shutdown gracioso.',
+    lessons: [
+      {
+        id: '1-fundamentos-brokers',
+        slug: 'fundamentos-brokers',
+        title: 'Fundamentos e brokers',
+      },
+      {
+        id: '2-rabbitmq-lapin',
+        slug: 'rabbitmq-lapin',
+        title: 'RabbitMQ com lapin',
+      },
+      {
+        id: '3-sqs-floci',
+        slug: 'sqs-floci',
+        title: 'SQS com Floci',
+      },
+      {
+        id: '4-idempotencia-correlacao-ordem',
+        slug: 'idempotencia-correlacao-ordem',
+        title: 'Idempotência e ordem',
+      },
+      {
+        id: '5-shutdown-testes-operacao',
+        slug: 'shutdown-testes-operacao',
+        title: 'Shutdown e operação',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-middle-module-7': {
     name: 'Módulo 07: Segurança',

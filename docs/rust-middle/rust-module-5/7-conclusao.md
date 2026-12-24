@@ -176,10 +176,10 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O **Módulo 06: Mensageria com RabbitMQ e SQS** coloca a importação do catálogo
-em uma fila, com ack/nack, redelivery, DLQ, idempotência e shutdown gracioso
-dos consumidores. Enquanto ele não sai, consulte a [ementa](../conteudo.md), a
-[estrutura da trilha](../estrutura.md) e o
+O [Módulo 06: Mensageria com RabbitMQ e SQS](../rust-module-6/index.md) coloca
+a importação do catálogo em uma fila, com ack/nack, redelivery, DLQ,
+idempotência e shutdown gracioso dos consumidores. Consulte também a
+[ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 
 Até a próxima!
