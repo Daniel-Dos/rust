@@ -60,7 +60,10 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
    [índice do módulo](./rust-module-7/index.md)): validação e menor privilégio,
    segredos, headers e CORS, Argon2id e JWT, auditoria de dependências com
    `cargo deny` e logs sem segredos nem PII.
-8. **Módulo 08: Performance e profiling**, em publicação.
+8. **Módulo 08: Performance e profiling**, disponível (veja o
+   [índice do módulo](./rust-module-8/index.md)): medição com `criterion`,
+   profiling de CPU e heap, alocações e bloqueios em `async`, paralelismo com
+   `rayon` e perfil de release com LTO.
 
 A [ementa completa](./conteudo.md) lista o conteúdo e o laboratório de cada
 módulo, publicados ou não. Siga os módulos na ordem: o projeto condutor assume

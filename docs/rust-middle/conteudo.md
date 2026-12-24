@@ -7,8 +7,8 @@ sidebar_label: Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
-módulo a módulo. Os Módulos 01 a 07 já estão publicados; os demais entram em
-publicação na ordem abaixo.
+módulo a módulo. Os Módulos 01 a 08 já estão publicados; o projeto final
+opcional entra em publicação depois.
 
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
 
@@ -128,18 +128,25 @@ redigidos e auditoria) e validar dependências com `cargo deny check`.
 
 ---
 
-## Módulo 08: Performance e profiling
+## [Módulo 08: Performance e profiling](./rust-module-8/index.md)
 
-- Medir antes de otimizar: benches com `criterion`
-- Profiling: flame graphs, `perf` e counters do runtime
-- Alocações, clones e bloqueios escondidos em async
-- Paralelismo com `rayon` quando compensa, e quando não compensa
-- Profile de release: LTO, `codegen-units` e medição pós-otimização
+- Medir antes de otimizar: baseline, `criterion`, warm-up, amostras,
+  `std::hint::black_box` e armadilhas de microbenchmark
+- Profiling: CPU time versus wall time, símbolos, `perf`, `cargo flamegraph`,
+  `samply`, `pprof`, leitura de flame graph, `dhat` e `RuntimeMetrics`
+- Alocações, clones e bloqueios escondidos em async: `&str`/`Cow`, capacidade,
+  `MutexGuard` e `.await`, `spawn_blocking` e canais limitados
+- Paralelismo com `rayon` quando compensa: `par_iter`, `fold`/`reduce`, lei de
+  Amdahl, speedup medido e quando não usar
+- Profile de release: `dev`/`release`/`bench`, `opt-level`, LTO,
+  `codegen-units`, `strip`, `target-cpu=native` e validação pós-otimização
 
 ### 📌 Laboratório
 
-Benchmarkar o pipeline de importação do catálogo, achar o gargalo dominante e
-otimizar com medição antes/depois.
+Benchmarkar o pipeline de importação do catálogo em quatro etapas cumulativas
+(baseline com `criterion`, diagnóstico de alocações e fases, otimização com
+empréstimos e `rayon`, release com LTO e validação), mantendo checksum e
+contagem iguais.
 
 ---
 

@@ -839,16 +839,48 @@ export const MODULES = {
   'rust-middle-module-8': {
     name: 'Módulo 08: Performance e profiling',
     path: 'rust-middle/rust-module-8',
-    published: false,
+    published: true,
     syllabus: [
-      'Medir antes de otimizar: benches com `criterion`',
-      'Profiling: flame graphs, `perf` e counters do runtime',
+      'Medir antes de otimizar: benches com `criterion`, warm-up, amostras e `black_box`',
+      'Profiling: flame graphs, `perf`/`cargo flamegraph`/`samply`/`pprof`, `dhat` e counters do runtime',
       'Alocações, clones e bloqueios escondidos em async',
       'Paralelismo com `rayon` quando compensa, e quando não compensa',
-      'Profile de release: LTO, `codegen-units` e medição pós-otimização',
+      'Profile de release: LTO, `codegen-units`, `strip` e medição pós-otimização',
     ],
-    lab: 'Benchmarkar o pipeline de importação do catálogo, achar o gargalo dominante e otimizar com medição antes/depois.',
-    lessons: [],
+    lab: 'Benchmarkar o pipeline de importação do catálogo em quatro etapas cumulativas (baseline com criterion, diagnóstico de alocações e fases, otimização com empréstimos e rayon, release com LTO e validação), mantendo checksum e contagem iguais.',
+    lessons: [
+      {
+        id: '1-medir-antes-criterion',
+        slug: 'medir-antes-criterion',
+        title: 'Medir antes de otimizar',
+      },
+      {
+        id: '2-profiling-flamegraph-counters',
+        slug: 'profiling-flamegraph-counters',
+        title: 'Profiling, flame graphs e counters',
+      },
+      {
+        id: '3-alocacoes-clones-async',
+        slug: 'alocacoes-clones-async',
+        title: 'Alocações, clones e bloqueios em async',
+      },
+      {
+        id: '4-paralelismo-rayon',
+        slug: 'paralelismo-rayon',
+        title: 'Paralelismo com rayon',
+      },
+      {
+        id: '5-release-lto-medicao',
+        slug: 'release-lto-medicao',
+        title: 'Release, LTO e pós-otimização',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
 };
 

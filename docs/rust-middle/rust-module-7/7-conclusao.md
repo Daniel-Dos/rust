@@ -168,8 +168,8 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O **Módulo 08: Performance e profiling** ainda não foi publicado. Enquanto
-isso, consulte a [ementa](../conteudo.md), a
+O **projeto final opcional** da trilha intermediária ainda não foi publicado.
+Enquanto isso, consulte a [ementa](../conteudo.md), a
 [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 
