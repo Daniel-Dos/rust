@@ -793,16 +793,48 @@ export const MODULES = {
   'rust-middle-module-7': {
     name: 'Módulo 07: Segurança',
     path: 'rust-middle/rust-module-7',
-    published: false,
+    published: true,
     syllabus: [
-      'Validação de entrada, binds parametrizados e menor privilégio',
-      'Segredos por ambiente, headers de segurança e CORS',
-      'Autenticação e autorização sem reinventar a roda',
-      'Auditoria de dependências (`cargo audit`/`cargo deny`) e checklist de hardening',
-      'Logs sem segredos nem PII',
+      'Validação na fronteira, binds parametrizados, allowlist de ordenação e menor privilégio',
+      'Segredos com `secrecy`, headers de segurança, CORS por allowlist e headers sensíveis',
+      'Autenticação com Argon2id e JWT bearer, autorização por papel e `401`/`403`',
+      'Auditoria de dependências com `cargo audit`/`cargo deny`, `deny.toml`, CI e checklist de hardening',
+      'Logs sem segredos nem PII, auditoria separada e teste de redação',
     ],
-    lab: 'Aplicar um checklist de hardening no `catalogo-api` e comprovar cada item com um teste.',
-    lessons: [],
+    lab: 'Endurecer o `catalogo-api` contra Postgres real em quatro etapas (fronteira e role mínima, segredos/CORS/headers, login JWT com papéis, logs redigidos e auditoria) e fechar com `cargo deny check`.',
+    lessons: [
+      {
+        id: '1-fronteira-entrada',
+        slug: 'fronteira-entrada',
+        title: 'Validação e menor privilégio',
+      },
+      {
+        id: '2-segredos-headers-cors',
+        slug: 'segredos-headers-cors',
+        title: 'Segredos, headers e CORS',
+      },
+      {
+        id: '3-autenticacao-autorizacao',
+        slug: 'autenticacao-autorizacao',
+        title: 'Autenticação e autorização',
+      },
+      {
+        id: '4-auditoria-hardening',
+        slug: 'auditoria-hardening',
+        title: 'Auditoria e hardening',
+      },
+      {
+        id: '5-logs-sem-segredos',
+        slug: 'logs-sem-segredos',
+        title: 'Logs sem segredos nem PII',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-middle-module-8': {
     name: 'Módulo 08: Performance e profiling',

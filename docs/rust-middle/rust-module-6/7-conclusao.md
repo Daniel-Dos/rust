@@ -185,9 +185,10 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O **Módulo 07: Segurança** aplica validação de entrada, segredos por ambiente,
-autenticação e autorização, auditoria de dependências e hardening no
-`catalogo-api`. Ele ainda não foi publicado; enquanto isso, consulte a
+O [Módulo 07: Segurança](../rust-module-7/index.md) aplica validação de entrada,
+segredos por ambiente, autenticação e autorização, auditoria de dependências e
+logs sem PII no `catalogo-api`. Siga para o módulo 07; o Módulo 08: Performance
+e profiling ainda não foi publicado. Enquanto isso, consulte a
 [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 

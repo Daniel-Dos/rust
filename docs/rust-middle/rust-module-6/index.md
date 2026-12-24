@@ -224,8 +224,9 @@ Playground**: precisam de Docker com os containers do compose.
 
 ## O que vem depois
 
-O Módulo 07: Segurança aplica validação, segredos, autenticação, auditoria de
-dependências e hardening no `catalogo-api`; ele ainda não foi publicado.
-Enquanto isso, consulte a [ementa](../conteudo.md), a
+O [Módulo 07: Segurança](../rust-module-7/index.md) está publicado e aplica
+validação, segredos, autenticação com JWT, auditoria de dependências e logs
+sem PII no `catalogo-api`. O Módulo 08: Performance e profiling ainda não foi
+publicado; enquanto isso, consulte a [ementa](../conteudo.md), a
 [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).

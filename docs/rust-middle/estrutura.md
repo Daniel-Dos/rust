@@ -56,7 +56,10 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
    [índice do módulo](./rust-module-6/index.md)): fundamentos de entrega e
    DLQ, RabbitMQ com `lapin`, SQS via Floci, idempotência e ordem, shutdown
    gracioso e operação.
-7. **Módulo 07: Segurança**, em publicação.
+7. **Módulo 07: Segurança**, disponível (veja o
+   [índice do módulo](./rust-module-7/index.md)): validação e menor privilégio,
+   segredos, headers e CORS, Argon2id e JWT, auditoria de dependências com
+   `cargo deny` e logs sem segredos nem PII.
 8. **Módulo 08: Performance e profiling**, em publicação.
 
 A [ementa completa](./conteudo.md) lista o conteúdo e o laboratório de cada

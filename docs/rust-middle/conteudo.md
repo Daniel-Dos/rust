@@ -7,7 +7,7 @@ sidebar_label: Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
-módulo a módulo. Os Módulos 01 a 06 já estão publicados; os demais entram em
+módulo a módulo. Os Módulos 01 a 07 já estão publicados; os demais entram em
 publicação na ordem abaixo.
 
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
@@ -108,19 +108,23 @@ DLQ, inbox idempotente no Postgres e shutdown gracioso.
 
 ---
 
-## Módulo 07: Segurança
+## [Módulo 07: Segurança](./rust-module-7/index.md)
 
-- Validação de entrada, binds parametrizados e menor privilégio
-- Segredos por ambiente, headers de segurança e CORS
-- Autenticação e autorização sem reinventar a roda
-- Auditoria de dependências (`cargo audit`/`cargo deny`) e checklist de
-  hardening
-- Logs sem segredos nem PII
+- Validação na fronteira, DTOs, binds parametrizados, allowlist de ordenação e
+  role de banco sem DDL
+- Segredos com `secrecy`, CORS por allowlist, headers de segurança e headers
+  sensíveis
+- Argon2id, JWT bearer com `jsonwebtoken`, extractor `Autenticado` e distinção
+  entre `401` e `403`
+- `cargo audit` versus `cargo deny`, `deny.toml`, CI e checklist de hardening
+- Logs estruturados sem segredos nem PII, auditoria separada e teste de
+  redação
 
 ### 📌 Laboratório
 
-Aplicar um checklist de hardening no `catalogo-api` e comprovar cada item com
-um teste.
+Endurecer o `catalogo-api` contra Postgres real em quatro etapas cumulativas
+(fronteira e role mínima, segredos/CORS/headers, login JWT com papéis, logs
+redigidos e auditoria) e validar dependências com `cargo deny check`.
 
 ---
 
