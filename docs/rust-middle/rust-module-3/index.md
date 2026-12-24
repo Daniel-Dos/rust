@@ -84,6 +84,8 @@ módulos e testes apareceram pela primeira vez. Nenhuma aula depende de
 
 ## O que vem depois
 
-O Módulo 04 troca o SQLite pelo Postgres e leva o `catalogo-api` para queries
-verificadas em tempo de compilação. Enquanto ele não sai, revise a
-[ementa](../conteudo.md) e o [certificado do curso](../certificado.md).
+O [Módulo 04: Persistência avançada com Postgres e sqlx](../rust-module-4/index.md)
+troca o SQLite pelo Postgres e leva o `catalogo-api` para queries verificadas
+em tempo de compilação, transações e mapeamento de erros do banco. Enquanto
+isso, revise a [ementa](../conteudo.md) e o
+[certificado do curso](../certificado.md).

@@ -45,7 +45,10 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
 3. **Módulo 03: Macros**, disponível (veja o
    [índice do módulo](./rust-module-3/index.md)): `macro_rules!`, repetição e
    higiene, exportação, proc-macros e quando não criar uma macro.
-4. **Módulo 04: Persistência avançada com Postgres e sqlx**, em publicação.
+4. **Módulo 04: Persistência avançada com Postgres e sqlx**, disponível (veja
+   o [índice do módulo](./rust-module-4/index.md)): dialeto e tipos,
+   `PgPool` e migrations, queries verificadas em compilação e cache `.sqlx`,
+   transações e isolamento, upserts e mapeamento de erros.
 5. **Módulo 05: Arquitetura e serde avançado**, em publicação.
 6. **Módulo 06: Mensageria com RabbitMQ e SQS**, em publicação.
 7. **Módulo 07: Segurança**, em publicação.

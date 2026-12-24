@@ -655,15 +655,48 @@ export const MODULES = {
   'rust-middle-module-4': {
     name: 'Módulo 04: Persistência avançada com Postgres e sqlx',
     path: 'rust-middle/rust-module-4',
-    published: false,
+    published: true,
     syllabus: [
-      'Do SQLite ao Postgres: pool, tipos e diferenças de dialeto',
-      'Queries compile-time com `query!`/`query_as!` e o cache offline (`.sqlx`)',
-      'Transações, níveis de isolamento e `RETURNING`',
-      'Upserts, constraints e mapeamento de erros do Postgres',
+      'Do SQLite ao Postgres: dialeto, tipos, `PgPool` e compose',
+      'Pool, conexões, `PgPoolOptions` e migrations com `sqlx::migrate!`',
+      'Queries compile-time com `query!`/`query_as!`, cache `.sqlx` e `QueryBuilder`',
+      'Transações, isolamento, `RETURNING` e retry em conflito de serialização',
+      'Upserts, constraints, SQLSTATE e mapeamento de erros',
     ],
-    lab: 'Migrar o `catalogo-api` para Postgres com queries verificadas em compile-time e migrations versionadas.',
-    lessons: [],
+    lab: 'Migrar o `catalogo-api` para Postgres com pool, migrations versionadas, queries verificadas em compilação, transação no pedido e erros mapeados.',
+    lessons: [
+      {
+        id: '1-sqlite-para-postgres',
+        slug: 'sqlite-para-postgres',
+        title: 'Do SQLite ao Postgres',
+      },
+      {
+        id: '2-pool-migrations',
+        slug: 'pool-migrations',
+        title: 'Pool, conexões e migrations',
+      },
+      {
+        id: '3-queries-compile-time',
+        slug: 'queries-compile-time',
+        title: 'Queries verificadas em compilação',
+      },
+      {
+        id: '4-transacoes-isolamento',
+        slug: 'transacoes-isolamento',
+        title: 'Transações, isolamento e RETURNING',
+      },
+      {
+        id: '5-upserts-erros',
+        slug: 'upserts-erros',
+        title: 'Upserts, constraints e erros',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-middle-module-5': {
     name: 'Módulo 05: Arquitetura e serde avançado',

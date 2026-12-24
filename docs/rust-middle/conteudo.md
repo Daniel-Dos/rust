@@ -7,7 +7,7 @@ sidebar_label: Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
-módulo a módulo. Os Módulos 01 e 02 já estão publicados; os demais entram em
+módulo a módulo. Os Módulos 01 a 04 já estão publicados; os demais entram em
 publicação na ordem abaixo.
 
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
@@ -57,17 +57,18 @@ acumulando erros e mapeando para a borda HTTP.
 
 ---
 
-## Módulo 04: Persistência avançada com Postgres e sqlx
+## [Módulo 04: Persistência avançada com Postgres e sqlx](./rust-module-4/index.md)
 
-- Do SQLite ao Postgres: pool, tipos e diferenças de dialeto
-- Queries compile-time com `query!`/`query_as!` e o cache offline (`.sqlx`)
-- Transações, níveis de isolamento e `RETURNING`
-- Upserts, constraints e mapeamento de erros do Postgres
+- Do SQLite ao Postgres: dialeto, tipos, `PgPool` e compose
+- Pool, conexões, `PgPoolOptions` e migrations com `sqlx::migrate!`
+- Queries compile-time com `query!`/`query_as!`, cache `.sqlx` e `QueryBuilder`
+- Transações, isolamento, `RETURNING` e retry em conflito de serialização
+- Upserts, constraints, SQLSTATE e mapeamento de erros
 
 ### 📌 Laboratório
 
-Migrar o `catalogo-api` para Postgres com queries verificadas em compile-time
-e migrations versionadas.
+Migrar o `catalogo-api` para Postgres com pool, migrations versionadas,
+queries verificadas em compilação, transação no pedido e erros mapeados.
 
 ---
 
