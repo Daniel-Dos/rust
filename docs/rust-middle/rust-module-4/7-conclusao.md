@@ -154,9 +154,10 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O **Módulo 05: Arquitetura e serde avançado** reorganiza o `catalogo-api` em
-camadas, aprofunda `serde` (`flatten`, renomeações e adapters) e leva a
-configuração tipada para fora do código. Enquanto ele não sai, revise a
+O [Módulo 05: Arquitetura e serde avançado](../rust-module-5/index.md)
+reorganiza o `catalogo-api` em camadas, aprofunda `serde` (`flatten`,
+renomeações e `try_from`) e leva a configuração tipada para fora do código.
+Siga para o [índice do módulo](../rust-module-5/index.md), ou revise a
 [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 

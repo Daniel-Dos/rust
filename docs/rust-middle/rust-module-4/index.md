@@ -98,6 +98,7 @@ laboratório.
 
 ## O que vem depois
 
-O Módulo 05 reorganiza o `catalogo-api` em camadas, aprofunda o `serde` e leva
-a configuração para fora do código. O banco em Postgres montado aqui é o
-ponto de partida.
+O [Módulo 05: Arquitetura e serde avançado](../rust-module-5/index.md)
+reorganiza o `catalogo-api` em camadas, aprofunda o `serde` e leva a
+configuração para fora do código. O banco em Postgres montado aqui é o ponto
+de partida.

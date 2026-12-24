@@ -7,7 +7,7 @@ sidebar_label: Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
-módulo a módulo. Os Módulos 01 a 04 já estão publicados; os demais entram em
+módulo a módulo. Os Módulos 01 a 05 já estão publicados; os demais entram em
 publicação na ordem abaixo.
 
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
@@ -72,17 +72,19 @@ queries verificadas em compilação, transação no pedido e erros mapeados.
 
 ---
 
-## Módulo 05: Arquitetura e serde avançado
+## [Módulo 05: Arquitetura e serde avançado](./rust-module-5/index.md)
 
-- Camadas e composition root no `catalogo-api`
-- `serde` avançado: `flatten`, renames, adapters e formatos
-- Configuração tipada por ambiente e arquivo, com segredos fora do código
-- Erros por camada e fronteiras entre domínio, API e infraestrutura
+- Camadas e domínio puro: invariantes no `catalogo-core` e conversão de DTOs
+- Composition root: portas com traits, adapters e injeção de dependência
+- `serde` avançado: `flatten`, renomes, aliases, `try_from`/`into` e formatos
+- Configuração tipada por arquivo e ambiente, com precedência e segredos
+  mascarados
+- Erros por camada, `IntoResponse` e Problem Details (RFC 9457)
 
 ### 📌 Laboratório
 
-Reorganizar o `catalogo-api` com camada de domínio pura, configuração tipada e
-composição explícita.
+Reorganizar o `catalogo-api` com domínio puro, DTOs em `serde`, configuração
+tipada, composição explícita e erros por camada.
 
 ---
 

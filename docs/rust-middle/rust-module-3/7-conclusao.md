@@ -144,7 +144,9 @@ PDF, com a data de conclusão.
 O [Módulo 04: Persistência avançada com Postgres e sqlx](../rust-module-4/index.md)
 leva o `catalogo-api` para o Postgres, com pool, transações e queries
 verificadas em tempo de compilação, e é onde uma macro de verdade (`query!`)
-aparece no fluxo do projeto. Enquanto o Módulo 05 não sai, revise a
+aparece no fluxo do projeto. Em seguida, o
+[Módulo 05: Arquitetura e serde avançado](../rust-module-5/index.md) organiza
+esse serviço em camadas. Para consultar o plano completo, veja a
 [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 

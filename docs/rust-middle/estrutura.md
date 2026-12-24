@@ -49,7 +49,9 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
    o [índice do módulo](./rust-module-4/index.md)): dialeto e tipos,
    `PgPool` e migrations, queries verificadas em compilação e cache `.sqlx`,
    transações e isolamento, upserts e mapeamento de erros.
-5. **Módulo 05: Arquitetura e serde avançado**, em publicação.
+5. **Módulo 05: Arquitetura e serde avançado**, disponível (veja o
+   [índice do módulo](./rust-module-5/index.md)): camadas e domínio puro,
+   composition root, `serde` avançado, configuração tipada e erros por camada.
 6. **Módulo 06: Mensageria com RabbitMQ e SQS**, em publicação.
 7. **Módulo 07: Segurança**, em publicação.
 8. **Módulo 08: Performance e profiling**, em publicação.

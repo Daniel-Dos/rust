@@ -701,15 +701,48 @@ export const MODULES = {
   'rust-middle-module-5': {
     name: 'Módulo 05: Arquitetura e serde avançado',
     path: 'rust-middle/rust-module-5',
-    published: false,
+    published: true,
     syllabus: [
-      'Camadas e composition root no `catalogo-api`',
-      '`serde` avançado: `flatten`, renames, adapters e formatos',
-      'Configuração tipada por ambiente e arquivo, com segredos fora do código',
-      'Erros por camada e fronteiras entre domínio, API e infraestrutura',
+      'Camadas e domínio puro no `catalogo-core` e no `catalogo-api`',
+      'Composition root, portas, adaptadores e injeção de dependência',
+      '`serde` avançado: `flatten`, renomes, aliases, `try_from` e formatos',
+      'Configuração tipada por arquivo e ambiente, com segredos fora do código',
+      'Erros por camada e Problem Details (RFC 9457) sem vazar detalhes internos',
     ],
-    lab: 'Reorganizar o `catalogo-api` com camada de domínio pura, configuração tipada e composição explícita.',
-    lessons: [],
+    lab: 'Reorganizar o `catalogo-api` com domínio puro, DTOs em `serde`, configuração tipada, composição explícita e erros por camada.',
+    lessons: [
+      {
+        id: '1-camadas-dominio',
+        slug: 'camadas-dominio',
+        title: 'Camadas e domínio',
+      },
+      {
+        id: '2-composition-root',
+        slug: 'composition-root',
+        title: 'Composition root',
+      },
+      {
+        id: '3-serde-avancado',
+        slug: 'serde-avancado',
+        title: 'serde avançado',
+      },
+      {
+        id: '4-configuracao-tipada',
+        slug: 'configuracao-tipada',
+        title: 'Configuração tipada',
+      },
+      {
+        id: '5-erros-por-camada',
+        slug: 'erros-por-camada',
+        title: 'Erros por camada',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
   },
   'rust-middle-module-6': {
     name: 'Módulo 06: Mensageria com RabbitMQ e SQS',
