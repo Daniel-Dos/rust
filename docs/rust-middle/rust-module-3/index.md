@@ -38,6 +38,8 @@ fazer e, principalmente, o que aparece quando você erra.
 </div>
 </div>
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod13`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod13)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

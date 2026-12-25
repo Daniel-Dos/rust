@@ -19,6 +19,8 @@ O fio condutor é o **catálogo de itens** do laboratório. Ele começa como um
 workspace com domínio separado da API, ganha rotas CRUD, validação, banco,
 observabilidade e, por fim, um `compose.yaml` com healthcheck.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod10`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod10)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

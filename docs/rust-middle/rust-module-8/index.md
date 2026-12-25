@@ -36,6 +36,8 @@ RabbitMQ nem serviços externos.
 </div>
 </div>
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod18`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod18)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

@@ -34,6 +34,8 @@ conferidas no build e erros do banco traduzidos na borda HTTP.
 </div>
 </div>
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod14`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod14)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

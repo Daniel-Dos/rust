@@ -33,6 +33,8 @@ contaminar as regras de negócio.
 </div>
 </div>
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod15`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod15)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

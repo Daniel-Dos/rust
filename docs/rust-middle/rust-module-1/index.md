@@ -25,6 +25,8 @@ Não confunda com a API REST do básico: o `catalogo-api` (axum + SQLite) não
 aparece neste módulo. Aqui o problema é anterior a ela, importar a planilha de
 produtos que depois vai existir no catálogo.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod11`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod11)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

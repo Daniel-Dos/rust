@@ -16,6 +16,8 @@ Este é o módulo em que o código começa a parecer um projeto de verdade: cada
 peça com uma responsabilidade, cada estado representado por um tipo, cada
 variação tratada de forma explícita.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod03`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod03)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

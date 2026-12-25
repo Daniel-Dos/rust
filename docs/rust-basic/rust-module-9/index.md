@@ -16,6 +16,8 @@ o CI consegue verificar.
 Neste módulo você testa a biblioteca `crud-core` que separou no Módulo 08, do
 teste unitário ao pipeline de integração contínua.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod09`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod09)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

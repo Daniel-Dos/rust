@@ -17,6 +17,8 @@ Um `iter().filter(...).map(...).collect()` percorre a coleção uma vez, sem cri
 um vetor para cada passo. Você vai aprender quando essa economia importa e
 quando um `for` explícito é mais claro.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod07`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod07)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

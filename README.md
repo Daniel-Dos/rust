@@ -14,6 +14,18 @@ dos fundamentos da linguagem até a construção de serviços reais com Rust.
 O curso segue o [Rust Book](https://doc.rust-lang.org/book/) como referência e
 usa **Rust 1.100** com **edition 2024**.
 
+## Códigos das aulas
+
+Os exemplos e laboratórios de cada módulo ficam no repositório
+[`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo),
+organizado em projetos Cargo independentes: a trilha básica em `basico/mod01` a
+`basico/mod10` e a intermediária em `intermediario/mod11` a
+`intermediario/mod18`. Os snippets de `static/code/` continuam sendo a fonte
+usada pelo site e são espelhados para lá pelo script `scripts/espelhar.py`.
+
+As soluções dos projetos finais das duas trilhas ficam em
+[`desafio-final-rust`](https://github.com/Daniel-Dos/desafio-final-rust).
+
 ## Conteúdo publicado
 
 ### Módulo 01: Introdução e fundamentos da linguagem Rust
@@ -126,6 +138,8 @@ usa **Rust 1.100** com **edition 2024**.
 - **Trilhas** básica, intermediária e avançada no mesmo site.
 - **Editor interativo** com destaque de sintaxe, numeração de linhas e execução
   de código via [Rust Playground](https://play.rust-lang.org/).
+- **Códigos das aulas** em projetos Cargo independentes no repositório
+  [`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo).
 - **Laboratórios** opcionais, organizados em abas, com arquivos `.rs` carregados
   diretamente de `static/code/`, tarefas, dicas e critérios de aceite.
 - **Certificado de conclusão em PDF** gerado no navegador, com nome do aluno,

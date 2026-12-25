@@ -13,6 +13,8 @@ características, configuração do ambiente e os elementos básicos da sintaxe.
 objetivo é fornecer uma base sólida para quem já programa em outra linguagem e
 quer começar com o pé direito.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod01`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod01)
+
 ## Conteúdo
 
 1. [História e propósito do Rust](./1-historia-proposito.md)

@@ -18,6 +18,8 @@ O fio condutor é o **CRUD dos Módulos 02 a 07**. Ele deixa de ser um `main.rs`
 grande e vira um workspace com uma biblioteca testável, um binário fino e
 dependências declaradas de forma explícita.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod08`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod08)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

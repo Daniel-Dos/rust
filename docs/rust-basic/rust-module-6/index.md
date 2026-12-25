@@ -17,6 +17,8 @@ erro, a propagar falhas com `?`, a modelar erros de domínio e a usar `thiserror
 `anyhow` e `tracing` no lugar certo. O objetivo não é decorar macros: é desenhar
 fronteiras de erro que o chamador consegue entender e tratar.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod06`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod06)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

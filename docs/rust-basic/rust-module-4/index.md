@@ -19,6 +19,8 @@ sobreviva ao dado emprestado. O conjunto dessas verificações é o **borrow
 checker**, a análise que roda durante a compilação e não custa nada em tempo de
 execução.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod04`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod04)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

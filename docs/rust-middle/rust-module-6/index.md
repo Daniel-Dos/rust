@@ -34,6 +34,8 @@ Este módulo ensina o modelo de entrega, os dois brokers mais comuns
 </div>
 </div>
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod16`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod16)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

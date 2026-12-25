@@ -19,6 +19,8 @@ tipo sabe fazer (`trait Resumo`); trait bounds amarram as duas ideias
 tempo de compilação, e **dispatch dinâmico**, resolvido em tempo de execução com
 um ponteiro de vtable.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod05`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod05)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

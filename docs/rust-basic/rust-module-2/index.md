@@ -16,6 +16,8 @@ tipos que representam um domínio.
 Este é o módulo em que Rust deixa de parecer "só sintaxe" e começa a modelar
 problemas.
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/basico/mod02`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/basico/mod02)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

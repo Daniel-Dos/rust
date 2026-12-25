@@ -33,6 +33,8 @@ verificação de dependências no CI.
 </div>
 </div>
 
+> **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod17`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod17)
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:
