@@ -110,8 +110,8 @@ confiança.
 
 O `armazem` agora tem concorrência de baixo nível no store e um ator de
 importação com backpressure. O próximo módulo entra na mecânica de `async`:
-[Internals de `async` — `Future`, `Pin`, runtime e reactor](../conteudo.md)
-(planejado), construindo um executor mínimo e um reactor `mio`. Consulte a
+[Internals de `async` — `Future`, `Pin`, runtime e reactor](../rust-module-3/index.md),
+construindo um executor mínimo, um reactor `mio` e um servidor TCP. Consulte a
 [estrutura da trilha](../estrutura.md), a [ementa completa](../conteudo.md) e o
 repositório de códigos
 [`lets-rust-codigo/avancado/mod20`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod20).
@@ -127,8 +127,9 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O Módulo 03 troca o runtime do Tokio por um executor e um reactor próprios,
-mantendo o `armazem` como projeto condutor. A trilha avançada tem 10 módulos; o
-projeto final integra todos os estágios no `armazem` completo.
+O [Módulo 03](../rust-module-3/index.md) troca o runtime do Tokio por um
+executor e um reactor próprios, mantendo o `armazem` como projeto condutor. A
+trilha avançada tem 10 módulos; o projeto final integra todos os estágios no
+`armazem` completo.
 
 Até a próxima!

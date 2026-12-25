@@ -974,6 +974,52 @@ export const MODULES = {
       },
     ],
   },
+  'rust-advanced-module-3': {
+    name: 'Módulo 03: Internals de async — Future, Pin, runtime e reactor',
+    path: 'rust-advanced/rust-module-3',
+    published: true,
+    syllabus: [
+      '`Future::poll` manual, `Context`, `Waker` e executor mínimo',
+      '`Pin`/`Unpin`, auto-referências e combinadores seguros',
+      'Cancelamento, `Drop`, cancel-safety e timeout',
+      'Reactor com `mio`, readiness, timers e integração com o executor',
+      'Como o Tokio organiza runtime, I/O, tempo e trabalho bloqueante; testes determinísticos',
+    ],
+    lab: 'Evoluir o `armazem` com `armazem-runtime` (executor, reactor `mio`, timers, rede TCP) e `armazem-server` concorrente com protocolo textual temporário, timeout, cancelamento e shutdown gracioso.',
+    lessons: [
+      {
+        id: '1-future-poll-waker',
+        slug: 'future-poll-waker',
+        title: '`Future`, `poll` e `Waker`',
+      },
+      {
+        id: '2-pin-unpin-combinadores',
+        slug: 'pin-unpin-combinadores',
+        title: '`Pin`, `Unpin` e combinadores seguros',
+      },
+      {
+        id: '3-cancelamento-drop-cancel-safety',
+        slug: 'cancelamento-drop-cancel-safety',
+        title: 'Cancelamento, `Drop` e cancel-safety',
+      },
+      {
+        id: '4-reactor-mio-timers',
+        slug: 'reactor-mio-timers',
+        title: 'Reactor com `mio` e timers',
+      },
+      {
+        id: '5-runtime-tokio-testes',
+        slug: 'runtime-tokio-testes',
+        title: 'Runtime, Tokio e testes determinísticos',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
 };
 
 export const COURSES = {

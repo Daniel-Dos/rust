@@ -9,8 +9,8 @@ A trilha avançada é para quem já domina a linguagem e quer projetar e operar
 sistemas Rust de verdade: arquitetura e APIs, concorrência de baixo nível,
 internals de `async`, redes, persistência com WAL, `unsafe` e FFI, performance
 data-oriented, sistemas distribuídos e observabilidade. São **10 módulos**
-(`mod19` a `mod28` em `static/code/`); os Módulos 01 e 02 já estão publicados e
-os demais entram em ondas de dois.
+(`mod19` a `mod28` em `static/code/`); os Módulos 01, 02 e 03 já estão
+publicados e os demais entram em ondas de dois.
 
 :::warning[Pré-requisito]
 Conclua a [trilha básica](../rust-basic/estrutura.md) e a
@@ -56,8 +56,10 @@ quando a trilha for concluída.
    sharding, atores com backpressure, `loom`, estresse e laboratório do store
    sharded.
 3. **Módulo 03: Internals de `async` — `Future`, `Pin`, runtime e reactor**,
-   planejado: `poll` manual, `Waker`, `Pin`/`Unpin`, combinadores e
-   cancel-safety, executor e reactor com `mio`, como o Tokio funciona.
+   disponível (veja o [índice do módulo](./rust-module-3/index.md)): `poll`
+   manual, `Waker`, `Pin`/`Unpin`, combinadores e cancel-safety, executor,
+   reactor `mio`, timers, como o Tokio organiza o runtime, testes
+   determinísticos e laboratório do `armazem-runtime` e `armazem-server`.
 4. **Módulo 04: Redes e protocolos binários**, planejado: TCP e UDP, framing,
    partial read/write, protocolo binário versionado, timeouts e backpressure nos
    dois lados, testes com fluxo simulado.
@@ -91,5 +93,7 @@ módulo. Siga na ordem: cada módulo assume o estado deixado pelo anterior.
    [`lets-rust-codigo/avancado/mod19`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod19).
 3. Evolua o mesmo workspace no Módulo 02 e compare com
    [`lets-rust-codigo/avancado/mod20`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod20).
-4. Acompanhe as próximas ondas da trilha: o Módulo 03 entra com `Future`,
-   `Pin`, runtime e reactor próprios sobre o mesmo `armazem`.
+4. Construa o runtime e o servidor TCP no Módulo 03 e compare com
+   [`lets-rust-codigo/avancado/mod21`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod21).
+5. Acompanhe as próximas ondas da trilha: o Módulo 04 entra com o protocolo
+   binário versionado sobre TCP usando o runtime criado aqui.

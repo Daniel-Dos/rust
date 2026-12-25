@@ -8,8 +8,8 @@ sidebar_label: Conteúdo programático
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a 10) e
 a **trilha intermediária completa** (Módulos 01 a 08). O projeto condutor é o
 **`armazem`**, um serviço de chave-valor com motor de armazenamento próprio,
-construído incrementalmente ao longo de 10 módulos. Os Módulos 01 e 02 estão
-publicados; os demais entram em ondas de dois.
+construído incrementalmente ao longo de 10 módulos. Os Módulos 01, 02 e 03
+estão publicados; os demais entram em ondas de dois.
 
 ## [Módulo 01: Arquitetura de sistemas e APIs em Rust](./rust-module-1/index.md)
 
@@ -52,17 +52,26 @@ fila limitada e ator de importação, CLI com `--shards`, `--capacidade`,
 
 ---
 
-## Módulo 03: Internals de `async` — `Future`, `Pin`, runtime e reactor (planejado)
+## [Módulo 03: Internals de `async` — `Future`, `Pin`, runtime e reactor](./rust-module-3/index.md)
 
-- `Future::poll` manual, `Context`, `Waker` e executor mínimo
-- `Pin`/`Unpin`, auto-referências e combinadores seguros
-- Cancelamento, `Drop` e cancel-safety
-- Reactor com `mio` e como o Tokio organiza runtime, timers e I/O
+- `Future::poll` manual, `Context`, `Waker` e executor mínimo com fila de
+  tarefas e `block_on`
+- `Pin`/`Unpin`, auto-referências de futures `async` e combinadores seguros sem
+  `unsafe`
+- Cancelamento como `Drop`, cancel-safety, `Selecionar`, `Timeout` e sinal de
+  shutdown
+- Reactor com `mio`, readiness, tokens, edge-triggered com rechecagem e timers
+  em heap de deadlines
+- Como o Tokio organiza `current_thread`/`multi_thread`, I/O driver, time
+  driver, blocking pool e testes determinísticos com poll manual e relógio
+  manual
 
 ### 📌 Laboratório
 
-Mini-executor com reactor `mio` rodando um servidor TCP simples do `armazem`,
-com timeout e cancelamento.
+`armazem-runtime` e `armazem-server`: executor single-thread, reactor `mio`
+com timers, adaptadores TCP assíncronos e servidor concorrente do `armazem`
+com protocolo textual temporário, timeout de ociosidade, cancelamento de
+conexões e shutdown gracioso.
 
 ---
 

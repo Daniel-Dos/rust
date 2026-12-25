@@ -110,8 +110,9 @@ flowchart LR
     STORE --> CLI
 ```
 
-Os módulos seguintes continuam a partir daqui: o Módulo 03 explica `Future`,
-`Pin` e runtime; o Módulo 04 monta o protocolo binário sobre TCP; o Módulo 05
+Os módulos seguintes continuam a partir daqui: o
+[Módulo 03](../rust-module-3/index.md) explica `Future`, `Pin` e runtime; o
+Módulo 04 monta o protocolo binário sobre TCP; o Módulo 05
 traz WAL e `fsync`; o Módulo 06 aprofunda `unsafe`, memória e FFI; os módulos de
 performance, sistemas distribuídos e observabilidade fecham a trilha.
 
@@ -216,9 +217,10 @@ encerrando: 9 operações, 0 erros
 shutdown: encerrado=true operações=9 erros=0
 ```
 
-O Módulo 03 parte exatamente deste workspace e troca o modelo `async` do Tokio
-por um runtime próprio: `Future::poll`, `Waker`, `Pin` e um reactor mínimo. A
-porta `Armazem` e os comandos da CLI continuam sendo o contrato que os módulos
+O [Módulo 03](../rust-module-3/index.md) parte exatamente deste workspace e
+troca o modelo `async` do Tokio por um runtime próprio: `Future::poll`,
+`Waker`, `Pin`, um reactor `mio` e um servidor TCP concorrente. A porta
+`Armazem` e os comandos da CLI continuam sendo o contrato que os módulos
 seguintes preservam.
 
 ## Referências oficiais consultadas
