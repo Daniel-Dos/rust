@@ -882,6 +882,52 @@ export const MODULES = {
       },
     ],
   },
+  'rust-advanced-module-1': {
+    name: 'Módulo 01: Arquitetura de sistemas e APIs em Rust',
+    path: 'rust-advanced/rust-module-1',
+    published: true,
+    syllabus: [
+      'Fronteiras de crates e workspaces em escala, dependências acíclicas e features',
+      'Design de API pública e semver: tipos validados, `#[non_exhaustive]`, trait selada e erros',
+      'Ownership como fronteira de concorrência: handles, `Arc`, `Send + Sync` e ausência de lock guard na API',
+      'Topologia: monólito modular, atores, comandos moveis, backpressure e supervisão',
+      'Operação como requisito de arquitetura: configuração tipada, prontidão, shutdown e ADRs',
+    ],
+    lab: 'Montar o workspace `armazem` em quatro etapas cumulativas: domínio e porta validados, adapter em memória sob contrato, configuração tipada e CLI com prontidão, encerramento gracioso e códigos de saída.',
+    lessons: [
+      {
+        id: '1-fronteiras-crates',
+        slug: 'fronteiras-crates',
+        title: 'Fronteiras de crates e workspaces',
+      },
+      {
+        id: '2-design-api-publica-semver',
+        slug: 'design-api-publica-semver',
+        title: 'Design de API pública e semver',
+      },
+      {
+        id: '3-ownership-concorrencia',
+        slug: 'ownership-concorrencia',
+        title: 'Ownership como fronteira de concorrência',
+      },
+      {
+        id: '4-topologia-atores',
+        slug: 'topologia-atores',
+        title: 'Topologia: monólito modular, atores e supervisão',
+      },
+      {
+        id: '5-operacao-arquitetura',
+        slug: 'operacao-arquitetura',
+        title: 'Operação como requisito de arquitetura',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
 };
 
 export const COURSES = {
@@ -913,6 +959,22 @@ export const COURSES = {
       'rust-middle-module-6',
       'rust-middle-module-7',
       'rust-middle-module-8',
+    ],
+  },
+  'rust-advanced': {
+    name: 'Curso Avançado de Rust',
+    path: 'rust-advanced',
+    modules: [
+      'rust-advanced-module-1',
+      'rust-advanced-module-2',
+      'rust-advanced-module-3',
+      'rust-advanced-module-4',
+      'rust-advanced-module-5',
+      'rust-advanced-module-6',
+      'rust-advanced-module-7',
+      'rust-advanced-module-8',
+      'rust-advanced-module-9',
+      'rust-advanced-module-10',
     ],
   },
 };

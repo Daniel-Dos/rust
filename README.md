@@ -19,9 +19,10 @@ usa **Rust 1.100** com **edition 2024**.
 Os exemplos e laboratórios de cada módulo ficam no repositório
 [`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo),
 organizado em projetos Cargo independentes: a trilha básica em `basico/mod01` a
-`basico/mod10` e a intermediária em `intermediario/mod11` a
-`intermediario/mod18`. Os snippets de `static/code/` continuam sendo a fonte
-usada pelo site e são espelhados para lá pelo script `scripts/espelhar.py`.
+`basico/mod10`, a intermediária em `intermediario/mod11` a
+`intermediario/mod18` e a avançada em `avancado/mod19` em diante (em
+publicação). Os snippets de `static/code/` continuam sendo a fonte usada pelo
+site e são espelhados para lá pelo script `scripts/espelhar.py`.
 
 As soluções dos projetos finais das duas trilhas ficam em
 [`desafio-final-rust`](https://github.com/Daniel-Dos/desafio-final-rust).
@@ -155,7 +156,7 @@ As soluções dos projetos finais das duas trilhas ficam em
 | --- | --- |
 | Básico | Módulos 01 a 10 completos |
 | Intermediário | Módulos 01 a 08 completos e projeto final opcional |
-| Avançado | Em construção |
+| Avançado | Módulo 01 publicado; 10 módulos planejados |
 
 ## Estrutura do projeto
 
@@ -164,7 +165,7 @@ As soluções dos projetos finais das duas trilhas ficam em
 ├── docs/
 │   ├── rust-basic/          # trilha básica (módulos 01 a 10 publicados)
 │   ├── rust-middle/         # trilha intermediária (módulos 01 a 08 e projeto final publicados)
-│   └── rust-advanced/       # trilha avançada (em construção)
+│   └── rust-advanced/       # trilha avançada (módulo 01 publicado; 10 planejados)
 ├── src/
 │   ├── components/
 │   │   ├── CourseCertificate/    # certificado final do curso

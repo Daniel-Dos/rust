@@ -3,16 +3,171 @@ sidebar_position: 2
 sidebar_label: Conteúdo programático
 ---
 
-# Conteúdo programático (em construção)
+# Conteúdo programático
 
-Os tópicos abaixo estão planejados para a trilha avançada:
+Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a 10) e
+a **trilha intermediária completa** (Módulos 01 a 08). O projeto condutor é o
+**`armazem`**, um serviço de chave-valor com motor de armazenamento próprio,
+construído incrementalmente ao longo de 10 módulos. O Módulo 01 está publicado;
+os demais entram em ondas de dois.
 
-- Arquitetura de sistemas em Rust
-- Performance e otimização de baixo nível
-- `unsafe`, FFI e internals
-- Sistemas distribuídos e observabilidade
-- Padrões de concorrência avançados
+## [Módulo 01: Arquitetura de sistemas e APIs em Rust](./rust-module-1/index.md)
 
-:::info
-Esta trilha será publicada em uma fase futura do curso.
-:::
+- Fronteiras de crates e workspaces em escala: dependências acíclicas, regra
+  do órfão, features aditivas e o grafo do `armazem`
+- API pública e semver: newtypes validados, tipos opacos, `#[non_exhaustive]`,
+  `#[must_use]`, trait selada, erros nomeados e o que quebra compatibilidade
+- Ownership como fronteira de concorrência: mover, emprestar, handles `Clone`,
+  `Arc`, `Send + Sync` na porta e lock guard fora da API
+- Topologia: monólito modular, ator com estado privado, comandos moveis, canal
+  limitado, backpressure, supervisão e quando separar processos
+- Operação como requisito de arquitetura: configuração tipada, liveness,
+  readiness, shutdown gracioso, erros de borda, observabilidade e ADRs
+
+### 📌 Laboratório
+
+Workspace `armazem` em quatro etapas cumulativas: domínio e porta validados,
+adapter em memória sob contrato, configuração tipada e composition root com
+CLI, prontidão, encerramento gracioso e códigos de saída.
+
+---
+
+## Módulo 02: Concorrência avançada — memória, lock-free e atores (planejado)
+
+- Modelo de memória: happens-before, data races, `Ordering` (`Relaxed`,
+  `Acquire`, `Release`, `AcqRel`, `SeqCst`) e o padrão de publicação segura
+- Atomics, CAS, `fetch_update`, spinlock, ABA e tagged pointers
+- Estruturas lock-free, filas limitadas e crates prontas (`crossbeam-queue`,
+  `flume`, `arc-swap`), quando implementar e quando usar
+- Sharding, atores, backpressure, contenção de cache e testes determinísticos
+  com `loom` e estresse
+
+### 📌 Laboratório
+
+Store sharded do `armazem` com contadores atômicos, fila limitada, ator de
+importação e teste de concorrência.
+
+---
+
+## Módulo 03: Internals de `async` — `Future`, `Pin`, runtime e reactor (planejado)
+
+- `Future::poll` manual, `Context`, `Waker` e executor mínimo
+- `Pin`/`Unpin`, auto-referências e combinadores seguros
+- Cancelamento, `Drop` e cancel-safety
+- Reactor com `mio` e como o Tokio organiza runtime, timers e I/O
+
+### 📌 Laboratório
+
+Mini-executor com reactor `mio` rodando um servidor TCP simples do `armazem`,
+com timeout e cancelamento.
+
+---
+
+## Módulo 04: Redes e protocolos binários (planejado)
+
+- TCP versus UDP, stream versus mensagem e framing
+- Partial read/write, buffers e limites de tamanho
+- Protocolo binário versionado do `armazem` (`GET`, `PUT`, `DELETE`, `SCAN`)
+- Timeouts, backpressure, half-close e testes com fluxo simulado
+
+### 📌 Laboratório
+
+`armazem-server` TCP e cliente com handshake de versão, sessões e erro
+tratado.
+
+---
+
+## Módulo 05: Persistência de baixo nível (planejado)
+
+- WAL: registros, checksum, segmentos e recuperação
+- `fsync`, durabilidade, garantias de escrita e falhas parciais
+- Índice e página: B-tree versus LSM, memtable, SSTable e compactação
+- Snapshot, replay, corrupção e testes de crash
+
+### 📌 Laboratório
+
+WAL + snapshot + recuperação: reiniciar o servidor mantém os dados e detecta
+registro corrompido.
+
+---
+
+## Módulo 06: `unsafe`, memória e FFI (planejado)
+
+- Contratos de `unsafe`, UB e por que `unsafe` deve ser encapsulado
+- `MaybeUninit`, `ManuallyDrop`, `repr(C)`, alinhamento e padding
+- Abstrações seguras com `unsafe` interno e auditoria de `Send`/`Sync`
+- FFI com C via `cc`: ownership na travessia, callbacks, `catch_unwind`,
+  `bindgen` e `mmap` com `memmap2`
+
+### 📌 Laboratório
+
+WAL com `mmap` e wrapper 100% seguro sobre uma pequena lib C local de
+checksum/compressão.
+
+---
+
+## Módulo 07: Performance de baixo nível e data-oriented design (planejado)
+
+- Cache lines, SoA/AoS, layout de structs e false sharing
+- Arenas, `Bytes`/`Cow`/`SmallVec`, alocação no caminho quente
+- Parsing zero-copy e `memchr`
+- SIMD/`std::arch`, autovectorização, detecção em runtime, PGO, BOLT e
+  cachegrind
+
+### 📌 Laboratório
+
+Otimizar o parsing e o checksum do log/índice do `armazem` contra baseline
+medido.
+
+---
+
+## Módulo 08: Sistemas distribuídos I — falhas, tempo e consistência (planejado)
+
+- Modelos de falha, timeout, retry idempotente, jitter e circuit breaker
+- Relógios monotônicos versus wall clock, Lamport e HLC
+- Linearizabilidade, consistência causal, eventual e CAP na prática
+- Quórum, leases, fencing tokens e testes com injeção de falhas
+
+### 📌 Laboratório
+
+Cluster simulado do `armazem` com quórum de escrita, leases com expiração e
+fencing.
+
+---
+
+## Módulo 09: Sistemas distribuídos II — replicação, consenso e rebalanceamento (planejado)
+
+- Líder-seguidor, log de replicação, `applied_index` e snapshot
+- Raft: termos, eleição, commit e propriedades de segurança
+- Recovery, replay e compactação de log
+- Consistent hashing, virtual nodes, migração e operação de membros
+
+### 📌 Laboratório
+
+Nós replicados em `localhost`: eleição, replicação do log, snapshot e
+rebalanceamento.
+
+---
+
+## Módulo 10: Observabilidade, operação e caos (planejado)
+
+- OpenTelemetry: traces, spans, contexto W3C, propagação e sampling
+- Métricas e histogramas, cardinalidade, RED/USE e SLO
+- Logs correlacionados, auditoria e feature flags
+- Readiness/liveness, degradação, carga, caos e runbooks
+
+### 📌 Laboratório
+
+Cluster com OpenTelemetry, Prometheus, logs correlacionados, health checks e
+cenário de caos.
+
+---
+
+## Projeto final (opcional)
+
+Quando os 10 módulos estiverem publicados, o
+[projeto final](./estrutura.md) integra tudo no `armazem` completo: WAL com
+`mmap` e FFI, índice otimizado, cluster replicado com consenso, sharding,
+benchmarks e observabilidade. A solução de referência fica em
+`desafio-final-rust/avancado`. O projeto não bloqueia o certificado do módulo
+nem o certificado do curso.

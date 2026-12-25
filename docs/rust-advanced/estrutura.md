@@ -5,7 +5,88 @@ sidebar_label: Estrutura da trilha
 
 # Trilha avançada
 
-A trilha avançada está em construção. Ela vai cobrir arquitetura de sistemas,
-performance, sistemas distribuídos, unsafe e internals do Rust.
+A trilha avançada é para quem já domina a linguagem e quer projetar e operar
+sistemas Rust de verdade: arquitetura e APIs, concorrência de baixo nível,
+internals de `async`, redes, persistência com WAL, `unsafe` e FFI, performance
+data-oriented, sistemas distribuídos e observabilidade. São **10 módulos
+planejados** (`mod19` a `mod28` em `static/code/`); o Módulo 01 já está
+publicado e os demais entram em ondas de dois.
 
-Enquanto isso, conclua a [trilha básica](../rust-basic/estrutura.md).
+:::warning[Pré-requisito]
+Conclua a [trilha básica](../rust-basic/estrutura.md) e a
+[trilha intermediária](../rust-middle/estrutura.md). A trilha avançada assume
+ownership, lifetimes, traits, threads, `async` com Tokio, Postgres, camadas,
+mensageria, segurança e profiling — sem reexplicá-los.
+:::
+
+## Projeto condutor: `armazem`
+
+O projeto condutor é o **`armazem`**, um serviço de chave-valor com motor de
+armazenamento próprio. Ele é construído incrementalmente desde o Módulo 01:
+workspace, domínio e porta; store com sharding e atomics no Módulo 02; runtime
+e protocolo próprios; WAL com `mmap` e FFI; performance; consenso e replicação;
+e observabilidade. A cada módulo o laboratório parte do estado funcional
+anterior e termina com algo executável e testável.
+
+O `catalogo-api` das trilhas básica e intermediária não é evoluído pelos
+módulos avançados: `unsafe`, WAL, consenso e data-oriented design caem de
+forma natural em um motor de armazenamento, não no CRUD de catálogo. O método
+— domínio modelado, camadas, testes de contrato, operação e medir antes de
+otimizar — continua o mesmo.
+
+Os exemplos do repositório
+[`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo) são
+snippets isolados por módulo que espelham `static/code/`; os laboratórios
+também estão lá em estado final executável. A evolução do seu próprio
+`armazem` é guiada pelas aulas e pelos laboratórios de cada módulo. A
+implementação integrada completa entra em
+[`desafio-final-rust/avancado`](https://github.com/Daniel-Dos/desafio-final-rust)
+quando a trilha for concluída.
+
+## Ordem dos módulos
+
+1. **Módulo 01: Arquitetura de sistemas e APIs em Rust**, disponível (veja o
+   [índice do módulo](./rust-module-1/index.md)): fronteiras de crates e
+   workspaces, API pública e semver, ownership como fronteira de concorrência,
+   topologia com atores e supervisão, operação como requisito de arquitetura e
+   laboratório do workspace `armazem`.
+2. **Módulo 02: Concorrência avançada — memória, lock-free e atores**,
+   planejado: `Ordering`, CAS, ABA, spinlock, estruturas lock-free, sharding,
+   backpressure, `loom` e testes de estresse.
+3. **Módulo 03: Internals de `async` — `Future`, `Pin`, runtime e reactor**,
+   planejado: `poll` manual, `Waker`, `Pin`/`Unpin`, combinadores e
+   cancel-safety, executor e reactor com `mio`, como o Tokio funciona.
+4. **Módulo 04: Redes e protocolos binários**, planejado: TCP e UDP, framing,
+   partial read/write, protocolo binário versionado, timeouts e backpressure nos
+   dois lados, testes com fluxo simulado.
+5. **Módulo 05: Persistência de baixo nível**, planejado: WAL, checksum,
+   segmentos, `fsync`, recuperação, índice e página, snapshot e compactação,
+   testes de crash.
+6. **Módulo 06: `unsafe`, memória e FFI**, planejado: contratos de `unsafe`,
+   UB, `MaybeUninit`/`ManuallyDrop`, layout, `repr(C)`, abstrações seguras,
+   FFI com C (`cc`), ownership na travessia e `mmap` com `memmap2`.
+7. **Módulo 07: Performance de baixo nível e data-oriented design**, planejado:
+   cache lines, SoA/AoS, false sharing, arenas, `Bytes`/`Cow`/`SmallVec`,
+   parsing zero-copy, SIMD, PGO e cachegrind.
+8. **Módulo 08: Sistemas distribuídos I — falhas, tempo e consistência**,
+   planejado: timeout, retry idempotente, jitter, circuit breaker, relógios
+   Lamport/HLC, consistência, quórum, leases e fencing.
+9. **Módulo 09: Sistemas distribuídos II — replicação, consenso e
+   rebalanceamento**, planejado: líder-seguidor, log de replicação, Raft,
+   snapshot e replay, consistent hashing, membros e split-brain.
+10. **Módulo 10: Observabilidade, operação e caos**, planejado: OpenTelemetry,
+    spans e contexto W3C, métricas e histogramas, RED/USE e SLO, logs
+    correlacionados, readiness/liveness e cenário de caos.
+
+A [ementa completa](./conteudo.md) detalha o conteúdo e o laboratório de cada
+módulo. Siga na ordem: cada módulo assume o estado deixado pelo anterior.
+
+## Como acompanhar
+
+1. Leia o [conteúdo programático](./conteudo.md).
+2. Faça as aulas e o laboratório do Módulo 01 para montar o `armazem`.
+3. Compare seu código com
+   [`lets-rust-codigo/avancado/mod19`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod19)
+   e com a solução de referência do laboratório.
+4. Acompanhe as próximas ondas da trilha: o Módulo 02 entra com o store
+   sharded e testes de concorrência sobre o mesmo workspace.

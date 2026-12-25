@@ -38,5 +38,6 @@ Com o certificado do básico em mãos, o próximo passo é a
 [trilha intermediária](../rust-middle/estrutura.md), já em publicação: comece
 pelo [Módulo 01: Threads e sincronização](../rust-middle/rust-module-1/index.md)
 ou consulte o [conteúdo programático](../rust-middle/conteudo.md). Cada trilha
-tem o certificado próprio, então o intermediário não entra neste PDF. A trilha
-avançada continua em construção e será anunciada aqui quando abrir.
+tem o certificado próprio, então o intermediário não entra neste PDF. O
+[Módulo 01 da trilha avançada](../rust-advanced/rust-module-1/index.md) já está
+disponível; os demais módulos entram em ondas de dois.
