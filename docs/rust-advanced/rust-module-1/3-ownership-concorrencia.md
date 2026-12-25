@@ -48,9 +48,9 @@ usar `Bytes` imutável ou empréstimo com lifetime, ao custo de manter o lock ou
 uma geração viva enquanto o empréstimo existir.
 
 ```mermaid
-accTitle: Sequência de uma chamada a ArmazemHandle
-accDescr: O chamador clona o handle com Arc barato, chama a porta que adquire o Mutex, copia o valor, solta o lock e devolve Vec ao chamador sem guard.
 sequenceDiagram
+    accTitle: Sequência de uma chamada a ArmazemHandle
+    accDescr: O chamador clona o handle com Arc barato, chama a porta que adquire o Mutex, copia o valor, solta o lock e devolve Vec ao chamador sem guard.
     participant C as Chamador
     participant H as ArmazemHandle (Arc)
     participant M as Mutex<BTreeMap>

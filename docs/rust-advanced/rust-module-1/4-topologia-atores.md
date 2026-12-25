@@ -50,9 +50,9 @@ problema real (ordem de escrita, fila de recuperação, coordenação de snapsho
 e não apenas porque “ator é elegante”.
 
 ```mermaid
-accTitle: Topologia de atores do armazem
-accDescr: A CLI envia Comando pelo canal limitado para o ator Armazem; o ator é dono do BTreeMap, processa um comando por vez e responde por um canal de resposta dedicado.
 flowchart LR
+    accTitle: Topologia de atores do armazem
+    accDescr: A CLI envia Comando pelo canal limitado para o ator Armazem; o ator é dono do BTreeMap, processa um comando por vez e responde por um canal de resposta dedicado.
     CLI["armazem-cli<br/>produtor"] -->|"Comando (move)"| Q["canal limitado<br/>capacidade 4"]
     Q --> ATOR["ator Armazem<br/>dono do BTreeMap"]
     ATOR -->|"resposta (canal 1)"| CLI

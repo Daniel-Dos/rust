@@ -174,9 +174,9 @@ vale mapear o impacto:
 | aumentar a MSRV | minor, mas anunciada | quebra builds em toolchains antigas |
 
 ```mermaid
-accTitle: Árvore de decisão para mudança em API pública
-accDescr: Antes de mudar uma assinatura pública, verifique se é adicionar item novo, mudar comportamento ou alterar tipo existente; adicionar item pode ser minor, alterar tipo ou enum fechado é major, e comportamento deve ser documentado e testado.
 flowchart TD
+    accTitle: Árvore de decisão para mudança em API pública
+    accDescr: Antes de mudar uma assinatura pública, verifique se é adicionar item novo, mudar comportamento ou alterar tipo existente; adicionar item pode ser minor, alterar tipo ou enum fechado é major, e comportamento deve ser documentado e testado.
     A["Vai mudar API pública?"] --> B{"É só adicionar item?"}
     B -->|Sim| C["Minor, se não houver colisão de nomes"]
     B -->|Não| D{"Muda assinatura, enum fechado ou bound?"}

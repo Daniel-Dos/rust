@@ -91,9 +91,9 @@ O laboratório não precisa de Docker, Postgres, RabbitMQ nem rede. O workspace
 inteiro compila com a toolchain Rust 1.100 e usa apenas a biblioteca padrão.
 
 ```mermaid
-accTitle: Estágios de evolução do armazem na trilha avançada
-accDescr: O armazem começa como workspace em memória com porta e CLI no Módulo 01, ganha concorrência no Módulo 02, runtime e protocolo próprios, WAL e FFI, performance, consenso e observabilidade nos módulos seguintes.
 flowchart LR
+    accTitle: Estágios de evolução do armazem na trilha avançada
+    accDescr: O armazem começa como workspace em memória com porta e CLI no Módulo 01, ganha concorrência no Módulo 02, runtime e protocolo próprios, WAL e FFI, performance, consenso e observabilidade nos módulos seguintes.
     M1["Módulo 01: workspace, porta e CLI em memória"] --> M2["Módulo 02: sharding, atomics e atores"]
     M2 --> M3["Async internals e runtime próprio"]
     M3 --> M4["Protocolo binário sobre TCP"]

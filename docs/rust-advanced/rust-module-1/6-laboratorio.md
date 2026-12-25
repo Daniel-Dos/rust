@@ -165,9 +165,12 @@ de cada etapa mostra como validar.
   5. Marque `ErroArmazem` com `#[non_exhaustive]` e mantenha os testes de
      validação passando.
 
-  **Dica:** use `texto.trim().is_empty()` para pegar só espaços sem alocar uma
-  versão nova do texto. `ErroArmazem` é o erro da porta; `ErroChave` e
-  `ErroValor` ficam públicos para quem quiser tratar a validação diretamente.
+  :::tip[Dica]
+  Use `texto.trim().is_empty()` para detectar texto vazio ou só com espaços sem
+  alocar: `trim()` devolve um `&str` emprestado. `ErroArmazem` é o erro da porta;
+  `ErroChave` e `ErroValor` ficam públicos para quem quiser tratar a validação
+  diretamente.
+  :::
 
   Código inicial (`crates/armazem-core/src/lib.rs`):
 
@@ -238,9 +241,11 @@ de cada etapa mostra como validar.
   }
   ```
 
-  **Dica:** nunca devolva o `MutexGuard`; copie os bytes com `cloned()` dentro
-  do método. Em `listar`, reconstrua cada `Chave` com `Chave::nova` em vez de
-  expor o mapa interno.
+  :::tip[Dica]
+  Nunca devolva o `MutexGuard`; copie os bytes com `cloned()` dentro do método.
+  Em `listar`, reconstrua cada `Chave` com `Chave::nova` em vez de expor o mapa
+  interno.
+  :::
 
   Código inicial (`crates/armazem-store/src/lib.rs`):
 
@@ -300,9 +305,11 @@ de cada etapa mostra como validar.
      inválidas.
   5. Na `main.rs`, inclua `mod config;` para o teste do módulo compilar.
 
-  **Dica:** valide o prefixo com `chars().all(...)` e `is_ascii_alphanumeric`.
-  O modo `Arquivo` pode ser aceito na configuração antes de existir adapter:
-  o erro de composição entra no passo 4, mantendo a fronteira honesta.
+  :::tip[Dica]
+  Valide o prefixo com `chars().all(...)` e `is_ascii_alphanumeric`. O modo
+  `Arquivo` pode ser aceito na configuração antes de existir adapter: o erro de
+  composição entra no passo 4, mantendo a fronteira honesta.
+  :::
 
   Código inicial (`crates/armazem-cli/src/config.rs`):
 
@@ -358,10 +365,12 @@ de cada etapa mostra como validar.
   5. Mapeie `ErroArmazem` para mensagens de borda e cubra com testes o fluxo
      completo, erro de domínio e bloqueio pós-encerramento.
 
-  **Dica:** `split_whitespace` resolve os comandos do laboratório; para valores
-  com espaços em produção, defina um protocolo de entrada (JSON Lines ou
-  framing binário, como no Módulo 03). Mantenha `#[non_exhaustive]` em mente:
-  fora de `armazem-core`, o `match` em `ErroArmazem` precisa de um braço `_`.
+  :::tip[Dica]
+  `split_whitespace` resolve os comandos do laboratório; para valores com
+  espaços em produção, defina um protocolo de entrada (JSON Lines ou framing
+  binário, como no Módulo 04). Mantenha `#[non_exhaustive]` em mente: fora de
+  `armazem-core`, o `match` em `ErroArmazem` precisa de um braço `_`.
+  :::
 
   Código inicial (`crates/armazem-cli/src/main.rs`):
 
@@ -461,7 +470,7 @@ de cada etapa mostra como validar.
    `ErroArmazem`. Rode `cargo-semver-checks` (instalável com `cargo install
    cargo-semver-checks`) se quiser ver a ferramenta apontando o impacto semver.
 3. Escreva a ADR 0002 explicando por que a CLI aceita comandos por stdin e o
-   que mudaria no protocolo binário do Módulo 03.
+   que mudaria no protocolo binário do Módulo 04.
 
 <LessonComplete
     moduleId="rust-advanced-module-1"

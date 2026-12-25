@@ -53,9 +53,9 @@ você a decidir para onde a informação aponta. A direção saudável no `armaz
 é sempre para dentro:
 
 ```mermaid
-accTitle: Grafo de dependências do workspace armazem
-accDescr: armazem-cli depende de armazem-core e armazem-store; armazem-store depende de armazem-core; armazem-core não depende de nenhuma crate do workspace.
 flowchart TD
+    accTitle: Grafo de dependências do workspace armazem
+    accDescr: armazem-cli depende de armazem-core e armazem-store; armazem-store depende de armazem-core; armazem-core não depende de nenhuma crate do workspace.
     CLI["armazem-cli<br/>borda, config e comandos"] --> CORE["armazem-core<br/>domínio, erros e porta Armazem"]
     CLI --> STORE["armazem-store<br/>adapter em memória"]
     STORE --> CORE

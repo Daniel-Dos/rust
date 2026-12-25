@@ -70,9 +70,9 @@ mostra o caminho futuro, o comportamento atual não mente.
 | shutdown | está encerrando e liberando recursos? | após `encerrar`, rejeita comandos, imprime contadores e sai com código adequado |
 
 ```mermaid
-accTitle: Ciclo de vida de operação do armazem-cli
-accDescr: O serviço inicia, valida configuração e fica pronto; durante o processamento aceita comandos; ao receber encerrar ou fim de entrada entra em drenagem, recusa novos comandos, informa contadores e termina.
 stateDiagram-v2
+    accTitle: Ciclo de vida de operação do armazem-cli
+    accDescr: O serviço inicia, valida configuração e fica pronto; durante o processamento aceita comandos; ao receber encerrar ou fim de entrada entra em drenagem, recusa novos comandos, informa contadores e termina.
     [*] --> Iniciando
     Iniciando --> Pronto: config e adapter validos
     Iniciando --> FalhaConfig: argumento ou composicao invalida
