@@ -203,7 +203,7 @@ formato dos comandos da CLI.
 
 ## O que vem depois
 
-O [Módulo 02: Concorrência avançada](../conteudo.md) aprofunda o mesmo
-`armazem` com sharding, atomics, memória, `loom` e atores. Veja também a
+O [Módulo 02: Concorrência avançada](../rust-module-2/index.md) aprofunda o
+mesmo `armazem` com sharding, atomics, memória, `loom` e atores. Veja também a
 [ementa completa](../conteudo.md) e a
 [estrutura da trilha](../estrutura.md).

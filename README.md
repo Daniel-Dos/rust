@@ -156,7 +156,7 @@ As soluções dos projetos finais das duas trilhas ficam em
 | --- | --- |
 | Básico | Módulos 01 a 10 completos |
 | Intermediário | Módulos 01 a 08 completos e projeto final opcional |
-| Avançado | Módulo 01 publicado; 10 módulos planejados |
+| Avançado | Módulos 01 e 02 publicados (trilha de 10 módulos) |
 
 ## Estrutura do projeto
 
@@ -165,7 +165,7 @@ As soluções dos projetos finais das duas trilhas ficam em
 ├── docs/
 │   ├── rust-basic/          # trilha básica (módulos 01 a 10 publicados)
 │   ├── rust-middle/         # trilha intermediária (módulos 01 a 08 e projeto final publicados)
-│   └── rust-advanced/       # trilha avançada (módulo 01 publicado; 10 planejados)
+│   └── rust-advanced/       # trilha avançada (módulos 01 e 02 publicados de 10)
 ├── src/
 │   ├── components/
 │   │   ├── CourseCertificate/    # certificado final do curso

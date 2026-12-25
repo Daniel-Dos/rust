@@ -928,6 +928,52 @@ export const MODULES = {
       },
     ],
   },
+  'rust-advanced-module-2': {
+    name: 'Módulo 02: Concorrência avançada — memória, lock-free e atores',
+    path: 'rust-advanced/rust-module-2',
+    published: true,
+    syllabus: [
+      'Modelo de memória: happens-before, data races, `Ordering` e publicação segura',
+      'Atomics, CAS, ABA, tagged pointers e spinlock com contrato de guard',
+      'Estruturas lock-free, filas limitadas e crates `crossbeam-queue`, `flume` e `arc-swap`',
+      'Sharding, atores, backpressure, contenção de cache e supervisão',
+      'Testes de concorrência determinísticos com `loom`, estresse e invariantes',
+    ],
+    lab: 'Evoluir o `armazem` com `ArmazemSharded`, métricas atômicas, ator de importação com fila limitada, CLI com `importar` e `metricas`, testes de estresse e modelo `loom`.',
+    lessons: [
+      {
+        id: '1-modelo-memoria-ordering',
+        slug: 'modelo-memoria-ordering',
+        title: 'Modelo de memória e `Ordering`',
+      },
+      {
+        id: '2-atomics-cas-aba-spinlock',
+        slug: 'atomics-cas-aba-spinlock',
+        title: 'Atomics, CAS, ABA e spinlock',
+      },
+      {
+        id: '3-lock-free-filas-limitadas',
+        slug: 'lock-free-filas-limitadas',
+        title: 'Estruturas lock-free e filas limitadas',
+      },
+      {
+        id: '4-sharding-atores-contencao',
+        slug: 'sharding-atores-contencao',
+        title: 'Sharding, atores e contenção',
+      },
+      {
+        id: '5-testes-concorrencia-loom-estresse',
+        slug: 'testes-concorrencia-loom-estresse',
+        title: 'Testes de concorrência com `loom` e estresse',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
 };
 
 export const COURSES = {

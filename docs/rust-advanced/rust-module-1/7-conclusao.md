@@ -120,9 +120,10 @@ supervisão e métricas de profundidade da fila.
 ## Próximos passos
 
 O `armazem` agora tem esqueleto funcional em memória. O próximo módulo
-aprofunda o motor de concorrência: [Concorrência avançada](../conteudo.md)
-(sharding, ordenação de memória, CAS, lock-free, filas limitadas, `loom` e
-testes de estresse). Consulte a [estrutura da trilha](../estrutura.md), a
+aprofunda o motor de concorrência:
+[Módulo 02: Concorrência avançada](../rust-module-2/index.md) (sharding,
+ordenação de memória, CAS, lock-free, filas limitadas, `loom` e testes de
+estresse). Consulte a [estrutura da trilha](../estrutura.md), a
 [ementa completa](../conteudo.md) e o repositório de códigos
 [`lets-rust-codigo/avancado/mod19`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod19).
 
@@ -137,9 +138,9 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O Módulo 02 transforma o armazenamento em memória em um store com shards,
-contadores atômicos, fila limitada e testes de concorrência. A trilha avançada
-tem 10 módulos planejados; o projeto final integra todos os estágios no
-`armazem` completo.
+O [Módulo 02](../rust-module-2/index.md) transforma o armazenamento em memória
+em um store com shards, contadores atômicos, fila limitada e testes de
+concorrência. A trilha avançada tem 10 módulos; o projeto final integra todos
+os estágios no `armazem` completo.
 
 Até a próxima!

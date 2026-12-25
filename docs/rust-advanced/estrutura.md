@@ -8,9 +8,9 @@ sidebar_label: Estrutura da trilha
 A trilha avançada é para quem já domina a linguagem e quer projetar e operar
 sistemas Rust de verdade: arquitetura e APIs, concorrência de baixo nível,
 internals de `async`, redes, persistência com WAL, `unsafe` e FFI, performance
-data-oriented, sistemas distribuídos e observabilidade. São **10 módulos
-planejados** (`mod19` a `mod28` em `static/code/`); o Módulo 01 já está
-publicado e os demais entram em ondas de dois.
+data-oriented, sistemas distribuídos e observabilidade. São **10 módulos**
+(`mod19` a `mod28` em `static/code/`); os Módulos 01 e 02 já estão publicados e
+os demais entram em ondas de dois.
 
 :::warning[Pré-requisito]
 Conclua a [trilha básica](../rust-basic/estrutura.md) e a
@@ -51,8 +51,10 @@ quando a trilha for concluída.
    topologia com atores e supervisão, operação como requisito de arquitetura e
    laboratório do workspace `armazem`.
 2. **Módulo 02: Concorrência avançada — memória, lock-free e atores**,
-   planejado: `Ordering`, CAS, ABA, spinlock, estruturas lock-free, sharding,
-   backpressure, `loom` e testes de estresse.
+   disponível (veja o [índice do módulo](./rust-module-2/index.md)): modelo de
+   memória e `Ordering`, CAS, ABA, spinlock, filas limitadas e crates prontas,
+   sharding, atores com backpressure, `loom`, estresse e laboratório do store
+   sharded.
 3. **Módulo 03: Internals de `async` — `Future`, `Pin`, runtime e reactor**,
    planejado: `poll` manual, `Waker`, `Pin`/`Unpin`, combinadores e
    cancel-safety, executor e reactor com `mio`, como o Tokio funciona.
@@ -84,9 +86,10 @@ módulo. Siga na ordem: cada módulo assume o estado deixado pelo anterior.
 ## Como acompanhar
 
 1. Leia o [conteúdo programático](./conteudo.md).
-2. Faça as aulas e o laboratório do Módulo 01 para montar o `armazem`.
-3. Compare seu código com
-   [`lets-rust-codigo/avancado/mod19`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod19)
-   e com a solução de referência do laboratório.
-4. Acompanhe as próximas ondas da trilha: o Módulo 02 entra com o store
-   sharded e testes de concorrência sobre o mesmo workspace.
+2. Faça as aulas e o laboratório do Módulo 01 para montar o `armazem` e
+   compare com
+   [`lets-rust-codigo/avancado/mod19`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod19).
+3. Evolua o mesmo workspace no Módulo 02 e compare com
+   [`lets-rust-codigo/avancado/mod20`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod20).
+4. Acompanhe as próximas ondas da trilha: o Módulo 03 entra com `Future`,
+   `Pin`, runtime e reactor próprios sobre o mesmo `armazem`.

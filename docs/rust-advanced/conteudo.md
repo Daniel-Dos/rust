@@ -8,8 +8,8 @@ sidebar_label: Conteúdo programático
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a 10) e
 a **trilha intermediária completa** (Módulos 01 a 08). O projeto condutor é o
 **`armazem`**, um serviço de chave-valor com motor de armazenamento próprio,
-construído incrementalmente ao longo de 10 módulos. O Módulo 01 está publicado;
-os demais entram em ondas de dois.
+construído incrementalmente ao longo de 10 módulos. Os Módulos 01 e 02 estão
+publicados; os demais entram em ondas de dois.
 
 ## [Módulo 01: Arquitetura de sistemas e APIs em Rust](./rust-module-1/index.md)
 
@@ -32,20 +32,23 @@ CLI, prontidão, encerramento gracioso e códigos de saída.
 
 ---
 
-## Módulo 02: Concorrência avançada — memória, lock-free e atores (planejado)
+## [Módulo 02: Concorrência avançada — memória, lock-free e atores](./rust-module-2/index.md)
 
 - Modelo de memória: happens-before, data races, `Ordering` (`Relaxed`,
   `Acquire`, `Release`, `AcqRel`, `SeqCst`) e o padrão de publicação segura
-- Atomics, CAS, `fetch_update`, spinlock, ABA e tagged pointers
+- Atomics, CAS, `try_update`, spinlock, ABA e indexed/tagged pointers
 - Estruturas lock-free, filas limitadas e crates prontas (`crossbeam-queue`,
   `flume`, `arc-swap`), quando implementar e quando usar
-- Sharding, atores, backpressure, contenção de cache e testes determinísticos
-  com `loom` e estresse
+- Sharding, atores, backpressure, contenção de cache e supervisão
+- Testes determinísticos com `loom`, estresse com invariantes e critérios de
+  revisão de código concorrente
 
 ### 📌 Laboratório
 
-Store sharded do `armazem` com contadores atômicos, fila limitada, ator de
-importação e teste de concorrência.
+Evoluir o `armazem` em quatro etapas cumulativas: erros extensíveis e métricas
+atômicas no core, `ArmazemSharded` com hash estável, crate `armazem-import` com
+fila limitada e ator de importação, CLI com `--shards`, `--capacidade`,
+`importar` e `metricas`, mais testes de estresse e modelo `loom`.
 
 ---
 
