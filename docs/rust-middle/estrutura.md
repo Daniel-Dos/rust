@@ -35,6 +35,16 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
   completo em produção, em Postgres, com segurança, mensageria e performance
   medida.
 
+Os exemplos do repositório
+[`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo) são
+snippets isolados por módulo: cada pasta é um projeto Cargo independente que
+espelha `static/code/` e não depende do workspace do Módulo 10. A continuidade
+do `catalogo-api` acontece no seu próprio projeto, aplicando as mudanças
+indicadas na seção **Aplicando no `catalogo-api`** de cada laboratório. A versão
+integrada de referência fica em
+[`desafio-final-rust/intermediario`](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario)
+(domínio `biblioteca`).
+
 ## Ordem dos módulos
 
 1. **Módulo 01: Threads e sincronização**, disponível (veja o

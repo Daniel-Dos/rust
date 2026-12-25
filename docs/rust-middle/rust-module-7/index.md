@@ -35,6 +35,13 @@ verificação de dependências no CI.
 
 > **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod17`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod17)
 
+Os exemplos de `lets-rust-codigo` deste módulo são isolados e não alteram o
+workspace do Módulo 10; o Argon2id e o JWT estão nos exemplos executáveis e no
+laboratório com schema próprio. A evolução do `catalogo-api` é feita no seu
+projeto seguindo a seção **Aplicando no `catalogo-api`** do laboratório, e a
+implementação integrada de referência está em
+[`desafio-final-rust/intermediario`](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario).
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:
