@@ -80,7 +80,8 @@ diferente de dropar um `JoinHandle`, que deixa a task rodando.
 Um future só é educado se ceder nos `await`. `std::fs::read`, um cálculo pesado
 ou uma biblioteca síncrona não cedem nada: eles travam a thread do worker até
 terminar. O `spawn_blocking` move a closure para a **pool de bloqueio** do
-runtime, separada dos workers async:
+runtime, separada dos workers async. Supondo um arquivo `catalogo.csv` já
+existente no diretório de trabalho:
 
 ```rust showLineNumbers
 let conteudo = tokio::task::spawn_blocking(|| std::fs::read_to_string("catalogo.csv"))

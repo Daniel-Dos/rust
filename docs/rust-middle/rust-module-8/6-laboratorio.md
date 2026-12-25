@@ -120,9 +120,10 @@ flowchart LR
 
   **Tarefas:**
 
-  1. Gere `REGISTROS = 5_000` linhas CSV determinísticas a partir de `SEED = 42`,
-     no formato `SKU,nome,categoria,preco_centavos,estoque`, usando um LCG
-     simples e uma das cinco categorias fixas.
+  1. Gere em memória `REGISTROS = 5_000` linhas em formato CSV, determinísticas
+     a partir de `SEED = 42`, no formato `SKU,nome,categoria,preco_centavos,estoque`,
+     usando um LCG simples e uma das cinco categorias fixas. Não é preciso
+     criar arquivo `.csv`: o pipeline recebe as linhas como `Vec<String>`.
   2. No baseline, faça parse alocando `String` para SKU e categoria, colete para
      um vetor, filtre registros com preço ou estoque zero e clone os válidos em
      outro vetor.

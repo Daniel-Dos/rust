@@ -200,10 +200,12 @@ Entram agora três grupos de requisitos:
   exige admin.
 - **Auditoria e importação.** `GET /auditoria` (admin) lista a trilha de
   auditoria com ator, ação, recurso, resultado e timestamp. `POST
-  /livros/importar` recebe um CSV com cabeçalho `titulo,isbn,ano,autorId`,
-  aplica as mesmas regras do cadastro e devolve um relatório com
-  `importados`, `rejeitados` e `erros` (linha e motivo). Linhas inválidas ou
-  duplicadas não derrubam o lote inteiro.
+  /livros/importar` recebe no **corpo da requisição** (`Content-Type:
+  text/csv`) um CSV com cabeçalho `titulo,isbn,ano,autorId`, aplica as mesmas
+  regras do cadastro e devolve um relatório com `importados`, `rejeitados` e
+  `erros` (linha e motivo). Linhas inválidas ou duplicadas não derrubam o lote
+  inteiro. O serviço lê o CSV em memória; não é preciso criar nem ler um arquivo
+  `.csv` em disco.
 
 ### Permissões por rota
 
@@ -251,13 +253,13 @@ paginadas devolvem array JSON, sem envelope; `limite` tem padrão 20 e máximo
 | 200 | leitura, atualização, devolução, login, importação e health ok |
 | 201 | autor, livro, empréstimo ou usuário criado, com `Location` quando há recurso |
 | 204 | remoção concluída |
-| 400 | JSON sintaticamente inválido, path ou query com tipo errado |
+| 400 | JSON sintaticamente inválido, path ou query com tipo errado, CSV vazio ou com cabeçalho inválido |
 | 401 | token ausente, inválido, expirado ou credenciais inválidas no login |
 | 403 | autenticado sem papel ou permissão para a rota |
 | 404 | id inexistente no path |
 | 409 | ISBN duplicado, livro indisponível, segundo empréstimo ativo, devolução repetida ou remoção com dependência |
 | 415 | `Content-Type` incompatível com o endpoint |
-| 422 | JSON válido que viola uma regra de domínio, incluindo CSV com linhas inválidas quando o lote é recusado |
+| 422 | JSON válido que viola uma regra de domínio |
 | 500 | falha inesperada, sem detalhe interno na resposta |
 | 503 | readiness falhando por dependência indisponível |
 
@@ -445,8 +447,10 @@ tratamento.
 
 ### 4. Importação, performance e benchmark
 
-- [ ] implementar `POST /livros/importar` para CSV com cabeçalho
-      `titulo,isbn,ano,autorId`, aplicando as mesmas regras do cadastro;
+- [ ] implementar `POST /livros/importar` para receber, no corpo da requisição
+      (`Content-Type: text/csv`), um CSV com cabeçalho
+      `titulo,isbn,ano,autorId`, aplicando as mesmas regras do cadastro sem
+      ler nem gravar arquivo `.csv` em disco;
 - [ ] devolver relatório com `importados`, `rejeitados` e `erros` por linha e
       motivo, sem abortar o lote inteiro por uma linha inválida;
 - [ ] mover parse, validação e transformação CPU-bound para
