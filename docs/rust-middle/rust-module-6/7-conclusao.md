@@ -187,9 +187,11 @@ PDF, com a data de conclusão.
 
 O [Módulo 07: Segurança](../rust-module-7/index.md) aplica validação de entrada,
 segredos por ambiente, autenticação e autorização, auditoria de dependências e
-logs sem PII no `catalogo-api`. Siga para o módulo 07; o Módulo 08: Performance
-e profiling ainda não foi publicado. Enquanto isso, consulte a
-[ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
+logs sem PII no `catalogo-api`. Siga para o módulo 07 e depois para o
+[Módulo 08: Performance e profiling](../rust-module-8/index.md). Ao final, o
+[projeto final opcional](../projeto-final.md) integra tudo em produção.
+Consulte também a [ementa](../conteudo.md), a
+[estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 
 Até a próxima!

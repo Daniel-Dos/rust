@@ -226,7 +226,9 @@ Playground**: precisam de Docker com os containers do compose.
 
 O [Módulo 07: Segurança](../rust-module-7/index.md) está publicado e aplica
 validação, segredos, autenticação com JWT, auditoria de dependências e logs
-sem PII no `catalogo-api`. O Módulo 08: Performance e profiling ainda não foi
-publicado; enquanto isso, consulte a [ementa](../conteudo.md), a
-[estrutura da trilha](../estrutura.md) e o
+sem PII no `catalogo-api`. Depois vem o
+[Módulo 08: Performance e profiling](../rust-module-8/index.md), com
+`criterion`, profiling, `rayon` e release com LTO, e o
+[projeto final opcional](../projeto-final.md). Consulte também a
+[ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).

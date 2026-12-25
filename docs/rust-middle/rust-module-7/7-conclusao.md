@@ -168,9 +168,10 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O **projeto final opcional** da trilha intermediária ainda não foi publicado.
-Enquanto isso, consulte a [ementa](../conteudo.md), a
-[estrutura da trilha](../estrutura.md) e o
+O [projeto final opcional](../projeto-final.md) da trilha intermediária está
+disponível e integra segurança, mensageria, persistência e performance em um
+serviço de biblioteca em Postgres. Ele não bloqueia o certificado. Consulte
+também a [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 
 Até a próxima!

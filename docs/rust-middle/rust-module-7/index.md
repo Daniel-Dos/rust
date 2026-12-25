@@ -148,6 +148,7 @@ básico.
 O módulo 08: Performance e profiling está disponível (veja o
 [índice do módulo](../rust-module-8/index.md)) e aplica medição com
 `criterion`, profiling, `rayon` e release com LTO sobre o `catalogo-api`.
-Depois dele vem o projeto final opcional, ainda não publicado. Consulte a
-[ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
+Depois dele vem o [projeto final opcional](../projeto-final.md), que integra
+tudo em um serviço em produção. Consulte também a [ementa](../conteudo.md), a
+[estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).

@@ -7,8 +7,8 @@ sidebar_label: Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
-módulo a módulo. Os Módulos 01 a 08 já estão publicados; o projeto final
-opcional entra em publicação depois.
+módulo a módulo. Os Módulos 01 a 08 e o projeto final opcional estão
+publicados.
 
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
 
@@ -150,9 +150,13 @@ contagem iguais.
 
 ---
 
-## Projeto final (opcional)
+## [Projeto final (opcional)](./projeto-final.md)
 
-Ao fim dos 8 módulos, um projeto final opcional junta tudo no `catalogo-api`:
-threads/async, Postgres, mensageria, segurança e performance em um serviço só.
-A página do projeto será publicada junto com ele; por enquanto, não há nada
-para abrir aqui, conclua os módulos na ordem.
+Ao fim dos 8 módulos, um projeto final opcional coloca tudo em um serviço só:
+o mesmo domínio de biblioteca do desafio do básico (autores, livros e
+empréstimos), agora com Postgres 17, autenticação e papéis, auditoria,
+importação CSV, outbox transacional com RabbitMQ e inbox idempotente,
+observabilidade, performance medida e deploy. A solução de referência fica na
+pasta `intermediario/` do repositório
+[desafio-final-rust](https://github.com/Daniel-Dos/desafio-final-rust), ao lado
+da solução do básico em `basico/`. Não bloqueia o certificado.

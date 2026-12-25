@@ -140,7 +140,7 @@ usa **Rust 1.100** com **edition 2024**.
 | Trilha | Status |
 | --- | --- |
 | Básico | Módulos 01 a 10 completos |
-| Intermediário | Módulos 01 a 08 completos |
+| Intermediário | Módulos 01 a 08 completos e projeto final opcional |
 | Avançado | Em construção |
 
 ## Estrutura do projeto
@@ -148,8 +148,8 @@ usa **Rust 1.100** com **edition 2024**.
 ```text
 .
 ├── docs/
-│   ├── rust-basic/          # trilha básica (módulos 01 a 09 publicados)
-│   ├── rust-middle/         # trilha intermediária (módulos 01 a 08 publicados)
+│   ├── rust-basic/          # trilha básica (módulos 01 a 10 publicados)
+│   ├── rust-middle/         # trilha intermediária (módulos 01 a 08 e projeto final publicados)
 │   └── rust-advanced/       # trilha avançada (em construção)
 ├── src/
 │   ├── components/
@@ -248,11 +248,17 @@ O nome do aluno é guardado em `lets-rust:student-name`.
 
 ###### Desafio final opcional
 
-Além dos 10 módulos básicos, existe o [desafio final](./objetivo.md), que é
-opcional e não bloqueia a emissão do certificado. Ele propõe uma API de
+Além dos 10 módulos básicos, existe o
+[desafio final](./docs/rust-basic/objetivo.md), que é opcional e não bloqueia a
+emissão do certificado. Ele propõe uma API de
 biblioteca com autores, livros e empréstimos, dividido em marcos e com rubrica
 de autoavaliação. Pode ser feito a qualquer momento, mas costuma ser feito ao
 final da trilha básica.
+
+A trilha intermediária tem o
+[projeto final opcional](./docs/rust-middle/projeto-final.md), com o mesmo
+domínio de biblioteca em Postgres, autenticação, auditoria, mensageria e
+performance medida. Também não bloqueia o certificado.
 
 
 ### Adicionar o certificado a um novo módulo

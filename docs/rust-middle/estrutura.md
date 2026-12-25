@@ -8,9 +8,9 @@ sidebar_label: Estrutura da trilha
 A trilha intermediária aprofunda os temas que a
 [trilha básica](../rust-basic/estrutura.md) só apresentou: concorrência com
 threads, `async` avançado, macros, persistência, arquitetura, mensageria,
-segurança e performance. São **8 módulos**, publicados aos poucos, mais um
-projeto final opcional ao fim, a página do projeto será criada quando ele for
-publicado e, como no básico, não bloqueia certificado nenhum.
+segurança e performance. São **8 módulos** publicados, mais um
+[projeto final opcional](./projeto-final.md) ao fim, com página publicada e,
+como no básico, não bloqueia certificado nenhum.
 
 :::warning[Pré-requisito]
 Conclua a **trilha básica completa** (Módulos 01 a 10) antes desta trilha. O
@@ -31,7 +31,9 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
   reaproveita os dados do catálogo (SKU, quantidade, preço).
 - Da persistência avançada em diante, cada módulo mexe no `catalogo-api` de
   verdade: Postgres, configuração, mensageria, hardening e profiling.
-- O projeto final opcional fecha a trilha com o serviço completo em produção.
+- O [projeto final opcional](./projeto-final.md) fecha a trilha com o serviço
+  completo em produção, em Postgres, com segurança, mensageria e performance
+  medida.
 
 ## Ordem dos módulos
 
@@ -66,13 +68,16 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
    `rayon` e perfil de release com LTO.
 
 A [ementa completa](./conteudo.md) lista o conteúdo e o laboratório de cada
-módulo, publicados ou não. Siga os módulos na ordem: o projeto condutor assume
-o estado deixado pelo módulo anterior.
+módulo. Siga os módulos na ordem: o projeto condutor assume o estado deixado
+pelo módulo anterior.
 
 ## Como acompanhar
 
 1. Leia a [conteúdo programático](./conteudo.md).
 2. Faça o laboratório de cada módulo, ele é opcional e não bloqueia o
    certificado, mas é onde o `catalogo-api` evolui de verdade.
-3. Ao concluir os 8 módulos publicados, gere o
-   [certificado do curso intermediário](./certificado.md).
+3. Ao concluir os 8 módulos, faça o
+   [projeto final opcional](./projeto-final.md) se quiser integrar tudo em um
+   serviço completo e gere o
+   [certificado do curso intermediário](./certificado.md). O projeto não
+   bloqueia o certificado.

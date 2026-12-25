@@ -91,10 +91,14 @@ funções.
 
 ## Mapa de arquivos
 
-A forma exata pode variar. Os nomes das camadas, não.
+A forma exata pode variar. Os nomes das camadas, não. A solução de referência
+deste desafio fica na pasta `basico/` do repositório; o
+[projeto final intermediário](../rust-middle/projeto-final.md) usa o mesmo
+domínio na pasta `intermediario/`, com Postgres, segurança, mensageria e
+performance.
 
 ```text showLineNumbers
-desafio-final-rust/
+desafio-final-rust/basico/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
@@ -457,11 +461,18 @@ arquitetura pronta antes de modelar tira justamente a parte que ensina.
 :::
 
 - Repositório: [Daniel-Dos/desafio-final-rust](https://github.com/Daniel-Dos/desafio-final-rust)
+- Pasta deste projeto:
+  [basico](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/basico)
 - Documentação da solução:
-  - [arquitetura](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/docs/arquitetura.md)
-  - [requisitos](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/docs/requisitos.md)
-  - [rubrica](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/docs/rubrica.md)
-  - [decisões (ADRs)](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/docs/adr)
+  - [arquitetura](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/basico/docs/arquitetura.md)
+  - [requisitos](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/basico/docs/requisitos.md)
+  - [rubrica](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/basico/docs/rubrica.md)
+  - [decisões (ADRs)](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/basico/docs/adr)
+- Quer a versão intermediária? O
+  [projeto final da trilha intermediária](../rust-middle/projeto-final.md) usa
+  o mesmo domínio na pasta
+  [intermediario](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario)
+  e adiciona Postgres, autenticação, auditoria, mensageria e performance.
 
 <details>
 <summary>O que a solução de referência mostra</summary>

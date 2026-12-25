@@ -166,7 +166,8 @@ entram pela primeira vez aqui.
 
 ## O que vem depois
 
-O projeto final opcional da trilha intermediária ainda não foi publicado.
-Enquanto isso, consulte a [ementa](../conteudo.md), a
-[estrutura da trilha](../estrutura.md) e o
+O [projeto final opcional](../projeto-final.md) integra tudo em um serviço de
+biblioteca em Postgres, com autenticação, auditoria, importação, mensageria e
+performance medida. Ele não bloqueia o certificado. Consulte também a
+[ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).

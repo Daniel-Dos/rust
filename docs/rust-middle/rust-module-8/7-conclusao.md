@@ -188,10 +188,10 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-Você concluiu os oito módulos da trilha intermediária. O **projeto final
-opcional** (o `catalogo-api` reunindo threads/async, Postgres, mensageria,
-segurança e performance) ainda não foi publicado; a página será criada quando
-ele sair. Enquanto isso, consulte a [ementa](../conteudo.md), a
+Você concluiu os oito módulos da trilha intermediária. O
+[projeto final opcional](../projeto-final.md) coloca o `catalogo-api` em
+produção de verdade, com Postgres, segurança, mensageria e performance medida,
+e não bloqueia o certificado. Consulte também a [ementa](../conteudo.md), a
 [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 
