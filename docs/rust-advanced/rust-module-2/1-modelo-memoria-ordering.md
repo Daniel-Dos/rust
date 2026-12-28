@@ -40,7 +40,7 @@ parte desse lock por contadores atômicos e shards, a pergunta vira explícita:
 | sincronização | certos pares de ordens criam `happens-before` | que qualquer `Ordering` cria essa relação |
 
 “Data race” em Rust é acesso concorrente a uma variável não atômica no qual
-pelo menos um acesso é escrita, sem sincronização — isso é **comportamento
+pelo menos um acesso é escrita, sem sincronização; isso é **comportamento
 indefinido**. Um `AtomicUsize` só elimina a corrida de dados sobre *ele mesmo*.
 Se você publica um `Vec<u8>` comum com um `AtomicBool`, a leitura do `Vec` ainda
 precisa estar ordenada depois da leitura da flag.
@@ -77,7 +77,7 @@ dois. As origens mais comuns no `armazem` são:
 
 `Acquire` só sincroniza com um `Release`; `Release` só faz sentido em operação
 que escreve. Em `compare_exchange`, a ordem de sucesso aceita `AcqRel`, e a de
-falha aceita `Relaxed`, `Acquire` ou `SeqCst` — `Release` na falha não é válido
+falha aceita `Relaxed`, `Acquire` ou `SeqCst`; `Release` na falha não é válido
 porque a operação não escreveu.
 
 Em `std::sync::atomic`, `Relaxed` não é “sem atomicidade”: ele ainda impede
@@ -108,7 +108,7 @@ Se a flag usasse `Relaxed` dos dois lados, nada impediria o compilador ou a CPU
 de reordenar a leitura de `dados` para antes da leitura de `pronto`, e o
 consumidor poderia imprimir `dados=0` mesmo vendo a flag ligada. O
 `yield_now()` no laço apenas evita queimar CPU enquanto espera; ele não é a
-sincronização — quem sincroniza são `Release` e `Acquire`.
+sincronização: quem sincroniza são `Release` e `Acquire`.
 
 ```mermaid
 sequenceDiagram
@@ -128,7 +128,7 @@ sequenceDiagram
 Para publicar um valor Rust comum entre threads você não precisa reescrever
 esse protocolo: `Mutex`, `RwLock`, `OnceLock` e canais já implementam os pares
 de sincronização. O padrão é útil para entender o custo e para auditar código
-de baixo nível — e é exatamente o que aparece dentro de um lock ou de uma
+de baixo nível, e é exatamente o que aparece dentro de um lock ou de uma
 estrutura lock-free.
 
 ## No `armazem`: contadores com `Relaxed`
@@ -158,7 +158,7 @@ inserções pode adiantar ou atrasar em relação ao de leituras sem corromper o
 estado. `Relaxed` dá o menor custo e o valor final de cada contador continua
 correto. O preço aparece no snapshot: ele pode combinar `insercoes` de um
 instante com `erros` de outro. Se a borda precisasse de um retrato atômico
-entre todos os campos, precisaria de um lock ou de um esquema de geração — o
+entre todos os campos, precisaria de um lock ou de um esquema de geração, o
 que não é necessário para métricas operacionais.
 
 Os shards do store continuam usando `Mutex` comum. O `lock`/`unlock` do

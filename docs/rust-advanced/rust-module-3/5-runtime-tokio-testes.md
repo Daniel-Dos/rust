@@ -14,6 +14,8 @@ import LessonComplete from '@site/src/components/LessonComplete';
 - listar as peças de um runtime de produção além do executor mínimo;
 - comparar o `armazem-runtime` com `current_thread`/`multi_thread` do Tokio;
 - entender onde I/O driver, time driver e blocking pool entram no Tokio;
+- escrever o mesmo tipo de teste com `#[tokio::test(start_paused = true)]` e
+  `spawn_blocking`;
 - testar futures, tempo e cancelamento sem depender de `sleep` real;
 - fechar o desenho do `armazem` no Módulo 03 com testes executáveis.
 
@@ -27,8 +29,13 @@ import LessonComplete from '@site/src/components/LessonComplete';
 
 O `armazem-runtime` já tem o necessário para rodar um servidor: executor
 single-thread, reactor `mio`, timers, timeout, seleção e sinal de shutdown.
-O Tokio oferece muito mais por cima disso — e a melhor forma de entender o que
-ele realmente agrega é comparar peça por peça.
+O Tokio oferece muito mais por cima disso, e a melhor forma de entender o que
+ele realmente agrega é comparar peça por peça e repetir um teste na API dele.
+
+O laboratório continua em `std` + `mio`: o Tokio **não** entra nas dependências
+do runtime do `armazem`. Nesta aula, a comparação conceitual ganha exemplos
+separados de Tokio, com as features indicadas, para confrontar os dois
+desenhos.
 
 ## Anatomia de um runtime
 
@@ -74,12 +81,36 @@ flowchart TD
   automático. Quando você chama `tokio::net::TcpStream::read`, o driver cuida
   de readiness e acorda a task; você não vê `Token` nem `Registry` no código
   de aplicação.
-- **Time driver** administra `sleep`, `interval` e `timeout`; o relógio pode
-  ser controlado em testes com `tokio::time::pause()` e `advance()`.
+- **Time driver** administra `sleep`, `interval` e `timeout`; em testes, o
+  atributo `#[tokio::test(start_paused = true)]` inicia o relógio pausado, e
+  `tokio::time::advance(Duration).await` (ou o avanço automático quando o
+  runtime fica ocioso) faz o tempo andar sem esperar tempo real. Os dois exigem
+  a feature `test-util`.
 - **Blocking pool** tira do worker chamadas que não têm versão async
   (`std::fs`, CPU, driver síncrono) via `spawn_blocking`. Bloquear um worker
-  async trava todas as tasks daquele worker — e no `current_thread` trava o
+  async trava todas as tasks daquele worker, e no `current_thread` trava o
   runtime inteiro.
+
+O snippet abaixo reúne as peças em um `main` só: cria um runtime
+`current_thread` com I/O e tempo, spawna uma task cliente, limita o `accept`
+com `timeout` e manda uma soma síncrona para a blocking pool.
+
+<InteractiveCodeSnippet
+    src="code/mod21/tokio-runtime.rs"
+    allowExecute={false}
+    allowEdit={true} />
+
+Saída esperada:
+
+```text
+recebido=ping soma=5050
+```
+
+O `Builder::new_current_thread().enable_all().build()?` é o que
+`#[tokio::main(flavor = "current_thread")]` gera por baixo; `Runtime::new()`
+usa o `multi_thread`, com workers e work-stealing. A troca entre os dois não
+muda o código das tasks, mas muda o que pode rodar dentro delas (`Send` no
+`multi_thread`).
 
 O erro clássico de quem vem de `thread::spawn` é achar que cada task é uma
 thread: podem ser milhares de tasks em um worker; uma chamada `std::fs::read`
@@ -115,6 +146,45 @@ Já o `armazem-runtime` tem `tests/tempo.rs` com `RelogioManual`: o teste poll
 um `Sleep` de 50 ms, avança o relógio em 49 ms, confirma que nada acordou,
 avança 1 ms e confirma que o waker foi chamado e o `Sleep` devolveu `Ready`.
 Nenhum `thread::sleep` é usado.
+
+### O mesmo teste no Tokio
+
+O snippet abaixo é autossuficiente e reproduz as duas garantias centrais da
+aula na API do Tokio: o primeiro teste vence um `timeout` de 50 ms sem esperar
+50 ms reais, e o segundo mostra que `spawn_blocking` não prende o worker
+single-thread.
+
+<InteractiveCodeSnippet
+    src="code/mod21/tokio-testes.rs"
+    allowExecute={false}
+    allowEdit={true} />
+
+No workspace do módulo, o mesmo teste vive em `aulas/tests/tokio_testes.rs` e
+roda com:
+
+```bash showLineNumbers
+cd lets-rust-codigo/avancado/mod21
+cargo test -p mod21-aulas --test tokio_testes
+```
+
+As features necessárias ficam nas dev-dependencies do crate `aulas`:
+
+```toml showLineNumbers
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "time", "test-util"] }
+```
+
+A correspondência com o nosso runtime é direta:
+
+| `armazem-runtime` | Tokio |
+| --- | --- |
+| `RelogioManual` + `Reactor::processar` | `#[tokio::test(start_paused = true)]` + `tokio::time::advance` |
+| `Executor` single-thread | `#[tokio::test(flavor = "current_thread")]` |
+| thread separada para trabalho bloqueante | `tokio::task::spawn_blocking` |
+
+O tempo pausado elimina a espera do relógio nos testes de tempo, mas não
+substitui sincronização por canais/barreiras nem dispensa verificar
+invariantes.
 
 ## No `armazem`: o estado final do Módulo 03
 
@@ -160,6 +230,10 @@ exatamente como no Módulo 02; o servidor é um novo binário que compõe
   `Waker` `Send + Sync`, reactor `mio` e timers no mesmo laço.
 - Testes determinísticos usam poll manual, `RelogioManual` e `Sinal`; `sleep`
   real não é ferramenta de sincronização.
+- No Tokio, o equivalente é `#[tokio::test(start_paused = true)]` (com
+  `tokio::time::advance`) e `spawn_blocking` para tirar trabalho bloqueante do
+  worker; o teste da aula usa Tokio só como dev-dependency, fora do runtime do
+  `armazem`.
 - O `armazem-server` do Módulo 03 é concorrente, tem timeout por conexão e
   shutdown que cancela conexões ociosas.
 - O protocolo textual é provisório; o binário versionado chega no Módulo 04.

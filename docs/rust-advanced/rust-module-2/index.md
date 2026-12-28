@@ -14,7 +14,7 @@ import LessonFigure from '@site/src/components/LessonFigure';
 No Módulo 01 o `armazem` ganhou um workspace, uma porta validada e uma CLI que
 encerra de forma graciosa. Por dentro, porém, tudo passava por um único
 `Arc<Mutex<BTreeMap<...>>>`: simples, correto e com um ponto de contenção. Agora
-o problema muda de escala — como manter o mesmo contrato enquanto o estado é
+o problema muda de escala: como manter o mesmo contrato enquanto o estado é
 particionado, os contadores viram atômicos e a importação passa por uma fila
 limitada?
 
@@ -225,7 +225,7 @@ seguintes preservam.
 
 ## Referências oficiais consultadas
 
-- [The Rust Programming Language, capítulo 16 — Fearless Concurrency](https://doc.rust-lang.org/book/ch16-00-concurrency.html);
+- [The Rust Programming Language, capítulo 16: Fearless Concurrency](https://doc.rust-lang.org/book/ch16-00-concurrency.html);
 - [`std::sync::atomic::Ordering`](https://doc.rust-lang.org/stable/std/sync/atomic/enum.Ordering.html) e documentação de `std::sync::atomic`;
 - [`std::sync::mpsc::sync_channel`](https://doc.rust-lang.org/stable/std/sync/mpsc/fn.sync_channel.html);
 - [`crossbeam_queue::ArrayQueue`](https://docs.rs/crossbeam-queue/latest/crossbeam_queue/struct.ArrayQueue.html);

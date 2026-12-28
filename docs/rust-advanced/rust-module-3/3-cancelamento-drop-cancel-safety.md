@@ -45,7 +45,7 @@ possuído, mas **não desfaz** o que já aconteceu:
 - um byte já lido do buffer do sistema não volta para a fila do kernel.
 
 O snippet abaixo mostra um future que nunca chega a `Ready`. Quando ele é
-dropado, a marca de `Drop` incrementa o contador — mesmo sem nenhum `await`
+dropado, a marca de `Drop` incrementa o contador, mesmo sem nenhum `await`
 ter sido concluído.
 
 <InteractiveCodeSnippet
@@ -122,7 +122,7 @@ no future**.
 O `Timeout<F>` do runtime tem dois futures pinados: o interno e o `Sleep`.
 A cada `poll`, ele tenta o interno primeiro; se ainda está pendente, tenta o
 timer. Quando o timer vence, `Timeout` devolve `Err(TempoEsgotado)` e o future
-interno é dropado — cancelamento implícito.
+interno é dropado: cancelamento implícito.
 
 ```rust showLineNumbers
 impl<F: Future> Future for Timeout<F> {

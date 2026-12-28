@@ -135,7 +135,7 @@ Repare em dois cuidados:
    quando ele tiver progresso.
 
 O `armazem-runtime` usa a mesma técnica em `Selecionar` e `Timeout`. Em
-`Selecionar`, o perdedor é dropado quando o vencedor resolve — o que nos leva
+`Selecionar`, o perdedor é dropado quando o vencedor resolve, o que nos leva
 ao cancelamento na Aula 3. O `Timeout` guarda o future interno em
 `Pin<Box<F>>` e o `Sleep` em `Pin<Box<Sleep>>`; ambos são `Unpin` como
 struct, então não há projeção insegura.

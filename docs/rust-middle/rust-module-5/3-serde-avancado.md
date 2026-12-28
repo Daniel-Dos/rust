@@ -1,13 +1,13 @@
 ---
 sidebar_position: 3
-sidebar_label: 3. serde avançado
+sidebar_label: 3. Serde avançado
 ---
 
 import LessonFigure from '@site/src/components/LessonFigure';
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonComplete from '@site/src/components/LessonComplete';
 
-# `serde` avançado
+# `Serde` avançado
 
 ## Objetivo
 

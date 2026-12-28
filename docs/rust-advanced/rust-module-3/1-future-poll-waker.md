@@ -90,7 +90,7 @@ total=50
 O `block_on` do snippet é deliberadamente ingênuo: ele chama `poll` em um
 laço até receber `Ready`. Em um executor de verdade, o `Pending` devolve o
 controle para a fila de tarefas prontas, e o `Waker` enfileira a tarefa quando
-há progresso — nada de girar CPU sem motivo.
+há progresso; nada de girar CPU sem motivo.
 
 ## O contrato do `Waker`
 

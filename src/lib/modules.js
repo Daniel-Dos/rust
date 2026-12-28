@@ -929,7 +929,7 @@ export const MODULES = {
     ],
   },
   'rust-advanced-module-2': {
-    name: 'Módulo 02: Concorrência avançada — memória, lock-free e atores',
+    name: 'Módulo 02: Concorrência avançada (memória, lock-free e atores)',
     path: 'rust-advanced/rust-module-2',
     published: true,
     syllabus: [
@@ -975,7 +975,7 @@ export const MODULES = {
     ],
   },
   'rust-advanced-module-3': {
-    name: 'Módulo 03: Internals de async — Future, Pin, runtime e reactor',
+    name: 'Módulo 03: Internals de async (Future, Pin, runtime e reactor)',
     path: 'rust-advanced/rust-module-3',
     published: true,
     syllabus: [
@@ -983,7 +983,7 @@ export const MODULES = {
       '`Pin`/`Unpin`, auto-referências e combinadores seguros',
       'Cancelamento, `Drop`, cancel-safety e timeout',
       'Reactor com `mio`, readiness, timers e integração com o executor',
-      'Como o Tokio organiza runtime, I/O, tempo e trabalho bloqueante; testes determinísticos',
+      'Como o Tokio organiza runtime, I/O, tempo e trabalho bloqueante; testes determinísticos em ambos os runtimes',
     ],
     lab: 'Evoluir o `armazem` com `armazem-runtime` (executor, reactor `mio`, timers, rede TCP) e `armazem-server` concorrente com protocolo textual temporário, timeout, cancelamento e shutdown gracioso.',
     lessons: [

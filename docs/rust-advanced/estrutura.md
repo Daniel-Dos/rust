@@ -16,7 +16,7 @@ publicados e os demais entram em ondas de dois.
 Conclua a [trilha básica](../rust-basic/estrutura.md) e a
 [trilha intermediária](../rust-middle/estrutura.md). A trilha avançada assume
 ownership, lifetimes, traits, threads, `async` com Tokio, Postgres, camadas,
-mensageria, segurança e profiling — sem reexplicá-los.
+mensageria, segurança e profiling, sem reexplicá-los.
 :::
 
 ## Projeto condutor: `armazem`
@@ -30,9 +30,8 @@ anterior e termina com algo executável e testável.
 
 O `catalogo-api` das trilhas básica e intermediária não é evoluído pelos
 módulos avançados: `unsafe`, WAL, consenso e data-oriented design caem de
-forma natural em um motor de armazenamento, não no CRUD de catálogo. O método
-— domínio modelado, camadas, testes de contrato, operação e medir antes de
-otimizar — continua o mesmo.
+forma natural em um motor de armazenamento, não no CRUD de catálogo. O método continua o mesmo: domínio modelado, camadas, testes de contrato,
+operação e medir antes de otimizar.
 
 Os exemplos do repositório
 [`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo) são
@@ -50,16 +49,17 @@ quando a trilha for concluída.
    workspaces, API pública e semver, ownership como fronteira de concorrência,
    topologia com atores e supervisão, operação como requisito de arquitetura e
    laboratório do workspace `armazem`.
-2. **Módulo 02: Concorrência avançada — memória, lock-free e atores**,
+2. **Módulo 02: Concorrência avançada (memória, lock-free e atores)**,
    disponível (veja o [índice do módulo](./rust-module-2/index.md)): modelo de
    memória e `Ordering`, CAS, ABA, spinlock, filas limitadas e crates prontas,
    sharding, atores com backpressure, `loom`, estresse e laboratório do store
    sharded.
-3. **Módulo 03: Internals de `async` — `Future`, `Pin`, runtime e reactor**,
+3. **Módulo 03: Internals de `async` (`Future`, `Pin`, runtime e reactor)**,
    disponível (veja o [índice do módulo](./rust-module-3/index.md)): `poll`
    manual, `Waker`, `Pin`/`Unpin`, combinadores e cancel-safety, executor,
-   reactor `mio`, timers, como o Tokio organiza o runtime, testes
-   determinísticos e laboratório do `armazem-runtime` e `armazem-server`.
+   reactor `mio`, timers, como o Tokio organiza o runtime e o teste
+   equivalente em Tokio, testes determinísticos e laboratório do
+   `armazem-runtime` e `armazem-server`.
 4. **Módulo 04: Redes e protocolos binários**, planejado: TCP e UDP, framing,
    partial read/write, protocolo binário versionado, timeouts e backpressure nos
    dois lados, testes com fluxo simulado.
@@ -72,11 +72,11 @@ quando a trilha for concluída.
 7. **Módulo 07: Performance de baixo nível e data-oriented design**, planejado:
    cache lines, SoA/AoS, false sharing, arenas, `Bytes`/`Cow`/`SmallVec`,
    parsing zero-copy, SIMD, PGO e cachegrind.
-8. **Módulo 08: Sistemas distribuídos I — falhas, tempo e consistência**,
+8. **Módulo 08: Sistemas distribuídos I (falhas, tempo e consistência)**,
    planejado: timeout, retry idempotente, jitter, circuit breaker, relógios
    Lamport/HLC, consistência, quórum, leases e fencing.
-9. **Módulo 09: Sistemas distribuídos II — replicação, consenso e
-   rebalanceamento**, planejado: líder-seguidor, log de replicação, Raft,
+9. **Módulo 09: Sistemas distribuídos II (replicação, consenso e
+   rebalanceamento)**, planejado: líder-seguidor, log de replicação, Raft,
    snapshot e replay, consistent hashing, membros e split-brain.
 10. **Módulo 10: Observabilidade, operação e caos**, planejado: OpenTelemetry,
     spans e contexto W3C, métricas e histogramas, RED/USE e SLO, logs

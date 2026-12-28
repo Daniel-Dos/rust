@@ -91,7 +91,7 @@ operação depois de registrar para cobrir a corrida inversa.
 <summary>5. Por que o executor do laboratório é single-thread e como isso se compara ao Tokio?</summary>
 
 O executor guarda os futures em `Rc<RefCell<HashMap<_, _>>>`, então não é
-`Send` e tudo roda na thread do `block_on` — equivalente ao
+`Send` e tudo roda na thread do `block_on`, equivalente ao
 `Builder::new_current_thread()` do Tokio. O `Waker` continua `Send + Sync`
 para que sockets, timers e outras threads acordem a fila. Para múltiplos
 workers com tasks `Send`, o Tokio oferece `multi_thread` com work-stealing e
@@ -115,7 +115,7 @@ PDF, com a data de conclusão.
 
 <ModuleCertificate
     moduleId="rust-advanced-module-3"
-    moduleName="Módulo 03: Internals de async — Future, Pin, runtime e reactor"
+    moduleName="Módulo 03: Internals de async (Future, Pin, runtime e reactor)"
 />
 
 ## O que vem depois

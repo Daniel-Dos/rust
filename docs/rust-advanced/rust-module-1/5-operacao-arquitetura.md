@@ -88,7 +88,7 @@ O `armazem-cli` de referência lê comandos do stdin, o que permite reproduzir o
 ciclo inteiro sem servidor: `inserir`, `obter`, `remover`, `listar`, `saude` e
 `encerrar`. Em um serviço HTTP, os mesmos estados viram `/health/live`,
 `/health/ready` e o tratamento de `SIGTERM`/`SIGINT` com timeout para drenar
-conexões — o Módulo 10 do básico e os módulos de observabilidade mostram a
+conexões; o Módulo 10 do básico e os módulos de observabilidade mostram a
 ligação.
 
 ## Erros por tipo e códigos de saída

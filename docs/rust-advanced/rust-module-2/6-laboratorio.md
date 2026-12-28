@@ -47,8 +47,8 @@ Pré-requisitos:
 - [Sharding, atores e contenção](./4-sharding-atores-contencao.md);
 - [Testes de concorrência com `loom` e estresse](./5-testes-concorrencia-loom-estresse.md).
 
-Parta do workspace `armazem` terminado no Módulo 01 — com `armazem-core`,
-`armazem-store` e `armazem-cli` — e adicione a quarta crate:
+Parta do workspace `armazem` terminado no Módulo 01 (com `armazem-core`,
+`armazem-store` e `armazem-cli`) e adicione a quarta crate:
 
 ```bash showLineNumbers
 cd armazem

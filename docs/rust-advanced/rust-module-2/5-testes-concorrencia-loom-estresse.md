@@ -61,7 +61,7 @@ esperado=8000
 obtido=8000
 ```
 
-O `Barrier` no teste de verdade — não no snippet mínimo — faz as threads
+O `Barrier` no teste de verdade (não no snippet mínimo) faz as threads
 começarem juntas, aumentando a chance de disputa. Mesmo assim, estresse com
 `fetch_add(Relaxed)` só prova que *esse* invariante se manteve naquelas
 execuções. Ele é excelente para detectar regressões grosseiras, corrupção e
@@ -98,7 +98,7 @@ test result: ok. 1 passed; 0 failed
 Sem `loom`, dois incrementos com CAS poderiam passar “por sorte” enquanto o
 escalonador não intercalasse as leituras. Com o modelo, a única ordem em que o
 primeiro thread lê 0 e o segundo também lê 0 antes de qualquer CAS é explorada;
-um CAS escrito errado — por exemplo, sem laço ou sobrescrevendo com `store` —
+um CAS escrito errado (por exemplo, sem laço ou sobrescrevendo com `store`)
 falha. O modelo é um teste de propriedade sobre um algoritmo pequeno, e roda
 em release para suportar centenas de permutações rápido.
 
@@ -130,19 +130,19 @@ documentação do crate descreve o fluxo completo.
 
 O passo 4 do laboratório reúne as duas frentes no projeto real:
 
-1. **Estresse no store** — `armazem-store/tests/concorrencia.rs` cria
+1. **Estresse no store**: `armazem-store/tests/concorrencia.rs` cria
    `ArmazemSharded` com 4 shards, 8 threads e um `Barrier`; cada thread insere
    200 chaves únicas, verificando ao final `quantidade()`, `insercoes`, a
    ordenação de `listar` e o valor final de uma chave compartilhada.
-2. **Modelo com `loom`** — `armazem-store/tests/loom_modelo.rs` copia o
+2. **Modelo com `loom`**: `armazem-store/tests/loom_modelo.rs` copia o
    algoritmo do CAS da Aula 2 para os tipos do `loom` e exige soma 2 em todos os
    entrelaçamentos.
-3. **Testes do importador** — a crate `armazem-import` mantém um teste
+3. **Testes do importador**: a crate `armazem-import` mantém um teste
    determinístico de backpressure: um `Armazem` falso bloqueia o worker, a
    fila de capacidade 1 fica cheia e o terceiro `tentar_importar` recebe
    `Sobrecarga`. Esse teste não usa tempo nem `sleep`; usa canais para
    sincronizar as etapas.
-4. **Suíte completa** — `cargo test --workspace` roda contrato, importador,
+4. **Suíte completa**: `cargo test --workspace` roda contrato, importador,
    integração e `loom`; `cargo run -p armazem-cli` continua reproduzindo o
    fluxo da CLI.
 

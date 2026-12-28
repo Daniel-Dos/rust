@@ -1,6 +1,7 @@
 ---
 sidebar_position: 12
 sidebar_label: Certificado do curso
+pagination_next: rust-advanced/rust-module-1/index
 ---
 
 import CourseCertificate from '@site/src/components/CourseCertificate';
@@ -36,3 +37,13 @@ Esta trilha assume a [trilha básica completa](../rust-basic/estrutura.md). O
 certificado do básico não conta para este, são dois cursos, dois
 certificados.
 :::
+
+## E continue estudando
+
+Com o certificado do intermediário em mãos, o próximo passo é a
+[trilha avançada](../rust-advanced/estrutura.md), já em publicação: comece
+pelo
+[Módulo 01: Arquitetura de sistemas e APIs em Rust](../rust-advanced/rust-module-1/index.md)
+ou consulte o [conteúdo programático](../rust-advanced/conteudo.md). Cada
+trilha tem o certificado próprio, então a avançada não entra neste PDF. Os
+Módulos 01, 02 e 03 já estão disponíveis; os demais entram em ondas de dois.

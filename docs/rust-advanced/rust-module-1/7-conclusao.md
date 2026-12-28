@@ -7,8 +7,8 @@ import ModuleCertificate from '@site/src/components/ModuleCertificate';
 
 # Conclusão do módulo 01
 
-Você começou com a pergunta de escala — como um sistema Rust deixa de ser um
-projeto e passa a ter fronteiras que o compilador cobra — e terminou com o
+Você começou com a pergunta de escala (como um sistema Rust deixa de ser um
+projeto e passa a ter fronteiras que o compilador cobra) e terminou com o
 workspace `armazem` compilando: domínio e porta isolados, adapter em memória,
 configuração validada, CLI com prontidão e encerramento gracioso.
 

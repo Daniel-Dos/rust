@@ -48,8 +48,8 @@ quando o algoritmo é livre de deadlock, mas não é mágica de desempenho.
 
 Além do progresso, uma fila concorrente precisa ser **linearizável**: cada
 `push` e `pop` parece acontecer instantaneamente em algum ponto entre a chamada
-e o retorno, respeitando a ordem observada. Uma operação composta — “inserir em
-duas chaves” ou “remover da fila e gravar no mapa” — não herda essa atomicidade
+e o retorno, respeitando a ordem observada. Uma operação composta (“inserir em
+duas chaves” ou “remover da fila e gravar no mapa”) não herda essa atomicidade
 só porque cada passo individual é lock-free. No `armazem`, a operação de
 negócio continua sendo a porta `Armazem`, e a fila é apenas transporte.
 
@@ -148,7 +148,7 @@ backpressure: só use quando o produtor tiver outro limite a montante.
 
 `flume` oferece canais MPMC com API bloqueante e recursos como `select!`; é uma
 alternativa quando o `mpsc` de um receptor só não basta. `arc_swap` não é fila:
-ele resolve **publicação de snapshots** — por exemplo, trocar toda a
+ele resolve **publicação de snapshots**: por exemplo, trocar toda a
 configuração do `armazem` de uma vez enquanto leitores continuam servindo, sem
 copiar o estado a cada leitura. Escolha a ferramenta pelo padrão de acesso, não
 pelo benchmark de outro problema.
@@ -160,7 +160,7 @@ recuperação de memória (epochs, hazard pointers ou `Arc` com custo), ABA,
 progresso sob contenção e compatibilidade de memória. A lista a seguir resume
 quando faz sentido escrever a sua:
 
-- **estude** para entender CAS, ABA e linearizabilidade — como nesta aula;
+- **estude** para entender CAS, ABA e linearizabilidade, como nesta aula;
 - **implemente** quando a estrutura tem um requisito que nenhuma crate atende
   e você tem testes de modelo, fuzzing e perfil para sustentar;
 - **use** uma crate madura quando o problema é comum;
@@ -234,7 +234,7 @@ ator conta a importação.
 - Lock-free é progresso do sistema; linearizabilidade é a ilusão de operação
   atômica. Nenhum dos dois estende uma transação de negócio.
 - Fila limitada transforma sobrecarga em política: bloqueie, recuse, descarte
-  ou cresça — escolha explicitamente.
+  ou cresça: escolha explicitamente.
 - `sync_channel` é a opção direta para um consumidor com backpressure;
   `ArrayQueue` serve para recusa sem bloqueio; `flume` brilha com MPMC;
   `arc_swap` publica snapshots imutáveis.

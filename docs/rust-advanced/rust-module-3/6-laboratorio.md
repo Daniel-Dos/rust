@@ -47,8 +47,8 @@ Pré-requisitos:
 - [Reactor com `mio` e timers](./4-reactor-mio-timers.md);
 - [Runtime, Tokio e testes determinísticos](./5-runtime-tokio-testes.md).
 
-Parta do workspace `armazem` terminado no Módulo 02 — com `armazem-core`,
-`armazem-store`, `armazem-import` e `armazem-cli` — e adicione duas crates:
+Parta do workspace `armazem` terminado no Módulo 02 (com `armazem-core`,
+`armazem-store`, `armazem-import` e `armazem-cli`) e adicione duas crates:
 
 ```bash showLineNumbers
 cd armazem
@@ -442,7 +442,7 @@ para consulta ou para rodar direto.
      precisam continuar passando.
 
   :::tip[Dica]
-  O `Sinal` olha o flag já disparado antes de guardar o `Waker` — isso evita o
+  O `Sinal` olha o flag já disparado antes de guardar o `Waker`; isso evita o
   caso em que o `encerrar` acontece entre dois `poll`s. No teste de conexão
   ociosa, use `timeout` de servidor grande (por exemplo 60 s) para provar que a
   conexão foi fechada pelo shutdown, não pelo timeout. Não use `sleep` no

@@ -7,8 +7,8 @@ import ModuleCertificate from '@site/src/components/ModuleCertificate';
 
 # Conclusão do módulo 02
 
-Você começou com o `armazem` funcional do Módulo 01 — um único `Mutex` em volta
-de um `BTreeMap` — e terminou com um store particionado em shards, métricas
+Você começou com o `armazem` funcional do Módulo 01 (um único `Mutex` em volta
+de um `BTreeMap`) e terminou com um store particionado em shards, métricas
 atômicas, um ator de importação com fila limitada, CLI preservando o contrato e
 uma suíte de testes que combina invariantes, `loom` e estresse.
 
@@ -27,7 +27,7 @@ uma suíte de testes que combina invariantes, `loom` e estresse.
   `Acquire`/`Release` mostra o contrato de exclusão; produção usa `Mutex` ou
   structures com bloqueio por parking quando a seção não é minúscula.
 - **Fila limitada é política.** `sync_channel` bloqueia, `ArrayQueue::push`
-  recusa, `flume` atende MPMC e `arc_swap` publica snapshots — cada crate resolve
+  recusa, `flume` atende MPMC e `arc_swap` publica snapshots: cada crate resolve
   um padrão de acesso diferente. Lock-free é progresso do sistema, não
   atomicidade de operações de negócio.
 - **Sharding reduz disputa do lock.** Hash estável, um `Mutex` por shard e
@@ -110,7 +110,7 @@ confiança.
 
 O `armazem` agora tem concorrência de baixo nível no store e um ator de
 importação com backpressure. O próximo módulo entra na mecânica de `async`:
-[Internals de `async` — `Future`, `Pin`, runtime e reactor](../rust-module-3/index.md),
+[Internals de `async` (`Future`, `Pin`, runtime e reactor)](../rust-module-3/index.md),
 construindo um executor mínimo, um reactor `mio` e um servidor TCP. Consulte a
 [estrutura da trilha](../estrutura.md), a [ementa completa](../conteudo.md) e o
 repositório de códigos
@@ -122,7 +122,7 @@ PDF, com a data de conclusão.
 
 <ModuleCertificate
     moduleId="rust-advanced-module-2"
-    moduleName="Módulo 02: Concorrência avançada — memória, lock-free e atores"
+    moduleName="Módulo 02: Concorrência avançada (memória, lock-free e atores)"
 />
 
 ## O que vem depois

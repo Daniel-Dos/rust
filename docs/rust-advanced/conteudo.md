@@ -32,7 +32,7 @@ CLI, prontidão, encerramento gracioso e códigos de saída.
 
 ---
 
-## [Módulo 02: Concorrência avançada — memória, lock-free e atores](./rust-module-2/index.md)
+## [Módulo 02: Concorrência avançada (memória, lock-free e atores)](./rust-module-2/index.md)
 
 - Modelo de memória: happens-before, data races, `Ordering` (`Relaxed`,
   `Acquire`, `Release`, `AcqRel`, `SeqCst`) e o padrão de publicação segura
@@ -52,7 +52,7 @@ fila limitada e ator de importação, CLI com `--shards`, `--capacidade`,
 
 ---
 
-## [Módulo 03: Internals de `async` — `Future`, `Pin`, runtime e reactor](./rust-module-3/index.md)
+## [Módulo 03: Internals de `async` (`Future`, `Pin`, runtime e reactor)](./rust-module-3/index.md)
 
 - `Future::poll` manual, `Context`, `Waker` e executor mínimo com fila de
   tarefas e `block_on`
@@ -63,8 +63,8 @@ fila limitada e ator de importação, CLI com `--shards`, `--capacidade`,
 - Reactor com `mio`, readiness, tokens, edge-triggered com rechecagem e timers
   em heap de deadlines
 - Como o Tokio organiza `current_thread`/`multi_thread`, I/O driver, time
-  driver, blocking pool e testes determinísticos com poll manual e relógio
-  manual
+  driver, blocking pool e testes determinísticos com tempo pausado, além de
+  poll manual e `RelogioManual` no runtime próprio
 
 ### 📌 Laboratório
 
@@ -133,7 +133,7 @@ medido.
 
 ---
 
-## Módulo 08: Sistemas distribuídos I — falhas, tempo e consistência (planejado)
+## Módulo 08: Sistemas distribuídos I (falhas, tempo e consistência) (planejado)
 
 - Modelos de falha, timeout, retry idempotente, jitter e circuit breaker
 - Relógios monotônicos versus wall clock, Lamport e HLC
@@ -147,7 +147,7 @@ fencing.
 
 ---
 
-## Módulo 09: Sistemas distribuídos II — replicação, consenso e rebalanceamento (planejado)
+## Módulo 09: Sistemas distribuídos II (replicação, consenso e rebalanceamento) (planejado)
 
 - Líder-seguidor, log de replicação, `applied_index` e snapshot
 - Raft: termos, eleição, commit e propriedades de segurança

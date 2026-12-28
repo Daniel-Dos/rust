@@ -88,7 +88,7 @@ que outro thread publicou (falha).
 
 Um CAS só compara o valor atual com o esperado. Se uma thread lê `A`, outra
 thread troca `A` por `B` e depois de volta para `A`, o primeiro CAS vê `A`,
-conclui que nada mudou e grava — mas o estado intermediário importou. Em uma
+conclui que nada mudou e grava, mas o estado intermediário importou. Em uma
 lista ou pilha lock-free, o nó `A` pode ter sido removido e realocado para outro
 lugar enquanto o ponteiro continua com o mesmo endereço.
 
@@ -142,7 +142,7 @@ O contrato aparece em três pontos:
    sincroniza com o `Release` de quem liberou; o `Relaxed` da falha é aceitável
    porque o próximo CAS de sucesso fará a aquisição.
 2. `SpinGuard` implementa `Deref`/`DerefMut` com `unsafe` interno. A segurança
-   depende de o guard ser único — ele não pode ser clonado nem construído fora
+   depende de o guard ser único: ele não pode ser clonado nem construído fora
    de `lock`.
 3. `Drop` grava `false` com `Release`. Se o guard for esquecido com
    `std::mem::forget`, o lock fica preso para sempre; é por isso que o guard
@@ -170,7 +170,7 @@ projeto, não falta de assunto:
   enum já é `#[non_exhaustive]` desde o Módulo 01.
 
 CAS entra no `armazem` quando uma futura estrutura lock-free precisar mudar um
-ponteiro ou índice de forma condicional — por exemplo, a cabeça de uma fila de
+ponteiro ou índice de forma condicional, por exemplo, a cabeça de uma fila de
 importação sem canal ou um freelist de buffers. Nesse momento o teste de ABA e
 o modelo com `loom` da Aula 5 passam a ser obrigatórios, não opcionais.
 

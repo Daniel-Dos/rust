@@ -101,7 +101,7 @@ estado, não que ela continua pronta. Isso cria uma corrida clássica:
 1. o future tenta `read` e recebe `WouldBlock`;
 2. antes de registrar o waker, chegam bytes e o evento é consumido pelo
    reactor;
-3. o future registra o waker e devolve `Pending` — e ninguém mais acorda.
+3. o future registra o waker e devolve `Pending`, e ninguém mais acorda.
 
 A defesa no `armazem-runtime` é dupla:
 

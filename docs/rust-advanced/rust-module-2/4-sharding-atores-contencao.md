@@ -219,7 +219,7 @@ vez de encerrar o serviço.
 - Sharding distribui locks por hash de chave e preserva a porta; não garante
   snapshot global em `listar`.
 - Contenção de lock se reduz com mais shards; contenção de cache (false sharing)
-  se reduz com layout e alinhamento — e tudo deve ser medido.
+  se reduz com layout e alinhamento, e tudo deve ser medido.
 - O `armazem` ganha `ArmazemSharded`, `Metricas` compartilhadas e uma crate
   `armazem-import` que depende só do core.
 - O ator de importação combina fila limitada, confirmação por item e dreno no

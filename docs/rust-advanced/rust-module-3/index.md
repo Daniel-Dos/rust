@@ -49,7 +49,8 @@ Ao final do módulo, você será capaz de:
 - construir um reactor com `mio::Poll`, `Registry`, `Token`, `Interest` e
   `mio::Waker`, integrando timers com heap de deadlines;
 - explicar como o Tokio organiza `current_thread`/`multi_thread`, I/O driver,
-  time driver e blocking pool;
+  time driver e blocking pool, e escrever o teste equivalente com
+  `#[tokio::test(start_paused = true)]` e `spawn_blocking`;
 - testar timeout, cancelamento e shutdown de forma determinística, sem
   `sleep` real para ordenar eventos.
 
@@ -69,7 +70,7 @@ Ao final do módulo, você será capaz de:
    `Sleep`/`Timeout`.
 5. [Runtime, Tokio e testes determinísticos](./5-runtime-tokio-testes.md):
    anatomia de um runtime, como o Tokio organiza drivers e blocking pool,
-   poll manual e `RelogioManual`.
+   poll manual, `RelogioManual` e o mesmo teste em Tokio com tempo pausado.
 6. [Laboratório](./6-laboratorio.md) (opcional): quatro etapas cumulativas
    com executor, reactor, servidor TCP e shutdown concorrente.
 7. [Conclusão](./7-conclusao.md): resumo, quiz e certificado do módulo.
@@ -120,7 +121,7 @@ distribuídos e observabilidade fecham a trilha.
 ## Infraestrutura local
 
 O runtime do laboratório usa `std` e `mio`; o Tokio **não** é dependência do
-projeto — aparece apenas na Aula 5 como comparação arquitetural. A crate de
+projeto; aparece apenas na Aula 5 como comparação arquitetural. A crate de
 runtime usa:
 
 ```toml showLineNumbers
@@ -191,8 +192,9 @@ cargo test --workspace
 - Runtime do laboratório: `std` + `mio = "1.2"` (`net`, `os-poll`).
 - Snippets de `Future`/`Pin`/cancelamento: apenas `std`.
 - `aulas` depende de `mio` apenas para `reactor-mio.rs`.
-- `Tokio` não entra no `Cargo.toml`; a comparação da Aula 5 é conceitual e
-  usa a documentação oficial.
+- `Tokio` não entra nas dependências do runtime do `armazem`; a Aula 5 traz
+  `tokio-runtime.rs` (`rt`, `time`, `net`, `io-util`) e `tokio-testes.rs`
+  (`macros`, `rt`, `time`, `test-util`), este como dev-dependency de `aulas`.
 
 ## Estado do `armazem` ao final deste módulo
 
@@ -231,7 +233,7 @@ partial read/write e backpressure.
 
 ## Referências oficiais consultadas
 
-- [The Rust Programming Language, capítulo 17 — Async and Await](https://doc.rust-lang.org/book/ch17-00-async-await.html);
+- [The Rust Programming Language, capítulo 17: Async and Await](https://doc.rust-lang.org/book/ch17-00-async-await.html);
 - [`std::future::Future`](https://doc.rust-lang.org/stable/std/future/trait.Future.html), [`std::task::{Context, Poll, Waker, Wake}`](https://doc.rust-lang.org/stable/std/task/index.html) e [`std::future::poll_fn`](https://doc.rust-lang.org/stable/std/future/fn.poll_fn.html);
 - [`std::pin::Pin`](https://doc.rust-lang.org/stable/std/pin/struct.Pin.html), [`std::pin::pin!`](https://doc.rust-lang.org/stable/std/pin/macro.pin.html) e [`std::marker::PhantomPinned`](https://doc.rust-lang.org/stable/std/marker/struct.PhantomPinned.html);
 - documentação do crate [`mio`](https://docs.rs/mio/latest/mio/) (`Poll`, `Registry`, `Events`, `Token`, `Interest`, `Waker`);
