@@ -1,0 +1,266 @@
+.showcase {
+  background: linear-gradient(180deg, #fff6f1 0%, var(--ifm-background-color) 70%);
+  padding: 3rem 0 2.5rem;
+}
+
+[data-theme='dark'] .showcase {
+  background: linear-gradient(180deg, #2b1a16 0%, var(--ifm-background-color) 70%);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.heroText {
+  max-width: 720px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(206, 66, 43, 0.12);
+  color: var(--ifm-color-primary-darkest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .eyebrow {
+  background: rgba(224, 110, 90, 0.18);
+  color: var(--ifm-color-primary-lightest);
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0 0 1rem;
+  color: var(--ifm-color-primary-darkest);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+[data-theme='dark'] .subtitle {
+  color: var(--ifm-color-primary-lighter);
+}
+
+.lead {
+  margin: 0 0 1.5rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.heroFerris {
+  width: 260px;
+  max-width: 30vw;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 10px 24px rgba(43, 26, 22, 0.18));
+}
+
+[data-theme='dark'] .heroFerris {
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+.tracksSection {
+  margin-top: 2.5rem;
+}
+
+.sectionTitle {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+.tracksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.trackCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-card-background-color, var(--ifm-background-surface-color));
+}
+
+.trackHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.trackName {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.trackName a {
+  color: var(--ifm-heading-color);
+  text-decoration: none;
+}
+
+.trackName a:hover,
+.trackName a:focus-visible {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+.status {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statusComplete {
+  background: #e3f4e8;
+  color: #1f5c33;
+}
+
+.statusProgress {
+  background: #fdf0dc;
+  color: #7a4a00;
+}
+
+[data-theme='dark'] .statusComplete {
+  background: rgba(53, 160, 90, 0.2);
+  color: #a8e6bb;
+}
+
+[data-theme='dark'] .statusProgress {
+  background: rgba(230, 160, 40, 0.2);
+  color: #f6d08a;
+}
+
+.trackMeta {
+  margin: 0.35rem 0 0.6rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.trackDescription {
+  margin: 0 0 0.75rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.trackProject {
+  margin: 0 0 0.85rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.trackProjectLabel {
+  font-weight: 600;
+}
+
+.trackProject code {
+  font-size: 0.85rem;
+}
+
+.trackLink {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.origin {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--ifm-color-primary);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.stripItem strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.88rem;
+}
+
+.stripItem p {
+  margin: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.ciBadge {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.ciBadge img {
+  display: block;
+}
+
+@media screen and (max-width: 996px) {
+  .showcase {
+    padding: 2rem 0;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .heroText {
+    max-width: none;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .heroFerris {
+    width: 180px;
+    max-width: 50vw;
+  }
+
+  .tracksGrid,
+  .strip {
+    grid-template-columns: 1fr;
+  }
+
+  .stripItem + .stripItem {
+    padding-top: 1rem;
+    border-top: 1px solid var(--ifm-color-emphasis-300);
+  }
+}
