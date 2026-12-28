@@ -86,6 +86,11 @@ const config: Config = {
           label: 'Avançado',
         },
         {
+          to: '/sobre',
+          label: 'Sobre',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/daniel-dos/rust',
           label: 'GitHub',
           position: 'right',
@@ -125,24 +130,36 @@ const config: Config = {
           title: 'Mais',
           items: [
             {
+              label: 'Sobre o curso e o autor',
+              to: '/sobre',
+            },
+            {
               label: 'Como este curso foi feito',
               to: '/transparencia',
             },
             {
-              label: 'Reportar erro',
-              href: 'https://github.com/Daniel-Dos/rust/issues/new?template=errata.yml',
+              label: 'Instagram @letsrust.br',
+              href: 'https://www.instagram.com/letsrust.br/',
+              className: 'footer-icon-instagram',
             },
             {
               label: 'Blog',
               href: 'https://daniel-dos.github.io/danieldias/',
+              className: 'footer-icon-blog',
             },
             {
               label: 'LinkedIn',
               href: 'https://www.linkedin.com/in/danieldiasds/',
+              className: 'footer-icon-linkedin',
             },
             {
               label: 'GitHub',
               href: 'https://github.com/daniel-dos',
+              className: 'footer-icon-github',
+            },
+            {
+              label: 'Reportar erro',
+              href: 'https://github.com/Daniel-Dos/rust/issues/new?template=errata.yml',
             },
           ],
         },

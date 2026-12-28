@@ -1,0 +1,231 @@
+.page {
+  padding-bottom: 3.5rem;
+  background: linear-gradient(180deg, #fff6f1 0%, var(--ifm-background-color) 24rem);
+}
+
+[data-theme='dark'] .page {
+  background: linear-gradient(180deg, #2b1a16 0%, var(--ifm-background-color) 24rem);
+}
+
+.hero {
+  padding: 3rem 0 1.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(206, 66, 43, 0.12);
+  color: var(--ifm-color-primary-darkest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .eyebrow {
+  background: rgba(224, 110, 90, 0.18);
+  color: var(--ifm-color-primary-lightest);
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-card-background-color, var(--ifm-background-surface-color));
+}
+
+.photoFrame {
+  flex-shrink: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.photo {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 5px solid var(--ifm-color-primary);
+  object-fit: cover;
+  box-shadow: 0 10px 24px rgba(43, 26, 22, 0.18);
+}
+
+[data-theme='dark'] .photo {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.photoCaption {
+  margin-top: 0.6rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.82rem;
+}
+
+.profileText {
+  flex: 1;
+  min-width: 0;
+}
+
+.authorName {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.profileText > p {
+  margin: 0 0 0.8rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.honestBox {
+  margin: 0.9rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--ifm-color-primary);
+  border-radius: 0 8px 8px 0;
+  background: rgba(206, 66, 43, 0.08);
+}
+
+[data-theme='dark'] .honestBox {
+  background: rgba(224, 110, 90, 0.12);
+}
+
+.honestBox p {
+  margin: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.secondaryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0 0 !important;
+  font-size: 0.88rem !important;
+}
+
+.iconLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.iconLink svg {
+  flex-shrink: 0;
+}
+
+.buttonIcon {
+  margin-right: 0.4rem;
+  vertical-align: -0.15em;
+}
+
+.section {
+  margin-top: 2rem;
+}
+
+.sectionTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.35rem;
+}
+
+.section > p {
+  max-width: 780px;
+  margin: 0 0 0.75rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.inlineLinks {
+  font-size: 0.9rem !important;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.card {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-card-background-color, var(--ifm-background-surface-color));
+}
+
+.cardTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.closing {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.closing > p {
+  max-width: 720px;
+  margin: 0 0 1.25rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media screen and (max-width: 996px) {
+  .hero {
+    padding-top: 2rem;
+  }
+
+  .profile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .honestBox {
+    text-align: left;
+  }
+
+  .secondaryLinks {
+    justify-content: center;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

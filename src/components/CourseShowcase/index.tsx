@@ -133,7 +133,8 @@ export default function CourseShowcase(): ReactNode {
           <strong>Por que este curso existe:</strong> o autor trabalha com Java
           e Go no dia a dia e trava em Rust com frequência, até nos tópicos
           básicos. Quase todo o material que encontrava estava em inglês. Este
-          curso é o que ele queria ter encontrado.
+          curso é o que ele queria ter encontrado.{' '}
+          <Link to="/sobre">Conheça o autor e a história do curso</Link>.
         </p>
       </div>
 

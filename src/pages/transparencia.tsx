@@ -43,7 +43,8 @@ export default function Transparencia(): ReactNode {
               O curso nasceu da prática do autor, que trabalha com Java e Go no
               dia a dia e continua aprendendo Rust, travando inclusive em
               tópicos básicos. Quase todo o material que encontrava estava em
-              inglês; este é o curso que ele queria ter encontrado.
+              inglês; este é o curso que ele queria ter encontrado.{' '}
+              <Link to="/sobre">Conheça o autor e a história do curso</Link>.
             </p>
           </article>
 
