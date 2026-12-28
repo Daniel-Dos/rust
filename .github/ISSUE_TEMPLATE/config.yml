@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Código das aulas e laboratórios
+    url: https://github.com/Daniel-Dos/lets-rust-codigo
+    about: Repositório com os projetos Cargo e a CI do curso.
+  - name: Como este curso foi feito
+    url: https://daniel-dos.github.io/rust/transparencia
+    about: Declaração de transparência sobre IA, revisão e erratas.

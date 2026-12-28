@@ -1,0 +1,70 @@
+name: Errata de conteúdo
+description: Reportar erro em uma aula, exemplo ou laboratório do Let's Rust.
+title: "[Errata] "
+labels:
+  - errata
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o curso. Quanto mais específico o relato, mais rápida a correção. Se possível, rode o exemplo ou laboratório e cole a saída ou o erro do compilador.
+  - type: dropdown
+    id: trilha
+    attributes:
+      label: Trilha
+      description: Em qual trilha está o conteúdo com erro?
+      options:
+        - Básica
+        - Intermediária
+        - Avançada
+        - Outra (site, home, certificados, infraestrutura)
+    validations:
+      required: true
+  - type: input
+    id: modulo
+    attributes:
+      label: Módulo
+      description: Nome ou número do módulo, por exemplo "Módulo 03 da trilha avançada".
+      placeholder: Módulo 03
+    validations:
+      required: true
+  - type: input
+    id: aula
+    attributes:
+      label: Aula
+      description: Título ou link da aula, exemplo ou laboratório.
+      placeholder: "Aula 5: Runtime, Tokio e testes"
+    validations:
+      required: true
+  - type: textarea
+    id: errado
+    attributes:
+      label: O que está errado
+      description: Descreva o trecho incorreto, a saída divergente, o link quebrado ou a informação desatualizada.
+      placeholder: O exemplo não compila por causa de...
+    validations:
+      required: true
+  - type: textarea
+    id: certo
+    attributes:
+      label: O que seria o certo
+      description: Qual deveria ser o texto, código ou comportamento correto?
+      placeholder: O correto seria...
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Código ou fonte (opcional)
+      description: Cole código, mensagem de erro, saída do cargo ou link da documentação oficial que comprova a correção.
+      placeholder: Saída de cargo test, link do Rust Book, versão do Rust...
+    validations:
+      required: false
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Rust e ambiente (opcional)
+      description: Versão do Rust, sistema operacional e edition usados no teste.
+      placeholder: Rust 1.100, edition 2024, Linux
+    validations:
+      required: false

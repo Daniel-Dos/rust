@@ -125,6 +125,14 @@ const config: Config = {
           title: 'Mais',
           items: [
             {
+              label: 'Como este curso foi feito',
+              to: '/transparencia',
+            },
+            {
+              label: 'Reportar erro',
+              href: 'https://github.com/Daniel-Dos/rust/issues/new?template=errata.yml',
+            },
+            {
               label: 'Blog',
               href: 'https://daniel-dos.github.io/danieldias/',
             },
