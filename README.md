@@ -328,6 +328,17 @@ npm run build
 npm run serve
 ```
 
+## Licença
+
+O repositório usa licença dupla:
+
+- **Código-fonte** (exemplos em Rust, laboratórios, scripts, componentes do site
+  e arquivos de configuração): [MIT](./LICENSE).
+- **Conteúdo didático** (textos das aulas, exercícios, ementas e imagens
+  didáticas): [CC BY-SA 4.0](./LICENSE-CONTENT.md), com links para o resumo e
+  para o texto legal oficial em
+  <https://creativecommons.org/licenses/by-sa/4.0/legalcode>.
+
 ## Créditos
 
 - Mascote [Ferris](https://rustacean.net/), criado por Karen Rustad Tölva e

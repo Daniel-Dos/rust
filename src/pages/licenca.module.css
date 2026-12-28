@@ -1,0 +1,136 @@
+.page {
+  padding-bottom: 3.5rem;
+  background: linear-gradient(180deg, #fff6f1 0%, var(--ifm-background-color) 22rem);
+}
+
+[data-theme='dark'] .page {
+  background: linear-gradient(180deg, #2b1a16 0%, var(--ifm-background-color) 22rem);
+}
+
+.hero {
+  padding: 3rem 0 1.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(206, 66, 43, 0.12);
+  color: var(--ifm-color-primary-darkest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .eyebrow {
+  background: rgba(224, 110, 90, 0.18);
+  color: var(--ifm-color-primary-lightest);
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.licenseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-card-background-color, var(--ifm-background-surface-color));
+}
+
+.mitBadge,
+.ccBadge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+}
+
+.mitBadge {
+  padding: 0.2rem 0.65rem;
+  border: 2px solid var(--ifm-color-primary);
+  border-radius: 6px;
+  color: var(--ifm-color-primary-darkest);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+[data-theme='dark'] .mitBadge {
+  color: var(--ifm-color-primary-lighter);
+}
+
+.mitBadge:hover,
+.mitBadge:focus-visible {
+  background: var(--ifm-color-primary);
+  color: #fff;
+}
+
+.ccBadge img {
+  display: block;
+  border-radius: 3px;
+}
+
+.cardTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0 0 0.75rem;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.links {
+  font-size: 0.88rem !important;
+}
+
+.closing {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.sectionTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.35rem;
+}
+
+.closing p {
+  max-width: 780px;
+  margin: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+@media screen and (max-width: 996px) {
+  .hero {
+    padding-top: 2rem;
+  }
+
+  .licenseGrid {
+    grid-template-columns: 1fr;
+  }
+}

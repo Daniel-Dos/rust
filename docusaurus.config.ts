@@ -158,6 +158,10 @@ const config: Config = {
               className: 'footer-icon-github',
             },
             {
+              label: 'Licença',
+              to: '/licenca',
+            },
+            {
               label: 'Reportar erro',
               href: 'https://github.com/Daniel-Dos/rust/issues/new?template=errata.yml',
             },
