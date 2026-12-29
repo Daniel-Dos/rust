@@ -9,7 +9,12 @@ import {
   generateCertificatePdf,
 } from './certificate';
 
-import {buildLessonPath, getModuleLessons} from '@site/src/lib/modules';
+import {
+  buildLessonPath,
+  getCourseForModule,
+  getModuleConfig,
+  getModuleLessons,
+} from '@site/src/lib/modules';
 import {
   getModuleProgress,
   PROGRESS_CHANGED_EVENT,
@@ -51,6 +56,8 @@ export default function ModuleCertificate({
   title = 'Certificado de conclusão',
 }) {
   const inputId = useId();
+  const moduleConfig = getModuleConfig(moduleId);
+  const course = getCourseForModule(moduleId);
   const moduleLessons = getModuleLessons(moduleId);
   const requiredLessons = moduleLessons.filter((lesson) => !lesson.optional);
 
@@ -134,7 +141,13 @@ export default function ModuleCertificate({
     };
 
     try {
-      const doc = await generateCertificatePdf(record);
+      const doc = await generateCertificatePdf({
+        ...record,
+        courseName: course?.name,
+        workloadHours: moduleConfig?.workloadHours,
+        syllabus: moduleConfig?.syllabus,
+        lab: moduleConfig?.lab,
+      });
       doc.save(buildCertificateFileName(normalizedName, moduleId));
 
       const certificates = loadCertificates();
@@ -166,7 +179,7 @@ export default function ModuleCertificate({
           <h3 className={styles.title}>{title}</h3>
           <p className={styles.subtitle}>
             {unlocked
-              ? 'Informe seu nome completo para gerar o certificado em PDF com o nome do módulo e a data de conclusão.'
+              ? 'Informe seu nome completo para gerar o certificado em PDF com o nome do módulo, a carga horária, a ementa e a data de conclusão.'
               : 'O certificado é liberado depois que você conclui todas as aulas obrigatórias do módulo. O laboratório é opcional.'}
           </p>
         </div>

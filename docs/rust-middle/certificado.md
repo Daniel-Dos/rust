@@ -14,9 +14,18 @@ cada módulo. Este é o certificado final do **Curso Intermediário de Rust**.
 Ele é liberado quando todos os 8 módulos estiverem **publicados e concluídos**.
 Enquanto os módulos seguintes não forem publicados, a página mostra quantos já
 estão disponíveis e o certificado fica bloqueado, sem pressa: conclua na
-ordem, no seu ritmo. O PDF inclui a ementa e o laboratório de cada módulo.
+ordem, no seu ritmo. O PDF inclui uma capa com o seu nome, a carga horária
+estimada de 32 horas e a data de conclusão, seguida da ementa e do laboratório
+de cada módulo, com a carga horária por módulo. No fim, uma página explica a
+natureza de curso livre, a emissão local e as limitações do certificado.
 
 O laboratório de cada módulo continua opcional e não bloqueia a emissão.
+
+O Let's Rust é um projeto de cursos livres de formação inicial e continuada. O
+certificado não corresponde a curso técnico, de graduação ou de pós-graduação e
+não é reconhecido pelo Ministério da Educação (MEC). O aproveitamento para horas
+complementares, progressão funcional ou outros fins depende da instituição ou do
+órgão destinatário. Veja os detalhes em [Certificados](/certificados).
 
 <CourseCertificate
     courseId="rust-middle"
@@ -31,6 +40,8 @@ O laboratório de cada módulo continua opcional e não bloqueia a emissão.
 - O certificado final só é liberado quando os 8 módulos estiverem publicados e
   concluídos.
 - O PDF é gerado no navegador, com o mesmo visual dos certificados de módulo.
+- A emissão é local: o Let's Rust não recebe o seu nome nem mantém registro
+  central dos certificados emitidos.
 
 :::note[Pré-requisito]
 Esta trilha assume a [trilha básica completa](../rust-basic/estrutura.md). O

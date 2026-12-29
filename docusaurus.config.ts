@@ -158,6 +158,10 @@ const config: Config = {
               to: '/transparencia',
             },
             {
+              label: 'Certificados',
+              to: '/certificados',
+            },
+            {
               label: 'Instagram @letsrust.br',
               href: 'https://www.instagram.com/letsrust.br/',
               className: 'footer-icon-instagram',

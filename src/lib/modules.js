@@ -13,6 +13,7 @@ export const MODULES = {
     name: 'Módulo 01: Introdução e fundamentos da linguagem Rust',
     path: 'rust-basic/rust-module-1',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'História e propósito do Rust',
       'Características da linguagem',
@@ -61,6 +62,7 @@ export const MODULES = {
     name: 'Módulo 02: Controle de fluxo, coleções e modelagem de dados',
     path: 'rust-basic/rust-module-2',
     published: true,
+    workloadHours: 4,
     syllabus: [
       '`if` como expressão, `loop`, `while` e `for`',
       'Vetores (`Vec<T>`)',
@@ -107,6 +109,7 @@ export const MODULES = {
     name: 'Módulo 03: Funções, métodos e pattern matching',
     path: 'rust-basic/rust-module-3',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Funções com parâmetros, retorno e escopo',
       'Métodos, funções associadas e os três receptores: `self`, `&self` e `&mut self`',
@@ -153,6 +156,7 @@ export const MODULES = {
     name: 'Módulo 04: Ownership, borrowing e lifetimes',
     path: 'rust-basic/rust-module-4',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'O modelo de memória: stack, heap e a representação de `String`',
       'Ownership, `move`, `Copy`, `clone` e `drop`',
@@ -205,6 +209,7 @@ export const MODULES = {
     name: 'Módulo 05: Traits e generics',
     path: 'rust-basic/rust-module-5',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Generics em funções, structs e enums, com monomorphization',
       'Traits: contratos, métodos default e implementação',
@@ -257,6 +262,7 @@ export const MODULES = {
     name: 'Módulo 06: Tratamento de erros',
     path: 'rust-basic/rust-module-6',
     published: true,
+    workloadHours: 4,
     syllabus: [
       '`panic!`, `Result` e `Option`: quando abortar e quando retornar',
       'O operador `?`, `From` e propagação de erros',
@@ -309,6 +315,7 @@ export const MODULES = {
     name: 'Módulo 07: Coleções e iteradores',
     path: 'rust-basic/rust-module-7',
     published: true,
+    workloadHours: 4,
     syllabus: [
       '`Vec` e slices: operações avançadas',
       '`HashMap`, `HashSet`, `BTreeMap` e `BTreeSet`: escolha e operações',
@@ -361,6 +368,7 @@ export const MODULES = {
     name: 'Módulo 08: Módulos, crates e Cargo',
     path: 'rust-basic/rust-module-8',
     published: true,
+    workloadHours: 4,
     syllabus: [
       '`mod` e visibilidade com `pub`, `pub(crate)` e `pub(super)`',
       'Organização de projetos (`bin` e `lib`)',
@@ -413,6 +421,7 @@ export const MODULES = {
     name: 'Módulo 09: Testes e qualidade de código',
     path: 'rust-basic/rust-module-9',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Testes unitários',
       'Testes de integração',
@@ -465,6 +474,7 @@ export const MODULES = {
     name: 'Módulo 10: Web, async e deploy',
     path: 'rust-basic/rust-module-10',
     published: true,
+    workloadHours: 4,
     syllabus: [
       '`async`/`await` e Tokio: Future lazy, runtime, tasks, `join!`, `select!`, timeout e `Send`',
       'HTTP com `axum`: Router, handlers, `State`, extractors, fallback e middleware',
@@ -517,6 +527,7 @@ export const MODULES = {
     name: 'Módulo 01: Threads e sincronização',
     path: 'rust-middle/rust-module-1',
     published: true,
+    workloadHours: 4,
     syllabus: [
       '`thread::spawn`, `JoinHandle` e propagação de panic',
       '`thread::scope`: emprestar dados locais com segurança',
@@ -564,6 +575,7 @@ export const MODULES = {
     name: 'Módulo 02: Async e Tokio avançados',
     path: 'rust-middle/rust-module-2',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Runtime `multi_thread` vs `current_thread`, tasks, `JoinSet` e `spawn_blocking`',
       'Cancelamento com `abort` e `select!`, cancel-safety e parada cooperativa',
@@ -610,6 +622,7 @@ export const MODULES = {
     name: 'Módulo 03: Macros',
     path: 'rust-middle/rust-module-3',
     published: true,
+    workloadHours: 4,
     syllabus: [
       '`macro_rules!`: braços, fragmentos e expansão em compilação',
       'Repetição `$( ... ),*`, separadores e higiene com `$crate`',
@@ -656,6 +669,7 @@ export const MODULES = {
     name: 'Módulo 04: Persistência avançada com Postgres e sqlx',
     path: 'rust-middle/rust-module-4',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Do SQLite ao Postgres: dialeto, tipos, `PgPool` e compose',
       'Pool, conexões, `PgPoolOptions` e migrations com `sqlx::migrate!`',
@@ -702,6 +716,7 @@ export const MODULES = {
     name: 'Módulo 05: Arquitetura e serde avançado',
     path: 'rust-middle/rust-module-5',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Camadas e domínio puro no `catalogo-core` e no `catalogo-api`',
       'Composition root, portas, adaptadores e injeção de dependência',
@@ -748,6 +763,7 @@ export const MODULES = {
     name: 'Módulo 06: Mensageria com RabbitMQ e SQS',
     path: 'rust-middle/rust-module-6',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Fundamentos de mensageria: fila, ack/nack, redelivery, DLQ e at-least-once',
       'RabbitMQ com `lapin`: topologia durável, publisher confirm, prefetch e DLX',
@@ -794,6 +810,7 @@ export const MODULES = {
     name: 'Módulo 07: Segurança',
     path: 'rust-middle/rust-module-7',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Validação na fronteira, binds parametrizados, allowlist de ordenação e menor privilégio',
       'Segredos com `secrecy`, headers de segurança, CORS por allowlist e headers sensíveis',
@@ -840,6 +857,7 @@ export const MODULES = {
     name: 'Módulo 08: Performance e profiling',
     path: 'rust-middle/rust-module-8',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Medir antes de otimizar: benches com `criterion`, warm-up, amostras e `black_box`',
       'Profiling: flame graphs, `perf`/`cargo flamegraph`/`samply`/`pprof`, `dhat` e counters do runtime',
@@ -886,6 +904,7 @@ export const MODULES = {
     name: 'Módulo 01: Arquitetura de sistemas e APIs em Rust',
     path: 'rust-advanced/rust-module-1',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Fronteiras de crates e workspaces em escala, dependências acíclicas e features',
       'Design de API pública e semver: tipos validados, `#[non_exhaustive]`, trait selada e erros',
@@ -932,6 +951,7 @@ export const MODULES = {
     name: 'Módulo 02: Concorrência avançada (memória, lock-free e atores)',
     path: 'rust-advanced/rust-module-2',
     published: true,
+    workloadHours: 4,
     syllabus: [
       'Modelo de memória: happens-before, data races, `Ordering` e publicação segura',
       'Atomics, CAS, ABA, tagged pointers e spinlock com contrato de guard',
@@ -978,6 +998,7 @@ export const MODULES = {
     name: 'Módulo 03: Internals de async (Future, Pin, runtime e reactor)',
     path: 'rust-advanced/rust-module-3',
     published: true,
+    workloadHours: 4,
     syllabus: [
       '`Future::poll` manual, `Context`, `Waker` e executor mínimo',
       '`Pin`/`Unpin`, auto-referências e combinadores seguros',
@@ -1026,6 +1047,7 @@ export const COURSES = {
   'rust-basic': {
     name: 'Curso Básico de Rust',
     path: 'rust-basic',
+    workloadHours: 40,
     modules: [
       'rust-basic-module-1',
       'rust-basic-module-2',
@@ -1042,6 +1064,7 @@ export const COURSES = {
   'rust-middle': {
     name: 'Curso Intermediário de Rust',
     path: 'rust-middle',
+    workloadHours: 32,
     modules: [
       'rust-middle-module-1',
       'rust-middle-module-2',
@@ -1056,6 +1079,7 @@ export const COURSES = {
   'rust-advanced': {
     name: 'Curso Avançado de Rust',
     path: 'rust-advanced',
+    workloadHours: 40,
     modules: [
       'rust-advanced-module-1',
       'rust-advanced-module-2',
@@ -1095,6 +1119,15 @@ export function getCourseModules(courseId) {
       return config ? {id: moduleId, ...config} : null;
     })
     .filter(Boolean);
+}
+
+export function getCourseForModule(moduleId) {
+  for (const [courseId, course] of Object.entries(COURSES)) {
+    if (course.modules.includes(moduleId)) {
+      return {id: courseId, ...course};
+    }
+  }
+  return null;
 }
 
 export function buildLessonPath(moduleId, slug) {

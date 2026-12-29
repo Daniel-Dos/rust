@@ -12,8 +12,17 @@ Os certificados por módulo continuam disponíveis nas páginas de conclusão de
 cada módulo. Este é o certificado final do **Curso Básico de Rust**.
 
 Ele é liberado quando todos os 10 módulos estiverem publicados e concluídos. O
-PDF inclui uma capa com o seu nome e a data de conclusão, seguida do conteúdo
-programático completo: a ementa de cada módulo e seu laboratório.
+PDF inclui uma capa com o seu nome, a carga horária estimada de 40 horas e a
+data de conclusão, seguida do conteúdo programático completo: a ementa de cada
+módulo e seu laboratório, com a carga horária por módulo. No fim, uma página
+explica a natureza de curso livre, a emissão local e as limitações do
+certificado.
+
+O Let's Rust é um projeto de cursos livres de formação inicial e continuada. O
+certificado não corresponde a curso técnico, de graduação ou de pós-graduação e
+não é reconhecido pelo Ministério da Educação (MEC). O aproveitamento para horas
+complementares, progressão funcional ou outros fins depende da instituição ou do
+órgão destinatário. Veja os detalhes em [Certificados](/certificados).
 
 <CourseCertificate
     courseId="rust-basic"
@@ -26,6 +35,8 @@ programático completo: a ementa de cada módulo e seu laboratório.
 - O progresso fica salvo apenas neste navegador.
 - O certificado final só é liberado quando todos os módulos estiverem publicados e concluídos.
 - O PDF é gerado no navegador, com o mesmo visual dos certificados de módulo.
+- A emissão é local: o Let's Rust não recebe o seu nome nem mantém registro
+  central dos certificados emitidos.
 
 :::note[Desafio final]
 O [desafio final](./objetivo.md) é opcional. Ele não entra na contagem de aulas

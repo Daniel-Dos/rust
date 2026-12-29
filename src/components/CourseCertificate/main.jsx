@@ -134,6 +134,7 @@ export default function CourseCertificate({
         courseName: displayCourseName,
         completionDate,
         modules: progress.modules,
+        workloadHours: course?.workloadHours,
       });
       doc.save(buildCourseCertificateFileName(normalizedName, courseId));
 
@@ -166,7 +167,7 @@ export default function CourseCertificate({
           <h3 className={baseStyles.title}>{title}</h3>
           <p className={baseStyles.subtitle}>
             {unlocked
-              ? 'Informe seu nome completo para gerar o certificado do curso em PDF, com a ementa completa de cada módulo.'
+              ? 'Informe seu nome completo para gerar o certificado do curso em PDF, com a carga horária e a ementa completa de cada módulo.'
               : 'O certificado do curso é liberado depois que todos os módulos forem publicados e concluídos.'}
           </p>
         </div>
