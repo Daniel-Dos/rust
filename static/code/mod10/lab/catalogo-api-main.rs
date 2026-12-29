@@ -26,7 +26,7 @@ async fn main() -> anyhow::Result<()> {
     let database_url =
         env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite://catalogo.db".to_owned());
     let pool = db::conectar(&database_url).await?;
-    sqlx::migrate!("./migrations").run(&pool).await?;
+    // O schema já foi aplicado por `sqlx migrate run` antes de subir a API.
 
     let metrics = telemetry::init_metrics()?;
     let state = AppState {

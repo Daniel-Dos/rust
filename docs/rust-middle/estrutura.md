@@ -59,7 +59,8 @@ integrada de referência fica em
    higiene, exportação, proc-macros e quando não criar uma macro.
 4. **Módulo 04: Persistência avançada com Postgres e sqlx**, disponível (veja
    o [índice do módulo](./rust-module-4/index.md)): dialeto e tipos,
-   `PgPool` e migrations, queries verificadas em compilação e cache `.sqlx`,
+   `PgPool` e migrations de Postgres aplicadas pelo código, queries verificadas
+   em compilação e cache `.sqlx`,
    transações e isolamento, upserts e mapeamento de erros.
 5. **Módulo 05: Arquitetura e serde avançado**, disponível (veja o
    [índice do módulo](./rust-module-5/index.md)): camadas e domínio puro,

@@ -30,8 +30,7 @@ async fn main() -> anyhow::Result<()> {
         .connect_with(options)
         .await?;
 
-    sqlx::migrate!("./migrations").run(&pool).await?;
-
+    // O schema já foi aplicado por `sqlx migrate run` antes de subir a API.
     let itens = sqlx::query_as::<_, ItemRow>(
         "SELECT id, nome, preco_centavos FROM itens ORDER BY id",
     )

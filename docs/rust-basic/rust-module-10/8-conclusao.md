@@ -21,7 +21,8 @@ peças que aparece em um serviço Rust de produção, só em escala menor.
 - Usar `{id}` no path do `axum` 0.8 e deixar o extractor de body por último.
 - Modelar JSON com `serde`, validar no domínio e responder com status coerentes.
 - Implementar Problem Details (RFC 9457) com `IntoResponse`.
-- Usar `sqlx` com pool, migrations, `FromRow`, transações e `RETURNING`.
+- Usar `sqlx` com pool, migrations aplicadas pelo `sqlx-cli`, `FromRow`,
+  transações e `RETURNING`.
 - Mapear erros de banco para 404, 409, 503 e 500 sem vazar detalhes.
 - Instrumentar a API com `tracing`, request id, métricas Prometheus e health
   checks.

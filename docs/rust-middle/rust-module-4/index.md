@@ -12,10 +12,11 @@ import LessonFigure from '@site/src/components/LessonFigure';
 # Postgres e `sqlx`
 
 No Módulo 10 do básico você criou o `catalogo-api` com SQLite, guardou o
-schema em migrations e usou `query_as` em runtime. Este módulo troca o arquivo
-SQLite por um servidor Postgres de verdade e ensina o que muda quando o banco
-é outro processo, com concorrência real, tipos próprios e verificação de SQL
-em tempo de compilação.
+schema em migrations aplicadas pelo `sqlx-cli` e usou `query_as` em runtime.
+Este módulo troca o arquivo SQLite por um servidor Postgres de verdade e ensina
+o que muda quando o banco é outro processo, com concorrência real, tipos
+próprios e verificação de SQL em tempo de compilação. As migrations agora são
+SQL específico de Postgres e aplicadas pela própria API.
 
 O fio condutor continua o `catalogo-api`: o mesmo workspace, agora com
 `DATABASE_URL` apontando para Postgres, migrations versionadas, queries
@@ -47,7 +48,8 @@ integrada de referência está em
 Ao final do módulo, você será capaz de:
 
 - migrar o código de SQLite para Postgres, ajustando dialeto, tipos e pool;
-- dimensionar um `PgPool` e versionar o schema com migrations seguras;
+- dimensionar um `PgPool` e aplicar migrations de Postgres pelo código, com
+  `sqlx::migrate!`, advisory lock e expand/contract;
 - usar `query!` e `query_as!` para verificar SQL em tempo de compilação;
 - gerar e versionar o cache offline (`.sqlx`) para compilar sem banco;
 - escrever transações com `RETURNING`, `FOR UPDATE` e nível de isolamento
@@ -59,8 +61,8 @@ Ao final do módulo, você será capaz de:
 
 1. [Do SQLite ao Postgres](./1-sqlite-para-postgres.md): dialeto, tipos,
    `PgPool` e o compose.
-2. [Pool, conexões e migrations](./2-pool-migrations.md): opções do pool,
-   `sqlx::migrate!` e evolução de schema.
+2. [Pool e migrations no código](./2-pool-migrations.md): opções do pool,
+   `sqlx::migrate!`, advisory lock e evolução de schema.
 3. [Queries verificadas em compilação](./3-queries-compile-time.md): `query!`,
    `query_as!`, cache `.sqlx` e queries dinâmicas.
 4. [Transações, isolamento e `RETURNING`](./4-transacoes-isolamento.md):

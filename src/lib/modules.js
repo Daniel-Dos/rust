@@ -479,7 +479,7 @@ export const MODULES = {
       '`async`/`await` e Tokio: Future lazy, runtime, tasks, `join!`, `select!`, timeout e `Send`',
       'HTTP com `axum`: Router, handlers, `State`, extractors, fallback e middleware',
       'JSON, validação e erros HTTP: `serde`, status codes e Problem Details (RFC 9457)',
-      'Banco de dados com `sqlx`: pool, migrations, `FromRow`, transações e `RETURNING`',
+      'Banco de dados com `sqlx`: pool, migrations com `sqlx-cli`, `FromRow`, transações e `RETURNING`',
       'Observabilidade: `tracing`, request id, métricas Prometheus, health checks e graceful shutdown',
       'Docker e deploy: multi-stage, imagem non-root, compose com Postgres e CI para GHCR',
     ],
@@ -672,12 +672,12 @@ export const MODULES = {
     workloadHours: 4,
     syllabus: [
       'Do SQLite ao Postgres: dialeto, tipos, `PgPool` e compose',
-      'Pool, conexões, `PgPoolOptions` e migrations com `sqlx::migrate!`',
+      'Pool, conexões, `PgPoolOptions` e migrations de Postgres aplicadas pelo código com `sqlx::migrate!`',
       'Queries compile-time com `query!`/`query_as!`, cache `.sqlx` e `QueryBuilder`',
       'Transações, isolamento, `RETURNING` e retry em conflito de serialização',
       'Upserts, constraints, SQLSTATE e mapeamento de erros',
     ],
-    lab: 'Migrar o `catalogo-api` para Postgres com pool, migrations versionadas, queries verificadas em compilação, transação no pedido e erros mapeados.',
+    lab: 'Migrar o `catalogo-api` para Postgres com pool, migrations próprias de Postgres aplicadas pelo código, queries verificadas em compilação, transação no pedido e erros mapeados.',
     lessons: [
       {
         id: '1-sqlite-para-postgres',
@@ -687,7 +687,7 @@ export const MODULES = {
       {
         id: '2-pool-migrations',
         slug: 'pool-migrations',
-        title: 'Pool, conexões e migrations',
+        title: 'Pool e migrations no código',
       },
       {
         id: '3-queries-compile-time',

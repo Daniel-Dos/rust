@@ -18,7 +18,7 @@ assíncrono, migrations, mapeamento de linhas e verificação de tipos.
 Ao final desta aula, você será capaz de:
 
 - criar um pool SQLite a partir de `DATABASE_URL`;
-- versionar o schema com migrations;
+- versionar o schema com migrations aplicadas pelo `sqlx-cli`;
 - usar `query_as`, `bind`, `fetch_optional` e `FromRow`;
 - executar `INSERT`, `UPDATE` e `DELETE` com `RETURNING` e `rows_affected`;
 - agrupar operações em uma transação;
@@ -49,13 +49,32 @@ DATABASE_URL=sqlite://catalogo.db
 Em desenvolvimento, `dotenvy::dotenv().ok()` carrega um `.env`. Em produção, a
 variável vem do orquestrador. Não commite `.env` com segredo.
 
-## Migrations
+## Migrations com `sqlx-cli`
 
-O schema não deve ser criado com `CREATE TABLE` espalhado no `main`. Use a pasta
-`migrations`:
+O schema não deve ser criado com `CREATE TABLE` espalhado no `main`. Guarde as
+alterações na pasta `migrations` e aplique-as com o `sqlx-cli` antes de subir a
+API.
+
+Instale o CLI com suporte a SQLite:
+
+```bash showLineNumbers
+cargo install sqlx-cli --no-default-features --features sqlite
+```
+
+Com `DATABASE_URL` definido, crie a migration, preencha o SQL e aplique:
+
+```bash showLineNumbers
+export DATABASE_URL=sqlite://catalogo.db
+sqlx migrate add criar_itens
+sqlx migrate run
+sqlx migrate info
+```
+
+`sqlx migrate add criar_itens` cria um arquivo com timestamp e descrição, por
+exemplo `migrations/20261228120000_criar_itens.sql`:
 
 ```sql showLineNumbers
--- migrations/0001_criar_itens.sql
+-- migrations/20261228120000_criar_itens.sql
 CREATE TABLE IF NOT EXISTS itens (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL UNIQUE,
@@ -63,27 +82,20 @@ CREATE TABLE IF NOT EXISTS itens (
 );
 ```
 
-O `sqlx::migrate!("./migrations")` embute os arquivos no binário e aplica o que
-ainda não foi aplicado. O controle fica na tabela `_sqlx_migrations`.
-
-Com o `sqlx-cli` instalado:
-
-```bash showLineNumbers
-cargo install sqlx-cli --no-default-features --features sqlite
-sqlx migrate add criar_itens
-sqlx migrate run
-sqlx migrate info
-```
-
-O CLI nomeia a migration com um timestamp. No laboratório usamos
-`0001_criar_itens.sql` manualmente; o SQLx ordena pelo prefixo de versão.
+O SQLx ordena pelo prefixo de versão e aplica apenas o que ainda não está
+registrado na tabela `_sqlx_migrations`. Essa tabela guarda a versão, a
+descrição, o checksum e o tempo de execução de cada migration. O comando
+`sqlx migrate info` mostra o que está `installed` ou `pending` e acusa diferença
+de checksum se o conteúdo de uma migration aplicada tiver mudado.
 
 Regras práticas:
 
-- nunca edite uma migration já aplicada em produção;
+- nunca edite uma migration já aplicada; o checksum muda e o SQLx recusa rodar
+  com `VersionMismatch`;
 - para corrigir, crie uma nova migration;
 - mantenha o schema compatível com a versão anterior durante o deploy;
-- rode migrations no startup ou em um job separado, com apenas uma instância.
+- trate as migrations como um passo separado do start da API: rode
+  `sqlx migrate run` uma vez, antes de subir o processo.
 
 ## Queries em runtime
 
@@ -91,10 +103,11 @@ O curso usa as funções em runtime, não as macros de verificação em tempo de
 compilação:
 
 :::info[Features do `sqlx`]
-Declare `sqlx` com `runtime-tokio`, `sqlite`, `migrate` e `macros`. O `migrate`
-habilita `sqlx::migrate!`; o `macros` gera o `#[derive(FromRow)]`, mesmo quando
-você usa a API em runtime. Sem essas features, o derive e a macro de migration
-não existem e o build falha.
+Declare `sqlx` com `runtime-tokio`, `sqlite` e `macros`. Neste módulo as
+migrations são aplicadas pelo `sqlx-cli`, não pelo código; por isso a API não
+precisa da feature `migrate` nem da macro `sqlx::migrate!`. O `macros` gera o
+`#[derive(FromRow)]`, mesmo quando você usa a API em runtime. Sem ele, o derive
+não existe e o build falha.
 :::
 
 ```rust showLineNumbers
@@ -188,12 +201,14 @@ código da API continua em SQLite por padrão para você acompanhar sem Docker.
 | `database is locked` | escrita concorrente no SQLite | WAL, `busy_timeout`, menos conexões |
 | banco vazio em `sqlite::memory:` | cada conexão tem seu próprio banco | `max_connections(1)` ou cache compartilhado |
 | SQL injection | interpolação de string | use `.bind()` |
-| migration aplicada duas vezes | duas instâncias subindo juntas | job único ou lock |
+| `VersionMismatch` | migration já aplicada foi editada | reverta a edição e crie uma nova migration |
+| migration aplicada duas vezes | `sqlx migrate run` rodou em mais de uma instância | rode o CLI como passo único, antes de subir a API |
 
 ## Resumo
 
 - O pool reutiliza conexões e deve ser criado uma vez por processo.
-- `DATABASE_URL` configura o banco; migrations versionam o schema.
+- `DATABASE_URL` configura o banco; `sqlx migrate run` aplica as migrations e
+  `_sqlx_migrations` registra o que já rodou.
 - `query_as` + `FromRow` mapeiam linhas; `bind` evita injection.
 - Transações garantem tudo ou nada; `RETURNING` evita uma segunda query.
 - `sqlx::Error` deve ser traduzido para status HTTP sem expor detalhes.

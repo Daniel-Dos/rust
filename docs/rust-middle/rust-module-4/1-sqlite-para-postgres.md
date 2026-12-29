@@ -31,8 +31,9 @@ tratamento de erros.
 
 ## Features e conexão
 
-No `Cargo.toml`, troque a feature `sqlite` por `postgres`. O runtime e as
-migrations continuam iguais:
+No `Cargo.toml`, troque a feature `sqlite` por `postgres`. O runtime continua o
+mesmo; as migrations, porém, agora são SQL específico de Postgres e passam a ser
+aplicadas pela própria API, na inicialização, como você vê na aula 2:
 
 ```toml showLineNumbers
 sqlx = { version = "0.9", default-features = false, features = [
@@ -174,9 +175,9 @@ SKU-002 | Caneca | 2590 centavos
 SKU-003 | Caderno | 1890 centavos
 ```
 
-O `#` da tabela de diferenças: `$1` é posicional, e o `sqlx` casa cada
-parâmetro pela ordem em que os `.bind(...)` são chamados (ou pela ordem dos
-parâmetros nas macros da aula 3).
+Sobre os placeholders: `$1` é posicional, e o `sqlx` casa cada parâmetro pela
+ordem em que os `.bind(...)` são chamados (ou pela ordem dos parâmetros nas
+macros da aula 3).
 
 ## Erros comuns
 
@@ -184,7 +185,7 @@ parâmetros nas macros da aula 3).
 | --- | --- | --- |
 | `no pg_hba.conf entry` | host ou usuário errado na URL | confira usuário, banco e host |
 | `connection refused` | Postgres não está no ar | suba o container e espere o healthcheck |
-| `column "..." does not exist` | migration não aplicada | rode as migrations antes da API |
+| `column "..." does not exist` | migration não aplicada | suba a API (aula 2) para aplicar o schema antes de consultar |
 | `error deserializing` | tipo Rust não casa com a coluna | `BIGINT` com `i64`, `INTEGER` com `i32` |
 | `the trait bound ... is not satisfied` | feature errada no `Cargo.toml` | troque `sqlite` por `postgres` |
 | `type "jsonb" does not exist` | banco não é Postgres | confira a `DATABASE_URL` ativa |
@@ -203,5 +204,5 @@ parâmetros nas macros da aula 3).
     lessonId="1-sqlite-para-postgres"
 />
 
-A seguir você configura o pool com cuidado e evolui o schema sem sustos:
-[Pool, conexões e migrations](./2-pool-migrations.md).
+A seguir você configura o pool com cuidado e aplica as migrations pelo código
+sem sustos: [Pool e migrations no código](./2-pool-migrations.md).

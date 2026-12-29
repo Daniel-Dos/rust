@@ -60,15 +60,17 @@ acumulando erros e mapeando para a borda HTTP.
 ## [Módulo 04: Persistência avançada com Postgres e sqlx](./rust-module-4/index.md)
 
 - Do SQLite ao Postgres: dialeto, tipos, `PgPool` e compose
-- Pool, conexões, `PgPoolOptions` e migrations com `sqlx::migrate!`
+- Pool, conexões, `PgPoolOptions` e migrations de Postgres aplicadas pelo
+  código com `sqlx::migrate!`, advisory lock e expand/contract
 - Queries compile-time com `query!`/`query_as!`, cache `.sqlx` e `QueryBuilder`
 - Transações, isolamento, `RETURNING` e retry em conflito de serialização
 - Upserts, constraints, SQLSTATE e mapeamento de erros
 
 ### 📌 Laboratório
 
-Migrar o `catalogo-api` para Postgres com pool, migrations versionadas,
-queries verificadas em compilação, transação no pedido e erros mapeados.
+Migrar o `catalogo-api` para Postgres com pool, migrations próprias de Postgres
+aplicadas pelo código, queries verificadas em compilação, transação no pedido e
+erros mapeados.
 
 ---
 

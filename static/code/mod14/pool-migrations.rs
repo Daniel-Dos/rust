@@ -20,7 +20,8 @@ async fn main() -> anyhow::Result<()> {
         .connect_with(connect)
         .await?;
 
-    // Aplica só as migrations ainda não registradas em `_sqlx_migrations`.
+    // Embute as migrations no binário e aplica só as pendentes.
+    // No Postgres o migrator usa advisory lock, então réplicas não duplicam.
     sqlx::migrate!("./migrations").run(&pool).await?;
 
     let aplicadas: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM _sqlx_migrations")

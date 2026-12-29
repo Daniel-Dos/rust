@@ -86,7 +86,7 @@ catalogo/
 │   │   └── Cargo.toml
 │   └── catalogo-api/
 │       ├── migrations/
-│       │   └── 0001_criar_itens.sql
+│       │   └── <timestamp>_criar_itens.sql
 │       ├── src/
 │       │   ├── db.rs
 │       │   ├── error.rs
@@ -135,7 +135,7 @@ catalogo/
   metrics = "0.25.1"
   metrics-exporter-prometheus = "0.19.0"
   serde = { version = "1.0.230", features = ["derive"] }
-  sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+  sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "macros"] }
   thiserror = "2.0.21"
   tokio = { version = "1.54.1", features = ["full"] }
   tower-http = { version = "0.7.1", features = ["trace", "request-id"] }
@@ -305,16 +305,18 @@ catalogo/
 
   **Tarefas:**
 
-  1. adicione `sqlx` com as features `runtime-tokio`, `sqlite`, `migrate` e
-     `macros`;
-  2. crie a migration `0001_criar_itens.sql`;
-  3. crie o pool a partir de `DATABASE_URL`;
-  4. troque o repositório em memória por `query_as`, `FromRow` e `RETURNING`;
-  5. rode `sqlx migrate run` e repita o CRUD do passo 2;
-  6. provoque uma violação de unicidade e confirme o 409.
+  1. adicione `sqlx` com as features `runtime-tokio`, `sqlite` e `macros`;
+  2. instale o `sqlx-cli` com a feature `sqlite` e crie a migration com
+     `sqlx migrate add criar_itens`;
+  3. preencha a migration criada e rode `sqlx migrate run` como passo separado,
+     antes de subir a API;
+  4. crie o pool a partir de `DATABASE_URL`;
+  5. troque o repositório em memória por `query_as`, `FromRow` e `RETURNING`;
+  6. repita o CRUD do passo 2;
+  7. provoque uma violação de unicidade e confirme o 409.
 
   ```sql showLineNumbers
-  -- crates/catalogo-api/migrations/0001_criar_itens.sql
+  -- crates/catalogo-api/migrations/<timestamp>_criar_itens.sql
   CREATE TABLE IF NOT EXISTS itens (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       nome TEXT NOT NULL UNIQUE,
@@ -340,7 +342,7 @@ catalogo/
   ```rust showLineNumbers
   // trecho da main no passo 4
   let pool = db::conectar(&database_url).await?;
-  sqlx::migrate!("./migrations").run(&pool).await?;
+  // O schema já foi aplicado por `sqlx migrate run` antes de subir a API.
   let metrics = metrics_exporter_prometheus::PrometheusBuilder::new()
       .install_recorder()?;
   let state = AppState {
@@ -369,19 +371,24 @@ catalogo/
   ```bash showLineNumbers
   cargo install sqlx-cli --no-default-features --features sqlite
   export DATABASE_URL=sqlite://catalogo.db
-  sqlx migrate run
+  sqlx migrate add criar_itens --source crates/catalogo-api/migrations
+  # preencha o arquivo criado e, em seguida:
+  sqlx migrate run --source crates/catalogo-api/migrations
+  sqlx migrate info --source crates/catalogo-api/migrations
   cargo run -p catalogo-api
   ```
 
-  **Dica:** `sqlx::migrate!("./migrations")` resolve o caminho a partir da raiz
-  do crate `catalogo-api`. Rode o binário a partir do workspace, mas mantenha a
-  pasta `migrations` ao lado do `Cargo.toml` da API.
+  **Dica:** o `sqlx-cli` procura `migrations/` no diretório atual por padrão.
+  Como o workspace fica na raiz e a pasta está no crate `catalogo-api`, passe
+  `--source crates/catalogo-api/migrations` ou rode o CLI de dentro da pasta da
+  API com o mesmo `DATABASE_URL`. Mantenha a criação e a aplicação das
+  migrations como passo separado, antes de subir a API.
 
   **Critérios de aceite:**
 
   - o pool é criado uma vez na `main`;
   - o banco é criado se não existir;
-  - a migration roda no startup ou por comando;
+  - a migration é aplicada por `sqlx migrate run` antes de subir a API;
   - `listar` e `buscar` usam `query_as` com `FromRow`;
   - `criar` e `atualizar` usam `RETURNING`;
   - nome duplicado devolve 409;

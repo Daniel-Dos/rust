@@ -11,7 +11,8 @@ import LessonComplete from '@site/src/components/LessonComplete';
 
 ## Objetivo
 
-- usar `query!`, `query_as!` e `query_scalar!` para checar SQL no build;
+- usar `query!`, `query_as!`, `query_scalar!` e as variantes `query_file*` para
+  checar SQL no build;
 - gerar e versionar o cache offline (`.sqlx`) para compilar sem banco;
 - reconhecer quando cair para query dinâmica com `QueryBuilder`.
 
@@ -58,10 +59,43 @@ As três macros principais:
 | `query!` | struct anônima com campos nomeados pelas colunas | consulta pontual, sem struct própria |
 | `query_as!` | uma struct sua que implementa `FromRow` | queries do domínio |
 | `query_scalar!` | um único valor | `COUNT`, `EXISTS`, `RETURNING id` |
+| `query_file!` | struct anônima, como `query!` | consulta pontual guardada em arquivo `.sql` |
+| `query_file_as!` | uma struct sua, como `query_as!` | query grande do domínio guardada em arquivo `.sql` |
+| `query_file_scalar!` | um único valor, como `query_scalar!` | `COUNT`, `EXISTS`, `RETURNING id` em arquivo `.sql` |
 
 O `FromRow` da struct precisa casar com as colunas do `SELECT`. Se você
 seleciona `preco_centavos` e a struct tem `preco`, o erro de compilação aponta
 a diferença; renomeie no `SELECT` (`preco_centavos AS preco`) ou na struct.
+
+## SQL em arquivo
+
+Queries maiores, com vários `JOIN`s ou CTEs, ficam mais legíveis em um arquivo
+`.sql` do que em uma string dentro do Rust. As variantes `query_file*` fazem a
+mesma verificação de compilação e usam o mesmo cache `.sqlx/`; a diferença é que
+o SQL vem de um arquivo em vez de um literal:
+
+```sql showLineNumbers
+-- queries/produtos_com_estoque.sql
+SELECT sku, nome, preco_centavos, estoque
+FROM produtos
+WHERE estoque >= $1
+ORDER BY nome
+```
+
+```rust showLineNumbers
+let produtos = sqlx::query_file_as!(
+    Produto,
+    "queries/produtos_com_estoque.sql",
+    0_i32
+)
+.fetch_all(&pool)
+.await?;
+```
+
+O caminho é relativo à raiz do crate (a pasta do `Cargo.toml`), não ao arquivo
+`.rs`. Os parâmetros extras depois do caminho são os binds, na ordem dos `$1`,
+`$2` e assim por diante. Se o arquivo `.sql` mudar, o próximo build revalida a
+query contra o schema e cobra o `.sqlx/` atualizado, como na query inline.
 
 ## Cache offline: compilar sem banco
 
@@ -90,8 +124,10 @@ manutenção fica:
 4. commite a migration, o código e `.sqlx/` juntos.
 
 No CI, `cargo sqlx prepare --check` falha se o cache estiver desatualizado em
-relação ao código. Para gerar o cache localmente, o `sqlx-cli` precisa estar
-instalado com o recurso de Postgres:
+relação ao código. Neste módulo o `sqlx-cli` aparece só para isso: gerar e
+validar o cache do `prepare`. As migrations são aplicadas pelo código da aula 2,
+não por `sqlx migrate run`. Para gerar o cache localmente, o `sqlx-cli` precisa
+estar instalado com o recurso de Postgres:
 
 ```bash showLineNumbers
 cargo install sqlx-cli --version 0.9.1 --no-default-features --features postgres,rustls
@@ -128,20 +164,16 @@ texto fixo no `push`; os valores nunca entram na string SQL. `AssertSqlSafe`
 existe para casos raros em que a string já foi auditada, mas não deve ser a
 primeira ferramenta do dia a dia.
 
-## Rust × Go × Java × Python
+## Comparando com outras linguagens
 
-| Necessidade | Rust (`sqlx`) | Go (`sqlc`) | Java (`jOOQ`) | Python (`SQLAlchemy`) |
-| --- | --- | --- | --- | --- |
-| SQL checado contra o schema | no build, com `query!` | na geração de código | na geração de código | em runtime |
-| Parâmetros | `$1` com bind | placeholders do driver | binds nomeados | binds com `:param` |
-| Mapeamento para struct | `FromRow` + macro | structs geradas | records / POJOs gerados | ORM ou `Row` |
-| Query dinâmica | `QueryBuilder` | `database/sql` com cuidado | `DSLContext` | `select()` dinâmico |
-| Artefato para CI | `.sqlx/` | arquivos `.go` gerados | fontes geradas | nenhum (valida ao rodar) |
+Em Java e Go, a checagem de SQL costuma vir de ferramentas que geram código a
+partir do schema, como jOOQ e sqlc, ou fica para o runtime. Em Python, o
+SQLAlchemy também deixa a validação para o runtime. O `sqlx` segue outro
+caminho: não gera código, consulta o banco durante o build para validar a query
+e guarda os metadados em `.sqlx/` para o CI compilar sem banco.
 
-Nenhuma das quatro está errada: `sqlc` e `jOOQ` geram código que você vê e
-versiona; `sqlx` verifica a query contra o banco e guarda só metadados no
-cache; `SQLAlchemy` deixa a checagem para o runtime. O ponto em comum é não
-montar SQL com interpolação de texto vindo do usuário.
+O ponto em comum entre as abordagens é não montar SQL com interpolação de texto
+vindo do usuário.
 
 ## Erros comuns
 
@@ -150,14 +182,15 @@ montar SQL com interpolação de texto vindo do usuário.
 | `error communicating with database` no build | banco fora do ar ou `DATABASE_URL` errada | suba o Postgres e confira a URL |
 | `set DATABASE_URL to use query macros online` | sem URL e sem `.sqlx/` | defina a URL ou rode `cargo sqlx prepare` |
 | `expected i64, found Option<i64>` | coluna nullable | use `Option<T>` no campo |
-| `no column found for name` | schema do banco está atrás das migrations | aplique as migrations e recompile |
+| `no column found for name` | schema do banco está atrás das migrations | aplique as migrations pela API (aula 2) e recompile |
 | cache velho após mudar migration | `.sqlx/` não foi regenerado | rode `cargo sqlx prepare` de novo |
 | `dynamic SQL string` em `query()` | `String` montada em runtime | use bind ou `QueryBuilder` |
 
 ## Resumo
 
 - `query!`, `query_as!` e `query_scalar!` verificam SQL contra o schema no
-  build, incluindo nulabilidade e tipos.
+  build, incluindo nulabilidade e tipos. As variantes `query_file*` fazem o
+  mesmo com o SQL em um arquivo `.sql` fora do código Rust.
 - `.sqlx/` versionado permite compilar no CI com `SQLX_OFFLINE=true` e é
   validado com `cargo sqlx prepare --check`.
 - Query dinâmica usa `QueryBuilder` e allowlist de colunas; o `sqlx` 0.9

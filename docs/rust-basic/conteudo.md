@@ -154,8 +154,8 @@ Criar testes unitários e de integração para o CRUD.
 - HTTP com `axum`: Router, handlers, `State`, extractors, fallback e middleware
 - JSON com `serde`, validação no domínio e status codes
 - Erros HTTP com `IntoResponse` e Problem Details (RFC 9457)
-- Banco de dados com `sqlx`: pool, migrations, queries em runtime, `FromRow`,
-  transações e `RETURNING`
+- Banco de dados com `sqlx`: pool, migrations com `sqlx-cli`, queries em
+  runtime, `FromRow`, transações e `RETURNING`
 - Mapeamento de `sqlx::Error` para 404, 409, 503 e 500
 - Observabilidade com `tracing`, logs JSON, request id, métricas Prometheus e
   health checks

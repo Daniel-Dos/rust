@@ -1,19 +1,20 @@
 ---
 sidebar_position: 2
-sidebar_label: 2. Pool, conexões e migrations
+sidebar_label: 2. Pool e migrations no código
 ---
 
 import LessonFigure from '@site/src/components/LessonFigure';
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonComplete from '@site/src/components/LessonComplete';
 
-# Pool, conexões e migrations
+# Pool, conexões e migrations no código
 
 ## Objetivo
 
 - entender o que o pool empresta e quando uma conexão nova é aberta;
 - ajustar `PgPoolOptions` para o tamanho e a latência esperados;
-- aplicar migrations com `sqlx::migrate!` e evoluir o schema sem quebrar a API.
+- aplicar migrations de Postgres pelo código com `sqlx::migrate!`, antes de
+  aceitar tráfego, e evoluir o schema sem quebrar a API.
 
 <LessonFigure
     name="quadro-negro"
@@ -39,7 +40,7 @@ isso ele pode ir para o `AppState` do `axum` sem `Arc`.
     allowExecute={false}
     allowEdit={false} />
 
-Com as migrations já aplicadas, a saída é:
+Rodando o exemplo, a saída é:
 
 ```text
 max_conexoes: 10
@@ -87,10 +88,14 @@ let pool = PgPoolOptions::new()
 O cache de statements evita reparsear a mesma query; é um ganho barato para
 queries repetidas em produção.
 
-## Migrations: schema como código
+## Migrations pelo código
 
-O `sqlx` lê a pasta `migrations/`, ordena pelo nome numérico e aplica apenas
-o que ainda não está registrado na tabela `_sqlx_migrations`:
+O básico já mostrou a pasta `migrations`, a tabela `_sqlx_migrations` e a regra
+de não editar uma migration aplicada. A diferença aqui é quem aplica as
+migrations: em vez de um comando do `sqlx-cli` antes de subir a API, o próprio
+binário embute os arquivos e roda o migrator na inicialização. Os arquivos são
+SQL de Postgres, como os da aula 1, com `BIGINT`, `JSONB`, `TIMESTAMPTZ` e
+constraints nomeadas, não uma cópia das migrations de SQLite:
 
 ```text
 migrations/
@@ -98,23 +103,43 @@ migrations/
 └── 0002_criar_pedidos.sql
 ```
 
-Cada arquivo tem um checksum. Se você editar uma migration já aplicada, o
-`sqlx` recusa rodar (`VersionMismatch`): o banco já conhece outro conteúdo
-para aquela versão. A regra é imutável: **migration aplicada não se edita;
-cria-se a próxima**.
-
-No código, `sqlx::migrate!("./migrations")` embute os arquivos no binário em
-tempo de compilação. O caminho é relativo à raiz do crate que contém a macro.
-Rode as migrations uma vez na inicialização, antes de aceitar tráfego:
+No `Cargo.toml`, isso exige as features `migrate` e `macros` do `sqlx`. A macro
+`sqlx::migrate!("./migrations")` lê os arquivos em tempo de compilação e os
+embute no binário, então a pasta nem precisa existir na imagem de produção. O
+caminho é relativo à raiz do crate (a pasta do `Cargo.toml`), não ao arquivo
+Rust que chama a macro:
 
 ```rust showLineNumbers
 sqlx::migrate!("./migrations").run(&pool).await?;
 ```
 
-No Postgres, o migrator usa um advisory lock (`pg_advisory_lock`), então duas
-réplicas subindo ao mesmo tempo não aplicam a mesma migration duas vezes: uma
-espera a outra terminar. O schema muda em transação (`BEGIN`/`COMMIT`), o que
-é uma vantagem do Postgres sobre bancos que não têm DDL transacional.
+Chame `run` na inicialização, depois de criar o pool e antes de aceitar
+tráfego:
+
+```rust showLineNumbers
+let pool = PgPoolOptions::new()
+    .max_connections(10)
+    .acquire_timeout(Duration::from_secs(3))
+    .connect(&url)
+    .await?;
+
+sqlx::migrate!("./migrations").run(&pool).await?;
+
+let listener = tokio::net::TcpListener::bind("0.0.0.0:8080").await?;
+axum::serve(listener, app).await?;
+```
+
+Se uma migration pendente falhar, o processo nem sobe; isso evita atender
+requisições com o schema antigo. E se o arquivo de uma migration já aplicada for
+editado, o checksum embutido no binário não bate com o registrado em
+`_sqlx_migrations`, e `run` devolve `VersionMismatch(versão)` logo na subida.
+
+Ao contrário do CLI, o migrator embutido pode rodar em cada réplica: no
+Postgres, o `sqlx` adquire um advisory lock por banco (`pg_advisory_lock`) antes
+de aplicar. Duas réplicas subindo ao mesmo tempo não aplicam a mesma migration
+duas vezes; uma espera a outra terminar. Cada arquivo roda em uma transação com
+o registro em `_sqlx_migrations`, o que é uma vantagem do DDL transacional do
+Postgres sobre bancos que não o têm.
 
 ## Migrações sem downtime
 
@@ -139,7 +164,7 @@ deixou de usá-las.
 | Sintoma | Causa | Correção |
 | --- | --- | --- |
 | `VersionMismatch` | migration já aplicada foi editada | reverta a edição e crie uma nova migration |
-| `pending migration` | código novo subiu sem rodar `migrate` | rode as migrations na subida da API |
+| `pending migration` | código novo subiu sem rodar `migrate` | rode `sqlx::migrate!` na subida da API |
 | `timeout` ao adquirir conexão | pool esgotado por conexões presas ou consultas lentas | reduza transação longa e dimensione o pool |
 | `too many connections` | `max_connections` do pool maior que o do banco | ajuste o teto ou use um pooler |
 | migration não aparece | arquivo fora de `migrations/` ou nome sem prefixo numérico | use `NNNN_descricao.sql` |
@@ -150,7 +175,10 @@ deixou de usá-las.
 - O pool empresta conexões; ele mesmo é `Clone` barato e vive no `AppState`.
 - Dimensione `max_connections` olhando o limite do Postgres e o número de
   réplicas, não valores copiados.
-- Migrations são imutáveis depois de aplicadas e rodam na inicialização.
+- `sqlx::migrate!` embute as migrations no binário e as aplica na inicialização,
+  antes de aceitar tráfego.
+- No Postgres, o migrator usa advisory lock, então cada réplica pode rodar
+  `run` com segurança.
 - Evolua schema com expand/contract para não quebrar a versão em execução.
 
 <LessonComplete

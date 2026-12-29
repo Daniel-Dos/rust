@@ -15,8 +15,9 @@ import LessonComplete from '@site/src/components/LessonComplete';
 <div className="col">
 
 **Objetivo:** levar a camada de banco do `catalogo-api` de SQLite para
-Postgres, com pool configurado, migrations versionadas, queries verificadas
-em compilação, transação no pedido, upsert e erros mapeados.
+Postgres, com pool configurado, migrations próprias de Postgres aplicadas pelo
+código, queries verificadas em compilação, transação no pedido, upsert e erros
+mapeados.
 
 :::info[Laboratório opcional]
 Este laboratório não é exigido para o certificado. Ele fecha as aulas 1 a 5;
@@ -41,7 +42,7 @@ faça depois delas.
 Pré-requisitos:
 
 - [Do SQLite ao Postgres](./1-sqlite-para-postgres.md): tipos, `$1`, `PgPool`;
-- [Pool, conexões e migrations](./2-pool-migrations.md): `PgPoolOptions` e
+- [Pool e migrations no código](./2-pool-migrations.md): `PgPoolOptions` e
   `sqlx::migrate!`;
 - [Queries verificadas em compilação](./3-queries-compile-time.md): `query!`,
   `query_as!` e `.sqlx`;
@@ -76,12 +77,16 @@ sqlx = { version = "0.9", default-features = false, features = [
 ] }
 ```
 
-Crie a pasta `migrations/` ao lado do `Cargo.toml` com os dois arquivos da
-[aula 1](./1-sqlite-para-postgres.md): `0001_criar_produtos.sql` e
-`0002_criar_pedidos.sql`, incluindo os nomes das constraints. As abas são
-cumulativas: a solution de uma é o ponto de partida da próxima. Em cada uma,
-copie o código de partida para `src/bin/passo-N.rs`, complete as tarefas e
-rode:
+Crie no projeto a pasta `migrations/` ao lado do `Cargo.toml` com os dois
+arquivos SQL próprios de Postgres da [aula 1](./1-sqlite-para-postgres.md):
+`0001_criar_produtos.sql` e `0002_criar_pedidos.sql`, com `BIGINT`, `JSONB`,
+`TIMESTAMPTZ` e as constraints nomeadas. Não copie as migrations de SQLite do
+básico: o schema e os tipos são outros. O passo 1 abaixo aplica esses arquivos
+pelo código, com `sqlx::migrate!`, na inicialização.
+
+As abas são cumulativas: a solution de uma é o ponto de partida da próxima. Em
+cada uma, copie o código de partida para `src/bin/passo-N.rs`, complete as
+tarefas e rode:
 
 ```bash showLineNumbers
 cargo run --bin passo-1
@@ -100,8 +105,8 @@ precisa estar definido **na compilação** e o banco precisa estar migrado
   **Tarefas:**
 
   1. Configure o pool com `max_connections(5)` e `acquire_timeout(3s)`.
-  2. Rode `sqlx::migrate!("./migrations").run(&pool).await?` antes de usar as
-     tabelas.
+  2. Rode `sqlx::migrate!("./migrations").run(&pool).await?` na inicialização,
+     antes de usar as tabelas.
   3. Confira que a execução repetida não reaplica migrations.
 
   **Dica:** o caminho do `migrate!` é relativo à raiz da crate que contém a

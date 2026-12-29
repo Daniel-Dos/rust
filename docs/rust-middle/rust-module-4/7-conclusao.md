@@ -20,8 +20,10 @@ de ser um detalhe escondido no código e virou parte explícita da arquitetura.
 - O pool é `Clone` barato, mas tem teto; `max_connections` e
   `acquire_timeout` precisam conversar com o limite do banco e o número de
   réplicas.
-- Migrations são imutáveis depois de aplicadas; `sqlx::migrate!` embute os
-  arquivos e o Postgres usa advisory lock para evitar aplicação dupla.
+- As migrations são SQL próprio de Postgres e agora são aplicadas pela API:
+  `sqlx::migrate!` embute os arquivos no binário e roda na inicialização, antes
+  de aceitar tráfego; o Postgres usa advisory lock para evitar aplicação dupla
+  entre réplicas.
 - `query!`, `query_as!` e `query_scalar!` verificam colunas, tipos e
   nulabilidade contra o schema no build; `.sqlx/` permite compilar offline com
   `SQLX_OFFLINE=true` e `cargo sqlx prepare --check` valida o cache no CI.
@@ -118,7 +120,8 @@ do servidor.
 - [ ] li as aulas 1 a 5 e rodei os exemplos contra um Postgres local;
 - [ ] sei explicar por que o pool não é um `Arc<Connection>` e como
       dimensioná-lo;
-- [ ] uso migrations imutáveis e entendo expand/contract;
+- [ ] aplico migrations de Postgres pelo código com `sqlx::migrate!` e entendo
+      expand/contract;
 - [ ] rodei `cargo sqlx prepare` e compilei com `SQLX_OFFLINE=true`;
 - [ ] sei quando usar `query_as!` e quando usar `QueryBuilder`;
 - [ ] escrevo uma transação com `begin`, rollback por drop e `RETURNING`;

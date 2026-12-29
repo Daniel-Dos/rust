@@ -33,8 +33,8 @@ Ao final do módulo, você será capaz de:
   fallback e middleware;
 - modelar JSON com `serde`, validar a entrada e responder com os status HTTP
   corretos, incluindo Problem Details (RFC 9457);
-- usar `sqlx` com pool, migrations, queries em runtime, `FromRow`, transações e
-  `RETURNING`;
+- usar `sqlx` com pool, migrations aplicadas pelo `sqlx-cli`, queries em
+  runtime, `FromRow`, transações e `RETURNING`;
 - mapear erros de banco para 404, 409, 503 e 500 sem vazar detalhes internos;
 - instrumentar a API com logs JSON, spans por requisição, request id e métricas
   Prometheus;
@@ -63,8 +63,8 @@ Ao final do módulo, você será capaz de:
    fallback e middleware.
 3. [JSON, validação e erros HTTP](./3-json-validacao.md): `serde`, status
    codes, validação e Problem Details.
-4. [Banco de dados com `sqlx`](./4-sqlx-banco.md): pool, migrations,
-   `query_as`, `FromRow`, transações e erros.
+4. [Banco de dados com `sqlx`](./4-sqlx-banco.md): pool, migrations com
+   `sqlx-cli`, `query_as`, `FromRow`, transações e erros.
 5. [Observabilidade](./5-observabilidade.md): `tracing`, request id, métricas
    Prometheus, health checks e graceful shutdown.
 6. [Docker e deploy](./6-docker-deploy.md): multi-stage, imagem non-root,
