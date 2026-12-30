@@ -36,11 +36,15 @@ breaker, bulkhead, fallback para o banco e testes contra um Redis real.
 </div>
 
 > **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod29`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod29)
+>
+> **Estado final acumulado do `catalogo-api`:** [`lets-rust-codigo/intermediario/catalogo-api`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/catalogo-api) ([evolução por módulo](https://github.com/Daniel-Dos/lets-rust-codigo/blob/main/intermediario/catalogo-api/docs/evolucao.md))
 
 Os exemplos de `lets-rust-codigo` deste módulo são isolados e não alteram o
-workspace do Módulo 10. A evolução do `catalogo-api` é feita no seu projeto
-seguindo a seção **Aplicando no `catalogo-api`** do laboratório, e a
-implementação integrada de referência está em
+workspace do Módulo 10 do básico. A evolução do `catalogo-api` é feita no seu
+projeto seguindo a seção **Aplicando no `catalogo-api`** do laboratório; o
+workspace acumulado em `lets-rust-codigo/intermediario/catalogo-api` mostra o
+estado final enxuto dessa evolução, e a implementação integrada de referência
+está em
 [`desafio-final-rust/intermediario`](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario).
 
 ## Objetivos de aprendizagem

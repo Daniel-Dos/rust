@@ -38,14 +38,22 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
   contínua.
 
 Os exemplos do repositório
-[`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo) são
-snippets isolados por módulo: cada pasta é um projeto Cargo independente que
-espelha `static/code/` e não depende do workspace do Módulo 10. A continuidade
-do `catalogo-api` acontece no seu próprio projeto, aplicando as mudanças
-indicadas na seção **Aplicando no `catalogo-api`** de cada laboratório. A versão
-integrada de referência fica em
-[`desafio-final-rust/intermediario`](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario)
-(domínio `biblioteca`).
+[`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo) aparecem em
+dois formatos complementares:
+
+- **`intermediario/catalogo-api`**: workspace acumulativo que mostra o estado
+  final enxuto do `catalogo-api` depois dos dez módulos, no domínio `catalogo`.
+  Sem marcos em commits ou tags, a evolução está descrita em
+  [`docs/evolucao.md`](https://github.com/Daniel-Dos/lets-rust-codigo/blob/main/intermediario/catalogo-api/docs/evolucao.md).
+- **`intermediario/mod11` a `mod18`, `mod29` e `mod30`**: snippets isolados por
+  módulo, cada um um projeto Cargo independente que espelha `static/code/` e
+  não depende do workspace do Módulo 10.
+
+A continuidade do `catalogo-api` também acontece no seu próprio projeto,
+aplicando as mudanças indicadas na seção **Aplicando no `catalogo-api`** de
+cada laboratório. A versão integrada de referência, mais completa e com o
+domínio `biblioteca`, fica em
+[`desafio-final-rust/intermediario`](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario).
 
 ## Ordem dos módulos
 

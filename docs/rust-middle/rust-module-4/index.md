@@ -43,6 +43,11 @@ seguindo a seção **Aplicando no `catalogo-api`** do laboratório. A implementa
 integrada de referência está em
 [`desafio-final-rust/intermediario`](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario).
 
+O estado final enxuto dessa evolução, no domínio `catalogo`, está no
+workspace acumulado
+[`lets-rust-codigo/intermediario/catalogo-api`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/catalogo-api)
+([evolução por módulo](https://github.com/Daniel-Dos/lets-rust-codigo/blob/main/intermediario/catalogo-api/docs/evolucao.md)).
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

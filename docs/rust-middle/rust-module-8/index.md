@@ -38,6 +38,15 @@ RabbitMQ nem serviços externos.
 
 > **Códigos das aulas e do laboratório:** [`lets-rust-codigo/intermediario/mod18`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/mod18)
 
+Os exemplos de `lets-rust-codigo` deste módulo são isolados e não alteram o
+workspace do Módulo 10; a evolução do `catalogo-api` é feita no seu projeto
+seguindo a seção **Aplicando no `catalogo-api`** do laboratório.
+
+O estado final enxuto dessa evolução, no domínio `catalogo`, está no
+workspace acumulado
+[`lets-rust-codigo/intermediario/catalogo-api`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/catalogo-api)
+([evolução por módulo](https://github.com/Daniel-Dos/lets-rust-codigo/blob/main/intermediario/catalogo-api/docs/evolucao.md)).
+
 ## Objetivos de aprendizagem
 
 Ao final do módulo, você será capaz de:

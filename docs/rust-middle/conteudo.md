@@ -10,6 +10,15 @@ Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 módulo a módulo. Os Módulos 01 a 10 e o projeto final opcional estão
 publicados.
 
+O estado final enxuto dessa evolução, no domínio `catalogo`, está no workspace
+acumulativo
+[`lets-rust-codigo/intermediario/catalogo-api`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/catalogo-api),
+com a evolução por módulo em
+[`docs/evolucao.md`](https://github.com/Daniel-Dos/lets-rust-codigo/blob/main/intermediario/catalogo-api/docs/evolucao.md).
+Os snippets isolados de cada módulo continuam em `lets-rust-codigo`, e a
+solução de referência completa, no domínio `biblioteca`, fica em
+[`desafio-final-rust/intermediario`](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario).
+
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
 
 - `thread::spawn`, `JoinHandle` e propagação de panic

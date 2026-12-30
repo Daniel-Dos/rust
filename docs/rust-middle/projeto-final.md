@@ -27,6 +27,15 @@ separadas em duas pastas:
 - `basico/`: a solução do desafio da trilha básica;
 - `intermediario/`: a solução de referência deste projeto.
 
+O workspace acumulativo do `catalogo-api` em
+[`lets-rust-codigo/intermediario/catalogo-api`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/intermediario/catalogo-api)
+é outro artefato: mostra o estado final enxuto do projeto condutor da trilha,
+no domínio `catalogo` (`item`, `nome`, `precoCentavos`), depois dos dez
+módulos. Ele serve para consultar como as peças se encaixam; a solução
+completa deste projeto final continua sendo `intermediario/`, com o domínio
+`biblioteca` e os recursos extras (autores, livros, empréstimos, auditoria,
+importação CSV e relatório).
+
 Você não precisa começar do repositório de referência nem copiá-lo. Faça o seu
 próprio projeto e use a solução apenas para comparar depois.
 
