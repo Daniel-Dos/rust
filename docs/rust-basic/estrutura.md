@@ -16,9 +16,8 @@ O conteúdo é dividido em três trilhas:
 
 - **Básico:** fundamentos da linguagem, ownership, erros, coleções, testes e
   uma primeira API.
-- **Intermediário:** tópicos de aprofundamento (em construção).
-- **Avançado:** arquitetura, performance e sistemas distribuídos (em
-  construção).
+- **Intermediário:** tópicos de aprofundamento.
+- **Avançado:** arquitetura, performance e sistemas distribuídos.
 
 Cada módulo da trilha básica segue o mesmo formato:
 
