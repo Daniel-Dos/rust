@@ -272,8 +272,9 @@ final da trilha básica.
 
 A trilha intermediária tem o
 [projeto final opcional](./docs/rust-middle/projeto-final.md), com o mesmo
-domínio de biblioteca em Postgres, autenticação, auditoria, mensageria e
-performance medida. Também não bloqueia o certificado.
+domínio de biblioteca em Postgres, autenticação, auditoria, mensageria, cache
+Redis opcional com resiliência, testes avançados e entrega contínua com
+rollback. Também não bloqueia o certificado.
 
 
 ### Adicionar o certificado a um novo módulo

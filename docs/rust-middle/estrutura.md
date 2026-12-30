@@ -33,8 +33,9 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
   verdade: Postgres, configuração, mensageria, hardening, profiling, cache e
   resiliência.
 - O [projeto final opcional](./projeto-final.md) fecha a trilha com o serviço
-  completo em produção, em Postgres, com segurança, mensageria e performance
-  medida.
+  completo em produção, em Postgres, com segurança, mensageria, cache Redis
+  opcional e resiliência, testes avançados, performance medida e entrega
+  contínua.
 
 Os exemplos do repositório
 [`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo) são

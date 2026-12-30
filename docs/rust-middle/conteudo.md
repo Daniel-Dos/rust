@@ -197,7 +197,9 @@ Ao fim dos 10 módulos, um projeto final opcional coloca tudo em um serviço só
 o mesmo domínio de biblioteca do desafio do básico (autores, livros e
 empréstimos), agora com Postgres 17, autenticação e papéis, auditoria,
 importação CSV, outbox transacional com RabbitMQ e inbox idempotente,
-observabilidade, performance medida e deploy. A solução de referência fica na
+cache Redis opcional com resiliência, testes de propriedade e tempo pausado,
+observabilidade, performance medida, CI com cobertura e entrega contínua com
+rollback. A solução de referência fica na
 pasta `intermediario/` do repositório
 [desafio-final-rust](https://github.com/Daniel-Dos/desafio-final-rust), ao lado
 da solução do básico em `basico/`. Não bloqueia o certificado.

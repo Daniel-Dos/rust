@@ -190,10 +190,13 @@ PDF, com a data de conclusão.
 
 Você concluiu os oito primeiros módulos da trilha intermediária. O
 [Módulo 09: Cache, Redis e resiliência](../rust-module-9/index.md) aplica
-cache-aside, Redis, circuit breaker e fallback ao mesmo `catalogo-api`. Depois
-dele, o [projeto final opcional](../projeto-final.md) coloca o `catalogo-api`
-em produção de verdade, com Postgres, segurança, mensageria e performance
-medida, e não bloqueia o certificado. Consulte também a
+cache-aside, Redis, circuit breaker e fallback ao mesmo `catalogo-api`, e o
+[Módulo 10: Testes avançados e entrega contínua](../rust-module-10/index.md)
+fecha a trilha com `proptest`, tempo pausado, CI com cobertura e entrega por
+digest com rollback. Depois deles, o
+[projeto final opcional](../projeto-final.md) coloca o `catalogo-api` em
+produção de verdade, com Postgres, segurança, mensageria, cache, performance
+medida e entrega contínua, e não bloqueia o certificado. Consulte também a
 [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 

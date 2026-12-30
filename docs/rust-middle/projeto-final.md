@@ -17,8 +17,8 @@ No desafio final da [trilha básica](../rust-basic/objetivo.md) você construiu
 uma API de biblioteca com autores, livros e empréstimos, em um workspace com
 domínio separado, SQLite, observabilidade e Docker. Aqui o domínio é o mesmo,
 mas o alvo muda: o serviço precisa operar em produção, com usuários e papéis,
-auditoria, importação em lote, mensageria confiável, Postgres e desempenho
-medido.
+auditoria, importação em lote, mensageria confiável, Postgres, cache opcional
+com Redis, testes avançados e desempenho medido.
 
 As duas soluções de referência vivem no mesmo repositório
 [Daniel-Dos/desafio-final-rust](https://github.com/Daniel-Dos/desafio-final-rust),
@@ -58,6 +58,9 @@ dele:
 - uma falha de processamento pode ir para a DLQ sem perder o evento
   silenciosamente;
 - a importação de um lote grande não pode bloquear o runtime;
+- quando o cache cai ou fica lento, a API continua respondendo pelo banco;
+- testes precisam ser determinísticos, inclusive para tempo e propriedades;
+- uma tag precisa gerar imagem versionada, com smoke test e rollback possível;
 - timestamps, logs e métricas precisam contar a mesma história.
 
 </div>
@@ -88,9 +91,13 @@ dele:
 | Mensageria | não há | RabbitMQ com publisher confirm, DLQ, retry e inbox idempotente |
 | Importação | não há | `POST /livros/importar` com CSV e relatório |
 | Performance | funcional | benchmark com `criterion`, profiling, `rayon` e release com LTO |
+| Cache | não há | Redis opcional com cache-aside, TTL+jitter, invalidação e fallback |
+| Resiliência | não há | timeout, circuit breaker, bulkhead e degradação para o Postgres |
+| Testes | unitários e integração básicos | `proptest`, tempo pausado, integração com Redis real e isolamento |
+| Entrega | Docker + compose | CI com matriz e cobertura, release no GHCR por tag, smoke test e rollback |
 | Observabilidade | logs, métricas e health | logs JSON correlacionados ao request id, métricas Prometheus, health e auditoria |
 | Segurança de dependências | auditoria básica | `cargo deny check` no CI |
-| Deploy | Docker + compose com SQLite | Docker multi-stage non-root + compose com Postgres e RabbitMQ |
+| Deploy | Docker + compose com SQLite | Docker multi-stage non-root + compose com Postgres, RabbitMQ e Redis |
 
 O domínio não muda de propósito. Você reaproveita as regras de negócio que
 aprendeu no básico, mas precisa colocá-las em um serviço que aguenta falhas,
@@ -119,6 +126,7 @@ disponível?".
 | `dto` | tipos de entrada e saída com `serde`, validação de formato e conversão para o core | `core`, `serde` |
 | `core` | entidades, erros de domínio, macro de validação e invariantes puras | `thiserror`, `chrono` |
 | `messaging` | publisher, consumer, relay do outbox, inbox idempotente, retry e DLQ | `lapin`, `tokio`, `serde`, `repo` |
+| `cache` | cache-aside Redis opcional, DTOs JSON, chaves versionadas, TTL, invalidação, breaker, bulkhead e fallback | `redis`, `serde_json`, `tokio` |
 
 Essa separação permite testar as regras sem subir servidor nem banco, trocar o
 broker por outro atrás de um trait e explicar um `409` olhando um único
@@ -135,6 +143,7 @@ flowchart LR
     Service --> Core["biblioteca-core puro"]
     Service --> Repo["Repo sqlx"]
     Repo --> PG[("Postgres 17")]
+    Service -.->|"cache-aside opcional"| Redis[("Redis 8")]
     Service -->|"mesma transacao"| Outbox[("outbox")]
     Outbox --> Relay["Relay outbox"]
     Relay -->|"publisher confirm"| MQ["RabbitMQ"]
@@ -275,6 +284,8 @@ paginadas devolvem array JSON, sem envelope; `limite` tem padrão 20 e máximo
 | 06: Mensageria | outbox transacional, relay com publisher confirm, RabbitMQ durável, DLQ, retry com backoff, inbox idempotente, `correlation_id`, poison message e shutdown gracioso |
 | 07: Segurança | Argon2id, JWT HS256 com `jsonwebtoken` 12 e `rust_crypto`, extractor `Autenticado`, papéis, `401` e `403`, CORS por allowlist, headers de segurança, role de banco sem DDL, auditoria separada, logs sem PII, `cargo deny check` no CI |
 | 08: Performance | importação CSV processada com `rayon` dentro de `spawn_blocking`, benchmark com `criterion`, perfil de alocações e clones, release com LTO, `codegen-units` e validação pós-otimização |
+| 09: Cache, Redis e resiliência | cache-aside no catálogo com Redis opcional, chaves versionadas, JSON, TTL com jitter, invalidação depois do commit, listagens versionadas, timeout, circuit breaker, bulkhead, fallback para o Postgres, métricas de baixa cardinalidade e testes com Redis real |
+| 10: Testes avançados e entrega contínua | `proptest` no domínio, testes com tempo pausado, integração com Postgres, RabbitMQ e Redis reais e isolamento por prefixo, CI com matriz, `cargo llvm-cov` e `cargo deny`, release por tag no GHCR com digest, OIDC, smoke test e rollback |
 
 ### Configuração e segredos
 
@@ -298,6 +309,66 @@ entregando o valor a quem chamar; não logue o retorno dele.
   dependências configuradas e devolve `503` quando alguma falha.
 - Auditoria em tabela própria, separada de log: ator, ação, recurso, resultado
   e timestamp, consultável por admin.
+
+## Cache opcional e degradação graciosa
+
+O catálogo é lido com mais frequência do que escrito. O cache entra só nas
+leituras, com o Postgres como fonte de verdade:
+
+- `GET /livros/{id}` e `GET /autores/{id}` usam cache-aside com chave
+  versionada, como `biblioteca:v1:livro:{id}`, JSON e TTL base mais jitter;
+- `GET /livros` e `GET /autores` usam a versão do catálogo na chave e TTL
+  curto, para que uma escrita invalide as listagens sem enumerar chaves;
+- criar, atualizar, remover, importar, emprestar e devolver invalidam depois
+  do `COMMIT`, nunca antes;
+- Redis é opcional: sem `REDIS_URL` o serviço usa só o Postgres. Com Redis
+  lento ou fora do ar, timeout curto, circuit breaker, bulkhead e fallback
+  consultam o banco e mantêm a API respondendo;
+- `/health/ready` verifica Postgres e RabbitMQ, não Redis: um cache opcional
+  fora do ar não deve tirar a instância da rotação;
+- usuários, senhas e tokens nunca são cacheados, e logs de falha não expõem
+  URL nem valor.
+
+```mermaid
+flowchart LR
+    GET["GET /livros/:id"] --> ATIVO{"cache ativo?"}
+    ATIVO -->|"sim"| R[("Redis")]
+    ATIVO -->|"nao"| PG[("Postgres")]
+    R -->|"hit"| OK["200 do cache"]
+    R -->|"miss"| PG
+    PG -->|"grava JSON com TTL e jitter"| R
+    PG --> OK
+    R -->|"timeout, breaker aberto ou erro"| PG
+    ESCRITA["escrita ou emprestimo"] -->|"depois do COMMIT"| INV["DEL da chave + INCR da versao"]
+    INV --> R
+```
+
+## Testes confiáveis e entrega contínua
+
+O projeto não termina quando os testes passam uma vez na sua máquina. O que
+separa uma demo de um serviço é conseguir repetir o resultado em CI e reverter
+uma entrega com segurança:
+
+- **Testes determinísticos**: relógio injetado, dados únicos por execução e
+  isolamento. No Postgres, schema ou transação próprios; no Redis, prefixo
+  único por execução e `DEL` seletivo, nunca `FLUSHDB`.
+- **Propriedades**: `proptest` cobre normalização e tamanho de ISBN, limite de
+  nome, título/ano e janela de prazo de empréstimo, com shrinking para
+  contraexemplo mínimo.
+- **Tempo pausado**: `#[tokio::test(start_paused = true)]` com a feature
+  `test-util` testa circuit breaker, timeout e retry sem `sleep` real.
+- **Integração real**: os testes de API e cache rodam contra Postgres,
+  RabbitMQ e Redis reais quando as variáveis de ambiente existem; sem elas,
+  são ignorados para que `cargo test --workspace` continue rápido.
+- **Pipeline**: `fmt --check`, `clippy -D warnings`, testes em matriz de
+  toolchain com serviços em health check, build de release, `cargo deny check`
+  e cobertura com `cargo llvm-cov` publicada como artifact, com cache e
+  permissões mínimas.
+- **Entrega**: tag `intermediario-v*` gera imagem no GHCR com digest,
+  provenance e SBOM. O deploy usa environment protegido, secrets e OIDC,
+  aplica migração compatível, roda smoke test de readiness e aciona rollback
+  para o digest anterior em falha. O que depende do ambiente de destino fica
+  documentado como exemplo/manual.
 
 ## Fluxo de empréstimo com outbox e inbox
 
@@ -356,16 +427,22 @@ DLQ em vez de bloquear a fila principal.
   como rodar localmente e com Docker, endpoints, exemplos de `curl`, exemplos
   de login e limitações conhecidas.
 - **ADRs** em `docs/adr/` registrando as decisões principais: banco, camadas,
-  transação do empréstimo, outbox e inbox, autenticação e deploy.
+  transação do empréstimo, outbox e inbox, autenticação, cache e resiliência,
+  e deploy.
 - **Documentação** em `docs/`: visão de arquitetura, requisitos, relatório de
-  performance com baseline e resultado final, e rubrica de autoavaliação.
+  performance com baseline e resultado final, entrega contínua com o que é
+  real e o que é exemplo/manual, e rubrica de autoavaliação.
 - **Tag** `intermediario-v1.0` ou equivalente apontando para um commit com CI
   verde. Se usar outro nome, registre no README.
 - **CI verde** rodando `cargo fmt --all -- --check`, `cargo clippy
-  --all-targets -- -D warnings`, `cargo test --workspace` e `cargo deny check`.
+  --all-targets -- -D warnings`, `cargo test --workspace`, `cargo deny check`
+  e, quando viável, cobertura com `cargo llvm-cov`.
+- **Release** por tag gerando imagem no GHCR ou registro equivalente, com
+  referência por digest; deploy em ambiente protegido com smoke test e roteiro
+  de rollback documentado.
 - **Docker** multi-stage, imagem final sem toolchain, usuário non-root,
-  `HEALTHCHECK` e `compose.yaml` com Postgres 17, RabbitMQ, volumes e health
-  checks.
+  `HEALTHCHECK` e `compose.yaml` com Postgres 17, RabbitMQ, Redis, volumes e
+  health checks.
 
 ## Milestones
 
@@ -470,7 +547,7 @@ tratamento.
 importação devolve o relatório correto para lotes mistos, o resultado funcional
 é idêntico depois da otimização e o release foi validado com medição.
 
-### 5. Produção, observabilidade, Docker, CI e documentação
+### 5. Produção, observabilidade, Docker e documentação
 
 - [ ] configurar `tracing` com logs JSON, span por requisição e `x-request-id`
       propagado ou gerado;
@@ -481,16 +558,55 @@ importação devolve o relatório correto para lotes mistos, o resultado funcion
       non-root e `HEALTHCHECK`;
 - [ ] escrever `compose.yaml` com Postgres 17, RabbitMQ, volumes e health
       checks;
-- [ ] criar o workflow de CI com `fmt`, `clippy`, `test`, `cargo deny check` e
-      build de release quando fizer sentido;
 - [ ] escrever o README, os ADRs e os documentos de arquitetura, requisitos e
       performance com números do benchmark;
+- [ ] documentar variáveis, limitações conhecidas e o que depende do ambiente.
+
+**Pronto quando:** `docker compose up` deixa Postgres, RabbitMQ e API
+healthy, o container não roda como root, os documentos permitem rodar e
+entender o projeto sem perguntar nada a quem escreveu.
+
+### 6. Cache, Redis e resiliência
+
+- [ ] adicionar Redis ao compose com healthcheck e `REDIS_URL` opcional na
+      configuração;
+- [ ] implementar cache-aside em `GET /livros/{id}` e `GET /autores/{id}` com
+      chave versionada, JSON e TTL base com jitter;
+- [ ] versionar listagens e invalidar detalhe e listas depois do `COMMIT` em
+      criar, atualizar, remover, importar, emprestar e devolver;
+- [ ] aplicar timeout curto, circuit breaker, bulkhead e fallback para o
+      Postgres em toda operação de cache;
+- [ ] manter `/health/ready` sem Redis e registrar métricas de hits, misses,
+      erros, fallbacks e estado do breaker sem vazar segredo;
+- [ ] testar com Redis real e prefixo isolado, incluindo hit, miss,
+      invalidação e fallback com Redis indisponível;
+- [ ] registrar a decisão em um ADR de cache e resiliência.
+
+**Pronto quando:** o serviço opera com e sem Redis, desligar o Redis não gera
+`500` nem derruba o readiness, e as escritas nunca deixam leitura invalidada
+por cache antigo.
+
+### 7. Testes avançados, CI e entrega contínua
+
+- [ ] adicionar `proptest` ao domínio para ISBN, validação e prazos;
+- [ ] testar tempo simulado com `#[tokio::test(start_paused = true)]` e a
+      feature `test-util` em circuit breaker, TTL ou timeouts;
+- [ ] estruturar CI com jobs de `fmt`, `clippy`, testes em matriz e serviços
+      reais de Postgres, RabbitMQ e Redis, com cache e permissões mínimas;
+- [ ] rodar `cargo deny check` e publicar cobertura com `cargo llvm-cov` como
+      artifact quando viável;
+- [ ] criar workflow de release por tag que gere imagem no GHCR com digest,
+      provenance e SBOM;
+- [ ] configurar deploy de exemplo com environment, secrets e OIDC, smoke
+      test de `/health/live` e `/health/ready` e rollback para o digest
+      anterior;
+- [ ] documentar o pipeline real, o que é exemplo/manual e o roteiro de
+      rollback;
 - [ ] criar a tag `intermediario-v1.0` em um commit com CI verde.
 
-**Pronto quando:** `docker compose up` deixa Postgres, RabbitMQ e API healthy,
-o container não roda como root, o CI está verde, os documentos permitem rodar e
-entender o projeto sem perguntar nada a quem escreveu e a tag aponta para o
-commit validado.
+**Pronto quando:** `cargo test --workspace` passa sem serviços, os testes de
+integração passam contra os serviços reais, a tag publica a imagem e o
+rollback está documentado e testado no pipeline.
 
 ## Critérios de aceite
 
@@ -528,13 +644,23 @@ commit validado.
 - [ ] `/health/live` não depende de banco nem broker, e `/health/ready`
       devolve `503` quando dependência crítica cai;
 - [ ] imagem Docker roda como usuário sem privilégios e passa no healthcheck;
-- [ ] README, ADRs e documentos de arquitetura, requisitos e performance estão
-      no repositório;
+- [ ] cache é opcional: sem Redis ou com Redis fora do ar a API responde pelo
+      Postgres, sem `500` e sem derrubar o readiness;
+- [ ] escritas invalidam o cache somente depois do `COMMIT`, incluindo
+      empréstimo e devolução;
+- [ ] métricas de cache e breaker têm baixa cardinalidade e logs não expõem
+      URL nem valor;
+- [ ] `proptest` e um teste com tempo pausado passam sem relógio real;
+- [ ] CI roda matrix com serviços reais, `cargo deny check` e cobertura
+      publicada, e o release por tag publica a imagem com digest;
+- [ ] smoke test e rollback estão documentados e ligados ao deploy de exemplo;
+- [ ] README, ADRs e documentos de arquitetura, requisitos, performance e
+      entrega estão no repositório;
 - [ ] a tag `intermediario-v1.0` aponta para um commit com CI verde.
 
 ## Rubrica de autoavaliação
 
-Dê 0, 1 ou 2 em cada critério, multiplique pelo peso e some. O máximo é 32.
+Dê 0, 1 ou 2 em cada critério, multiplique pelo peso e some. O máximo é 40.
 Seja honesto: a rubrica serve para decidir o que revisar, não para ganhar
 ponto.
 
@@ -546,16 +672,17 @@ ponto.
 | Banco e consistência | 2 | sem constraints ou transação | constraints parciais | FK, índice parcial, transações e role sem DDL garantem as regras |
 | Mensageria e idempotência | 2 | sem outbox ou evento fora da transação | publica, mas pode perder ou duplicar | outbox transacional, confirm, DLQ, retry e inbox idempotente |
 | Performance | 1 | sem medição ou otimização sem baseline | benchmark existe, mas não foi comparado | baseline, profiling, `rayon` e release validados com resultado igual |
-| Testes | 2 | sem testes ou só caminho feliz | cobre os principais casos | cobre erros, concorrência, idempotência, importação e autorização |
-| Observabilidade e deploy | 1 | sem logs estruturados ou container | logs ou container, não ambos | traces, métricas, health, Docker non-root, compose e CI |
+| Cache e resiliência | 2 | sem cache ou cache obrigatório que derruba a API | cache existe, mas falha em invalidação ou fallback | cache opcional com TTL, invalidação pós-commit, breaker, bulkhead e fallback |
+| Testes avançados | 2 | só exemplos fixos e relógio real | tem propriedades ou tempo pausado, não ambos | `proptest`, tempo pausado, integração real isolada e determinística |
+| Observabilidade e deploy | 1 | sem logs estruturados ou container | logs ou container, não ambos | traces, métricas, health, Docker non-root, compose, CI e release com rollback |
 | Documentação | 1 | README mínimo | como rodar | decisões, ADRs, endpoints, exemplos, performance e limitações |
 
 **Como ler a nota:**
 
-- **0 a 15:** volte aos milestones 1 e 2. O problema é base, não polimento.
-- **16 a 23:** projeto adequado. Revise os critérios com nota 0 e 1.
-- **24 a 29:** bom domínio do conteúdo. Consolide mensageria e performance.
-- **30 a 32:** pronto para usar como portfólio e para ajudar outras pessoas.
+- **0 a 19:** volte aos milestones 1 e 2. O problema é base, não polimento.
+- **20 a 29:** projeto adequado. Revise os critérios com nota 0 e 1.
+- **30 a 36:** bom domínio do conteúdo. Consolide mensageria, cache e testes.
+- **37 a 40:** pronto para usar como portfólio e para ajudar outras pessoas.
 
 ## Como entregar
 
@@ -566,8 +693,9 @@ ponto.
    como rodar, endpoints com exemplos de `curl` e limitações conhecidas.
 3. Registre as decisões principais em `docs/adr/` e os documentos de
    arquitetura, requisitos e performance em `docs/`.
-4. Garanta que o CI está verde e marque a entrega com a tag
-   `intermediario-v1.0` ou equivalente documentado.
+4. Garanta que o CI está verde, configure o release por tag (GHCR ou
+   equivalente) e marque a entrega com a tag `intermediario-v1.0` ou nome
+   documentado no README.
 5. Opcional: publique o link na
    [Discussion do repositório do curso](https://github.com/Daniel-Dos/rust/discussions)
    ou abra uma [issue](https://github.com/Daniel-Dos/rust/issues) com o título
@@ -591,6 +719,7 @@ arquitetura pronta antes de modelar tira justamente a parte que ensina.
   - [arquitetura](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/intermediario/docs/arquitetura.md)
   - [requisitos](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/intermediario/docs/requisitos.md)
   - [performance](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/intermediario/docs/performance.md)
+  - [entrega contínua](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/intermediario/docs/entrega.md)
   - [rubrica](https://github.com/Daniel-Dos/desafio-final-rust/blob/main/intermediario/docs/rubrica.md)
   - [decisões (ADRs)](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/intermediario/docs/adr)
 - A solução do desafio básico fica na pasta
@@ -604,9 +733,12 @@ camadas e composition root, Postgres 17 com `sqlx` e migrations, índice único
 parcial para empréstimo ativo, login com Argon2id e JWT HS256, papéis e
 auditoria, importação CSV com relatório, outbox transacional, relay com
 publisher confirm, RabbitMQ com DLQ, consumidor com inbox idempotente e
-retry, benchmark com `criterion`, release com LTO, logs JSON, métricas
-Prometheus, health checks, Docker non-root, compose e CI com `cargo deny`.
-Use como comparação depois de implementar, não como ponto de partida.
+retry, benchmark com `criterion`, release com LTO, cache Redis opcional com
+circuit breaker e fallback, testes de propriedade e tempo pausado, CI com
+matriz, `cargo llvm-cov` e `cargo deny`, logs JSON, métricas Prometheus,
+health checks, Docker non-root, compose com Postgres/RabbitMQ/Redis, release
+por tag no GHCR e roteiro de smoke test e rollback. Use como comparação depois
+de implementar, não como ponto de partida.
 
 </details>
 
@@ -665,6 +797,27 @@ atrás de um trait de publisher e documente a decisão como extra.
 </details>
 
 <details>
+<summary>Redis é obrigatório?</summary>
+
+Não. O cache é uma dependência opcional: com `REDIS_URL` configurada, as
+leituras usam cache-aside; sem ela, ou com Redis fora do ar, a API consulta o
+Postgres e continua respondendo. O milestone 6 pede que você implemente e
+teste esse caminho de degradação, porque é parte do que o módulo 09 ensina.
+
+</details>
+
+<details>
+<summary>Preciso mesmo configurar deploy real no meu repositório?</summary>
+
+Não. O que é avaliado é o pipeline e o roteiro: build de imagem por tag,
+publicação em registro com digest, separação entre pipeline real e exemplo,
+smoke test de readiness e rollback documentado. O deploy em um ambiente
+específico depende de infraestrutura que você pode não ter; por isso o
+exemplo pode ficar desligado até existir um environment com secrets.
+
+</details>
+
+<details>
 <summary>Posso usar outro framework no lugar do axum?</summary>
 
 Pode, mas o projeto foi desenhado para `axum` 0.8, que é o que o curso ensina.
@@ -686,8 +839,9 @@ opcional de qualquer forma.
 <details>
 <summary>Quanto tempo leva?</summary>
 
-Entre 60 e 90 horas para quem já terminou os dez módulos intermediários,
-distribuídas em três a seis semanas. Os milestones 1 a 3 concentram a maior
-parte do aprendizado; o 4 é performance e o 5 é operação.
+Entre 80 e 120 horas para quem já terminou os dez módulos intermediários,
+distribuídas em quatro a oito semanas. Os milestones 1 a 3 concentram a maior
+parte do aprendizado; os milestones 4 a 7 cobrem performance, operação, cache
+e entrega contínua.
 
 </details>
