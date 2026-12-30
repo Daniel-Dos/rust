@@ -9,7 +9,7 @@ import LessonFigure from '@site/src/components/LessonFigure';
 <div className="row">
 <div className="col">
 
-# Performance e profiling no `catalogo-api`
+# Performance e profiling
 
 O `catalogo-api` já tem domínio separado, Postgres, importação assíncrona,
 mensageria e uma fronteira segura. Agora a pergunta muda: para onde vai o tempo
@@ -168,8 +168,11 @@ entram pela primeira vez aqui.
 
 ## O que vem depois
 
-O [projeto final opcional](../projeto-final.md) integra tudo em um serviço de
-biblioteca em Postgres, com autenticação, auditoria, importação, mensageria e
-performance medida. Ele não bloqueia o certificado. Consulte também a
+O Módulo 09: Cache, Redis e resiliência está disponível (veja o
+[índice do módulo](../rust-module-9/index.md)) e aplica cache-aside, Redis,
+circuit breaker e fallback ao mesmo `catalogo-api`. Depois dele vem o
+[projeto final opcional](../projeto-final.md), que integra tudo em um serviço
+de biblioteca em Postgres, com autenticação, auditoria, importação, mensageria
+e performance medida. Ele não bloqueia o certificado. Consulte também a
 [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).

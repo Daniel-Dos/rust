@@ -9,7 +9,7 @@ import LessonFigure from '@site/src/components/LessonFigure';
 <div className="row">
 <div className="col">
 
-# Segurança no `catalogo-api`
+# Segurança
 
 O `catalogo-api` já tem domínio separado, configuração tipada, Postgres e
 importação assíncrona. Falta fechar a fronteira: validar toda entrada, tratar

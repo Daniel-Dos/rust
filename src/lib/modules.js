@@ -900,6 +900,53 @@ export const MODULES = {
       },
     ],
   },
+  'rust-middle-module-9': {
+    name: 'Módulo 09: Cache, Redis e resiliência',
+    path: 'rust-middle/rust-module-9',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'Fundamentos de cache: cache-aside, TTL, invalidação, cache negativo e stampede',
+      'Redis com `redis`: conexão, comandos, `SET NX PX`, pipeline e scripts Lua',
+      'Cache distribuído no catálogo: chaves versionadas, JSON, jitter e invalidação na escrita',
+      'Resiliência: timeout, circuit breaker, bulkhead, fallback e health checks',
+      'Observabilidade e testes com Redis real, isolamento de chaves e operação de memória',
+    ],
+    lab: 'Cache do catálogo em quatro etapas: memória com TTL, Redis com invalidação, circuit breaker com fallback e métricas com testes isolados.',
+    lessons: [
+      {
+        id: '1-cache-fundamentos',
+        slug: 'cache-fundamentos',
+        title: 'Fundamentos de cache',
+      },
+      {
+        id: '2-redis-comandos',
+        slug: 'redis-comandos',
+        title: 'Redis na prática',
+      },
+      {
+        id: '3-cache-distribuido',
+        slug: 'cache-distribuido',
+        title: 'Cache distribuído no catálogo',
+      },
+      {
+        id: '4-resiliencia-falhas',
+        slug: 'resiliencia-falhas',
+        title: 'Resiliência e degradação',
+      },
+      {
+        id: '5-observabilidade-testes',
+        slug: 'observabilidade-testes',
+        title: 'Observabilidade e testes',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
   'rust-advanced-module-1': {
     name: 'Módulo 01: Arquitetura de sistemas e APIs em Rust',
     path: 'rust-advanced/rust-module-1',
@@ -1064,7 +1111,7 @@ export const COURSES = {
   'rust-middle': {
     name: 'Curso Intermediário de Rust',
     path: 'rust-middle',
-    workloadHours: 32,
+    workloadHours: 36,
     modules: [
       'rust-middle-module-1',
       'rust-middle-module-2',
@@ -1074,6 +1121,7 @@ export const COURSES = {
       'rust-middle-module-6',
       'rust-middle-module-7',
       'rust-middle-module-8',
+      'rust-middle-module-9',
     ],
   },
   'rust-advanced': {

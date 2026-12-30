@@ -7,7 +7,7 @@ sidebar_label: Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
-módulo a módulo. Os Módulos 01 a 08 e o projeto final opcional estão
+módulo a módulo. Os Módulos 01 a 09 e o projeto final opcional estão
 publicados.
 
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
@@ -152,9 +152,27 @@ contagem iguais.
 
 ---
 
+## [Módulo 09: Cache, Redis e resiliência](./rust-module-9/index.md)
+
+- Fundamentos de cache: cache-aside, TTL, invalidação, cache negativo e
+  stampede
+- Redis com `redis`: conexão, comandos, `SET NX PX`, pipeline e scripts Lua
+- Cache distribuído no catálogo: chaves versionadas, JSON, jitter e
+  invalidação na escrita
+- Resiliência: timeout, circuit breaker, bulkhead, fallback e health checks
+- Observabilidade e testes com Redis real, isolamento de chaves e operação de
+  memória
+
+### 📌 Laboratório
+
+Cache do catálogo em quatro etapas cumulativas: memória com TTL, Redis com
+invalidação, circuit breaker com fallback e métricas com testes isolados.
+
+---
+
 ## [Projeto final (opcional)](./projeto-final.md)
 
-Ao fim dos 8 módulos, um projeto final opcional coloca tudo em um serviço só:
+Ao fim dos 9 módulos, um projeto final opcional coloca tudo em um serviço só:
 o mesmo domínio de biblioteca do desafio do básico (autores, livros e
 empréstimos), agora com Postgres 17, autenticação e papéis, auditoria,
 importação CSV, outbox transacional com RabbitMQ e inbox idempotente,

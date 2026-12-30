@@ -1,5 +1,5 @@
 ---
-sidebar_position: 12
+sidebar_position: 13
 sidebar_label: Certificado do curso
 pagination_next: rust-advanced/rust-module-1/index
 ---
@@ -11,11 +11,11 @@ import CourseCertificate from '@site/src/components/CourseCertificate';
 Os certificados por módulo continuam disponíveis nas páginas de conclusão de
 cada módulo. Este é o certificado final do **Curso Intermediário de Rust**.
 
-Ele é liberado quando todos os 8 módulos estiverem **publicados e concluídos**.
+Ele é liberado quando todos os 9 módulos estiverem **publicados e concluídos**.
 Enquanto os módulos seguintes não forem publicados, a página mostra quantos já
 estão disponíveis e o certificado fica bloqueado, sem pressa: conclua na
 ordem, no seu ritmo. O PDF inclui uma capa com o seu nome, a carga horária
-estimada de 32 horas e a data de conclusão, seguida da ementa e do laboratório
+estimada de 36 horas e a data de conclusão, seguida da ementa e do laboratório
 de cada módulo, com a carga horária por módulo. No fim, uma página explica a
 natureza de curso livre, a emissão local e as limitações do certificado.
 
@@ -37,7 +37,7 @@ complementares, progressão funcional ou outros fins depende da instituição ou
 - Conclua todas as aulas obrigatórias de cada módulo usando o botão **“Marcar
   aula como concluída”**.
 - O progresso fica salvo apenas neste navegador.
-- O certificado final só é liberado quando os 8 módulos estiverem publicados e
+- O certificado final só é liberado quando os 9 módulos estiverem publicados e
   concluídos.
 - O PDF é gerado no navegador, com o mesmo visual dos certificados de módulo.
 - A emissão é local: o Let's Rust não recebe o seu nome nem mantém registro

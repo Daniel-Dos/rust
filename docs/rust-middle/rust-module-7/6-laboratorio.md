@@ -9,7 +9,7 @@ import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonFigure from '@site/src/components/LessonFigure';
 import LessonComplete from '@site/src/components/LessonComplete';
 
-# Laboratório: hardening do `catalogo-api` em quatro etapas
+# Laboratório: hardening em quatro etapas
 
 <div className="row">
 <div className="col">

@@ -8,7 +8,7 @@ sidebar_label: Estrutura da trilha
 A trilha intermediária aprofunda os temas que a
 [trilha básica](../rust-basic/estrutura.md) só apresentou: concorrência com
 threads, `async` avançado, macros, persistência, arquitetura, mensageria,
-segurança e performance. São **8 módulos** publicados, mais um
+segurança, performance, cache e resiliência. São **9 módulos** publicados, mais um
 [projeto final opcional](./projeto-final.md) ao fim, com página publicada e,
 como no básico, não bloqueia certificado nenhum.
 
@@ -30,7 +30,8 @@ que você construiu no Módulo 10 do básico (workspace `catalogo`, `axum` +
   rota ou banco neste módulo. É um binário utilitário separado que só
   reaproveita os dados do catálogo (SKU, quantidade, preço).
 - Da persistência avançada em diante, cada módulo mexe no `catalogo-api` de
-  verdade: Postgres, configuração, mensageria, hardening e profiling.
+  verdade: Postgres, configuração, mensageria, hardening, profiling, cache e
+  resiliência.
 - O [projeto final opcional](./projeto-final.md) fecha a trilha com o serviço
   completo em produção, em Postgres, com segurança, mensageria e performance
   medida.
@@ -77,6 +78,10 @@ integrada de referência fica em
    [índice do módulo](./rust-module-8/index.md)): medição com `criterion`,
    profiling de CPU e heap, alocações e bloqueios em `async`, paralelismo com
    `rayon` e perfil de release com LTO.
+9. **Módulo 09: Cache, Redis e resiliência**, disponível (veja o
+   [índice do módulo](./rust-module-9/index.md)): cache-aside com TTL e
+   invalidação, Redis com `redis`, chaves versionadas, pipeline e Lua, circuit
+   breaker, bulkhead, fallback e testes com Redis real.
 
 A [ementa completa](./conteudo.md) lista o conteúdo e o laboratório de cada
 módulo. Siga os módulos na ordem: o projeto condutor assume o estado deixado
@@ -87,7 +92,7 @@ pelo módulo anterior.
 1. Leia a [conteúdo programático](./conteudo.md).
 2. Faça o laboratório de cada módulo, ele é opcional e não bloqueia o
    certificado, mas é onde o `catalogo-api` evolui de verdade.
-3. Ao concluir os 8 módulos, faça o
+3. Ao concluir os 9 módulos, faça o
    [projeto final opcional](./projeto-final.md) se quiser integrar tudo em um
    serviço completo e gere o
    [certificado do curso intermediário](./certificado.md). O projeto não

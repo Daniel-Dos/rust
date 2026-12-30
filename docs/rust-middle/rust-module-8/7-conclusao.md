@@ -188,11 +188,13 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-Você concluiu os oito módulos da trilha intermediária. O
-[projeto final opcional](../projeto-final.md) coloca o `catalogo-api` em
-produção de verdade, com Postgres, segurança, mensageria e performance medida,
-e não bloqueia o certificado. Consulte também a [ementa](../conteudo.md), a
-[estrutura da trilha](../estrutura.md) e o
+Você concluiu os oito primeiros módulos da trilha intermediária. O
+[Módulo 09: Cache, Redis e resiliência](../rust-module-9/index.md) aplica
+cache-aside, Redis, circuit breaker e fallback ao mesmo `catalogo-api`. Depois
+dele, o [projeto final opcional](../projeto-final.md) coloca o `catalogo-api`
+em produção de verdade, com Postgres, segurança, mensageria e performance
+medida, e não bloqueia o certificado. Consulte também a
+[ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e o
 [certificado do curso intermediário](../certificado.md).
 
 Até a próxima!
