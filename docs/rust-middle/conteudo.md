@@ -7,7 +7,7 @@ sidebar_label: Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a
 10). O projeto condutor é o `catalogo-api` do Módulo 10 do básico, evoluindo
-módulo a módulo. Os Módulos 01 a 09 e o projeto final opcional estão
+módulo a módulo. Os Módulos 01 a 10 e o projeto final opcional estão
 publicados.
 
 ## [Módulo 01: Threads e sincronização](./rust-module-1/index.md)
@@ -170,9 +170,30 @@ invalidação, circuit breaker com fallback e métricas com testes isolados.
 
 ---
 
+## [Módulo 10: Testes avançados e entrega contínua](./rust-module-10/index.md)
+
+- Estratégia de testes, isolamento de dados, determinismo, relógio injetado e
+  fakes
+- Integração com Postgres e Redis reais: feature gate, schema e prefixo
+  isolados, limpeza e `AssertSqlSafe`
+- Property-based tests com `proptest`, contrato de `serde` e tempo pausado no
+  Tokio (`start_paused`, `test-util`)
+- Qualidade em CI: `fmt`, `clippy`, matriz, cache, `cargo llvm-cov`, `cargo
+  deny` e serviços com health check
+- Entrega contínua: imagem por digest, environments, secrets e OIDC, smoke
+  test, rollback e `sqlx migrate` operacional
+
+### 📌 Laboratório
+
+Testes confiáveis em quatro etapas cumulativas: determinismo com relógio
+injetado e fake, propriedades com roundtrip JSON, tempo pausado com retry e
+timeout, e integração isolada em Postgres e Redis.
+
+---
+
 ## [Projeto final (opcional)](./projeto-final.md)
 
-Ao fim dos 9 módulos, um projeto final opcional coloca tudo em um serviço só:
+Ao fim dos 10 módulos, um projeto final opcional coloca tudo em um serviço só:
 o mesmo domínio de biblioteca do desafio do básico (autores, livros e
 empréstimos), agora com Postgres 17, autenticação e papéis, auditoria,
 importação CSV, outbox transacional com RabbitMQ e inbox idempotente,

@@ -102,7 +102,7 @@ export default function Certificados(): ReactNode {
               Cada módulo tem 4 horas estimadas de estudo, considerando a
               leitura das aulas, os exemplos, os exercícios e o laboratório. O
               Curso Básico de Rust soma 40 horas e o Curso Intermediário de
-              Rust soma 36 horas.
+              Rust soma 40 horas.
             </p>
             <p>
               É uma estimativa de dedicação, não uma carga horária regulada. O

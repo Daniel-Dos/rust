@@ -168,9 +168,12 @@ entram pela primeira vez aqui.
 
 ## O que vem depois
 
-O Módulo 09: Cache, Redis e resiliência está disponível (veja o
-[índice do módulo](../rust-module-9/index.md)) e aplica cache-aside, Redis,
-circuit breaker e fallback ao mesmo `catalogo-api`. Depois dele vem o
+O Módulo 09: Cache, Redis e resiliência e o Módulo 10: Testes avançados e
+entrega contínua estão disponíveis (veja o
+[índice do Módulo 09](../rust-module-9/index.md) e o
+[índice do Módulo 10](../rust-module-10/index.md)). Eles aplicam cache-aside,
+Redis, circuit breaker e fallback ao mesmo `catalogo-api` e fecham a trilha com
+testes confiáveis, qualidade em CI e entrega contínua. Depois deles vem o
 [projeto final opcional](../projeto-final.md), que integra tudo em um serviço
 de biblioteca em Postgres, com autenticação, auditoria, importação, mensageria
 e performance medida. Ele não bloqueia o certificado. Consulte também a

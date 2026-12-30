@@ -157,8 +157,9 @@ medição do Módulo 08. `redis` entra pela primeira vez aqui.
 
 ## O que vem depois
 
-O Módulo 10: Testes avançados e entrega contínua fecha a trilha intermediária
-e usa o cache e a resiliência deste módulo nos testes de integração e na
+O Módulo 10: Testes avançados e entrega contínua está disponível (veja o
+[índice do módulo](../rust-module-10/index.md)) e fecha a trilha intermediária,
+usando o cache e a resiliência deste módulo nos testes de integração e na
 entrega. Depois dele vem o [projeto final opcional](../projeto-final.md), que
 integra tudo em um serviço em produção e não bloqueia o certificado. Consulte
 também a [ementa](../conteudo.md), a [estrutura da trilha](../estrutura.md) e

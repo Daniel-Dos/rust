@@ -8,7 +8,7 @@ sidebar_label: Estrutura da trilha
 A trilha intermediária aprofunda os temas que a
 [trilha básica](../rust-basic/estrutura.md) só apresentou: concorrência com
 threads, `async` avançado, macros, persistência, arquitetura, mensageria,
-segurança, performance, cache e resiliência. São **9 módulos** publicados, mais um
+segurança, performance, cache, resiliência, testes e entrega contínua. São **10 módulos** publicados, mais um
 [projeto final opcional](./projeto-final.md) ao fim, com página publicada e,
 como no básico, não bloqueia certificado nenhum.
 
@@ -82,6 +82,11 @@ integrada de referência fica em
    [índice do módulo](./rust-module-9/index.md)): cache-aside com TTL e
    invalidação, Redis com `redis`, chaves versionadas, pipeline e Lua, circuit
    breaker, bulkhead, fallback e testes com Redis real.
+10. **Módulo 10: Testes avançados e entrega contínua**, disponível (veja o
+    [índice do módulo](./rust-module-10/index.md)): estratégia e isolamento de
+    testes, integração real com Postgres e Redis, `proptest`, tempo pausado,
+    qualidade e cobertura em CI, entrega por digest, OIDC, smoke test,
+    rollback e migração operacional.
 
 A [ementa completa](./conteudo.md) lista o conteúdo e o laboratório de cada
 módulo. Siga os módulos na ordem: o projeto condutor assume o estado deixado
@@ -92,7 +97,7 @@ pelo módulo anterior.
 1. Leia a [conteúdo programático](./conteudo.md).
 2. Faça o laboratório de cada módulo, ele é opcional e não bloqueia o
    certificado, mas é onde o `catalogo-api` evolui de verdade.
-3. Ao concluir os 9 módulos, faça o
+3. Ao concluir os 10 módulos, faça o
    [projeto final opcional](./projeto-final.md) se quiser integrar tudo em um
    serviço completo e gere o
    [certificado do curso intermediário](./certificado.md). O projeto não

@@ -947,6 +947,53 @@ export const MODULES = {
       },
     ],
   },
+  'rust-middle-module-10': {
+    name: 'Módulo 10: Testes avançados e entrega contínua',
+    path: 'rust-middle/rust-module-10',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'Estratégia de testes, isolamento, determinismo, relógio injetado e fakes',
+      'Integração com Postgres e Redis reais, feature gate, schema e prefixo isolados e limpeza',
+      'Property-based tests com `proptest`, contrato de `serde` e tempo pausado no Tokio',
+      'Qualidade em CI: `fmt`, `clippy`, matriz, cache, `cargo llvm-cov` e `cargo deny`',
+      'Entrega contínua: imagem por digest, environments e OIDC, smoke test, rollback e `sqlx migrate` operacional',
+    ],
+    lab: 'Testes confiáveis em quatro etapas: determinismo com relógio injetado, propriedades e contrato, tempo pausado com retry e integração isolada em Postgres e Redis.',
+    lessons: [
+      {
+        id: '1-estrategia-testes',
+        slug: 'estrategia-testes',
+        title: 'Estratégia, isolamento e determinismo',
+      },
+      {
+        id: '2-integracao-infra',
+        slug: 'integracao-infra',
+        title: 'Testes de integração com infraestrutura real',
+      },
+      {
+        id: '3-propriedades-tempo',
+        slug: 'propriedades-tempo',
+        title: 'Propriedades, contratos e tempo pausado',
+      },
+      {
+        id: '4-qualidade-ci',
+        slug: 'qualidade-ci',
+        title: 'Qualidade e cobertura em CI',
+      },
+      {
+        id: '5-entrega-operacao',
+        slug: 'entrega-operacao',
+        title: 'Entrega contínua e operação',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
   'rust-advanced-module-1': {
     name: 'Módulo 01: Arquitetura de sistemas e APIs em Rust',
     path: 'rust-advanced/rust-module-1',
@@ -1111,7 +1158,7 @@ export const COURSES = {
   'rust-middle': {
     name: 'Curso Intermediário de Rust',
     path: 'rust-middle',
-    workloadHours: 36,
+    workloadHours: 40,
     modules: [
       'rust-middle-module-1',
       'rust-middle-module-2',
@@ -1122,6 +1169,7 @@ export const COURSES = {
       'rust-middle-module-7',
       'rust-middle-module-8',
       'rust-middle-module-9',
+      'rust-middle-module-10',
     ],
   },
   'rust-advanced': {

@@ -180,7 +180,8 @@ PDF, com a data de conclusão.
 
 ## O que vem depois
 
-O Módulo 10: Testes avançados e entrega contínua fecha a trilha intermediária,
+O Módulo 10: Testes avançados e entrega contínua está disponível (veja o
+[índice do módulo](../rust-module-10/index.md)) e fecha a trilha intermediária,
 usando o cache e a resiliência deste módulo nos testes de integração e na
 entrega. O [projeto final opcional](../projeto-final.md) integra tudo em um
 serviço em produção, com Postgres, segurança, mensageria, cache e performance

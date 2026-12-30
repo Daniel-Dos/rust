@@ -28,11 +28,11 @@ const tracks: Track[] = [
   },
   {
     name: 'Intermediária',
-    modules: '9 módulos',
+    modules: '10 módulos',
     status: 'Completa',
     statusTone: 'complete',
     description:
-      'Threads e sincronização, async e Tokio avançados, macros, Postgres com sqlx, arquitetura e serde, mensageria com RabbitMQ e SQS, segurança, performance e profiling, cache com Redis e resiliência.',
+      'Threads e sincronização, async e Tokio avançados, macros, Postgres com sqlx, arquitetura e serde, mensageria com RabbitMQ e SQS, segurança, performance e profiling, cache com Redis e resiliência, testes e entrega contínua.',
     project: 'evolução do catalogo-api',
     to: '/docs/rust-middle/estrutura',
   },

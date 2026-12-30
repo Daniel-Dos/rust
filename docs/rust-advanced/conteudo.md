@@ -6,7 +6,7 @@ sidebar_label: Conteúdo programático
 # Conteúdo programático
 
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a 10) e
-a **trilha intermediária completa** (Módulos 01 a 09). O projeto condutor é o
+a **trilha intermediária completa** (Módulos 01 a 10). O projeto condutor é o
 **`armazem`**, um serviço de chave-valor com motor de armazenamento próprio,
 construído incrementalmente ao longo de 10 módulos. Os Módulos 01, 02 e 03
 estão publicados; os demais entram em ondas de dois.

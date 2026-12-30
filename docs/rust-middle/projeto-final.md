@@ -1,5 +1,5 @@
 ---
-sidebar_position: 12
+sidebar_position: 13
 sidebar_label: Projeto final
 ---
 
@@ -9,7 +9,7 @@ import LessonFigure from '@site/src/components/LessonFigure';
 
 :::info[Opcional]
 Este projeto não é exigido para o certificado do curso e não entra na contagem
-de aulas. Faça quando terminar os nove módulos, ou antes, se quiser praticar a
+de aulas. Faça quando terminar os dez módulos, ou antes, se quiser praticar a
 integração completa.
 :::
 
@@ -630,16 +630,16 @@ comportamento dos milestones anteriores.
 
 ## Como continuar
 
-Com o projeto concluído, você cobriu os nove módulos intermediários em um
+Com o projeto concluído, você cobriu os dez módulos intermediários em um
 serviço que junta concorrência, persistência, arquitetura, mensageria,
-segurança e performance. O próximo passo é o
+segurança, performance, testes e entrega contínua. O próximo passo é o
 [certificado do curso intermediário](./certificado.md), que não depende deste
 projeto.
 
 Se quiser revisar o percurso, consulte a
 [estrutura da trilha](./estrutura.md), a [ementa](./conteudo.md) e os módulos
-[07](./rust-module-7/index.md), [08](./rust-module-8/index.md) e
-[09](./rust-module-9/index.md). O projeto final
+[07](./rust-module-7/index.md), [08](./rust-module-8/index.md),
+[09](./rust-module-9/index.md) e [10](./rust-module-10/index.md). O projeto final
 opcional do básico continua disponível em
 [desafio final da trilha básica](../rust-basic/objetivo.md) para comparar as
 duas versões do mesmo domínio.
@@ -686,7 +686,7 @@ opcional de qualquer forma.
 <details>
 <summary>Quanto tempo leva?</summary>
 
-Entre 60 e 90 horas para quem já terminou os nove módulos intermediários,
+Entre 60 e 90 horas para quem já terminou os dez módulos intermediários,
 distribuídas em três a seis semanas. Os milestones 1 a 3 concentram a maior
 parte do aprendizado; o 4 é performance e o 5 é operação.
 
