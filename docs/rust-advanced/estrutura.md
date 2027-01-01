@@ -9,7 +9,7 @@ A trilha avançada é para quem já domina a linguagem e quer projetar e operar
 sistemas Rust de verdade: arquitetura e APIs, concorrência de baixo nível,
 internals de `async`, redes, persistência com WAL, `unsafe` e FFI, performance
 data-oriented, sistemas distribuídos e observabilidade. São **10 módulos**
-(`mod19` a `mod28` em `static/code/`); os Módulos 01, 02 e 03 já estão
+(`mod19` a `mod28` em `static/code/`); os Módulos 01 a 04 já estão
 publicados e os demais entram em ondas de dois.
 
 :::warning[Pré-requisito]
@@ -60,9 +60,12 @@ quando a trilha for concluída.
    reactor `mio`, timers, como o Tokio organiza o runtime e o teste
    equivalente em Tokio, testes determinísticos e laboratório do
    `armazem-runtime` e `armazem-server`.
-4. **Módulo 04: Redes e protocolos binários**, planejado: TCP e UDP, framing,
-   partial read/write, protocolo binário versionado, timeouts e backpressure nos
-   dois lados, testes com fluxo simulado.
+4. **Módulo 04: Redes e protocolos binários**, disponível (veja o
+   [índice do módulo](./rust-module-4/index.md)): TCP e UDP, framing por
+   tamanho, codec binário com cabeçalho de 16 bytes, `GET`/`PUT`/`DELETE`/`SCAN`,
+   handshake de versão, máquina de estados da sessão, partial read/write,
+   timeouts, fila limitada com backpressure, half-close e testes com fluxo
+   simulado.
 5. **Módulo 05: Persistência de baixo nível**, planejado: WAL, checksum,
    segmentos, `fsync`, recuperação, índice e página, snapshot e compactação,
    testes de crash.
@@ -95,5 +98,7 @@ módulo. Siga na ordem: cada módulo assume o estado deixado pelo anterior.
    [`lets-rust-codigo/avancado/mod20`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod20).
 4. Construa o runtime e o servidor TCP no Módulo 03 e compare com
    [`lets-rust-codigo/avancado/mod21`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod21).
-5. Acompanhe as próximas ondas da trilha: o Módulo 04 entra com o protocolo
-   binário versionado sobre TCP usando o runtime criado aqui.
+5. Troque o protocolo textual pelo binário no Módulo 04 e compare com os
+   códigos em [`static/code/mod22`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod22).
+6. Acompanhe as próximas ondas da trilha: o Módulo 05 entra com persistência
+   de baixo nível, WAL e recuperação.

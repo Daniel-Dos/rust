@@ -8,7 +8,7 @@ sidebar_label: Conteúdo programático
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a 10) e
 a **trilha intermediária completa** (Módulos 01 a 10). O projeto condutor é o
 **`armazem`**, um serviço de chave-valor com motor de armazenamento próprio,
-construído incrementalmente ao longo de 10 módulos. Os Módulos 01, 02 e 03
+construído incrementalmente ao longo de 10 módulos. Os Módulos 01 a 04
 estão publicados; os demais entram em ondas de dois.
 
 ## [Módulo 01: Arquitetura de sistemas e APIs em Rust](./rust-module-1/index.md)
@@ -75,17 +75,23 @@ conexões e shutdown gracioso.
 
 ---
 
-## Módulo 04: Redes e protocolos binários (planejado)
+## [Módulo 04: Redes e protocolos binários](./rust-module-4/index.md)
 
-- TCP versus UDP, stream versus mensagem e framing
-- Partial read/write, buffers e limites de tamanho
-- Protocolo binário versionado do `armazem` (`GET`, `PUT`, `DELETE`, `SCAN`)
-- Timeouts, backpressure, half-close e testes com fluxo simulado
+- TCP versus UDP, stream versus mensagem e framing por tamanho
+- Cabeçalho binário de 16 bytes, big-endian, payloads prefixados e codec
+  incremental que valida magic e limite antes de alocar
+- Protocolo binário versionado do `armazem` (`GET`, `PUT`, `DELETE`, `SCAN`
+  paginado) com erros estruturados
+- Handshake `HELLO`/`WELCOME` por faixa de versões, máquina de estados da
+  sessão, pipeline com `id` e compatibilidade entre versões
+- Partial read/write, timeouts separados, fila de escrita limitada com
+  backpressure, half-close, truncamento e testes com fluxo simulado
 
 ### 📌 Laboratório
 
-`armazem-server` TCP e cliente com handshake de versão, sessões e erro
-tratado.
+Evoluir o `armazem` com `armazem-proto` e `armazem-client`: codec sem I/O,
+handshake de versão, sessões, `GET`/`PUT`/`DELETE`/`SCAN`, limites, fila
+limitada, half-close e testes determinísticos com fluxo simulado e loopback.
 
 ---
 

@@ -1,0 +1,34 @@
+[package]
+name = "mod22-aulas"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "aula-framing"
+path = "exemplos/framing.rs"
+
+[[bin]]
+name = "aula-codec"
+path = "exemplos/codec.rs"
+
+[[bin]]
+name = "aula-handshake"
+path = "exemplos/handshake.rs"
+
+[[bin]]
+name = "aula-fluxo"
+path = "exemplos/fluxo.rs"
+
+[[bin]]
+name = "aula-teste-fluxo"
+path = "exemplos/teste-fluxo.rs"
+
+[[bin]]
+name = "aula-cliente"
+path = "exemplos/cliente.rs"

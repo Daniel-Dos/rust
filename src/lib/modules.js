@@ -1135,6 +1135,53 @@ export const MODULES = {
       },
     ],
   },
+  'rust-advanced-module-4': {
+    name: 'Módulo 04: Redes e protocolos binários',
+    path: 'rust-advanced/rust-module-4',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'TCP versus UDP, stream versus mensagem e framing por tamanho',
+      'Cabeçalho binário, big-endian, payloads prefixados e codec incremental',
+      'Handshake de versão, máquina de estados da sessão e compatibilidade',
+      'Leitura e escrita parciais, timeouts, fila limitada, backpressure e half-close',
+      'Codec sans-I/O, testes com fluxo simulado e integração TCP com cliente e servidor',
+    ],
+    lab: 'Evoluir o `armazem` com `armazem-proto` e `armazem-client`: protocolo binário versionado com `GET`, `PUT`, `DELETE` e `SCAN`, handshake, sessão, limites, backpressure, half-close e testes determinísticos.',
+    lessons: [
+      {
+        id: '1-stream-framing',
+        slug: 'stream-framing',
+        title: 'Do stream ao frame',
+      },
+      {
+        id: '2-codec-binario',
+        slug: 'codec-binario',
+        title: 'Codec binário do protocolo',
+      },
+      {
+        id: '3-handshake-sessao',
+        slug: 'handshake-sessao',
+        title: 'Handshake de versão e sessão',
+      },
+      {
+        id: '4-io-robusto',
+        slug: 'io-robusto',
+        title: 'I/O parcial, timeout, backpressure e half-close',
+      },
+      {
+        id: '5-cliente-testes',
+        slug: 'cliente-testes',
+        title: 'Cliente e testes com fluxo simulado',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
 };
 
 export const COURSES = {

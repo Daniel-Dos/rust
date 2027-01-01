@@ -156,7 +156,7 @@ As soluções dos projetos finais das duas trilhas ficam em
 | --- | --- |
 | Básico | Módulos 01 a 10 completos |
 | Intermediário | Módulos 01 a 10 completos e projeto final opcional |
-| Avançado | Módulos 01, 02 e 03 publicados (trilha de 10 módulos) |
+| Avançado | Módulos 01 a 04 publicados (trilha de 10 módulos) |
 
 ## Estrutura do projeto
 
