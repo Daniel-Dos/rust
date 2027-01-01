@@ -66,9 +66,10 @@ quando a trilha for concluída.
    handshake de versão, máquina de estados da sessão, partial read/write,
    timeouts, fila limitada com backpressure, half-close e testes com fluxo
    simulado.
-5. **Módulo 05: Persistência de baixo nível**, planejado: WAL, checksum,
-   segmentos, `fsync`, recuperação, índice e página, snapshot e compactação,
-   testes de crash.
+5. **Módulo 05: Persistência de baixo nível**, disponível (veja o
+   [índice do módulo](./rust-module-5/index.md)): durabilidade e `fsync`,
+   formato do WAL com CRC32C, segmentos, snapshot atômico, replay idempotente,
+   índice LSM com compactação e testes de crash com disco simulado.
 6. **Módulo 06: `unsafe`, memória e FFI**, planejado: contratos de `unsafe`,
    UB, `MaybeUninit`/`ManuallyDrop`, layout, `repr(C)`, abstrações seguras,
    FFI com C (`cc`), ownership na travessia e `mmap` com `memmap2`.
@@ -100,5 +101,8 @@ módulo. Siga na ordem: cada módulo assume o estado deixado pelo anterior.
    [`lets-rust-codigo/avancado/mod21`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod21).
 5. Troque o protocolo textual pelo binário no Módulo 04 e compare com os
    códigos em [`static/code/mod22`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod22).
-6. Acompanhe as próximas ondas da trilha: o Módulo 05 entra com persistência
-   de baixo nível, WAL e recuperação.
+6. Torne o `armazem` durável no Módulo 05 e compare com os códigos em
+   [`static/code/mod23`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod23)
+   e com [`lets-rust-codigo/avancado/mod23`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod23).
+7. Acompanhe as próximas ondas da trilha: o Módulo 06 entra com `unsafe`,
+   memória e FFI.

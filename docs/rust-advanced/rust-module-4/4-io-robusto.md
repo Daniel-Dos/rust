@@ -3,6 +3,7 @@ sidebar_position: 4
 sidebar_label: 4. I/O robusto
 ---
 
+import LessonFigure from '@site/src/components/LessonFigure';
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonComplete from '@site/src/components/LessonComplete';
 
@@ -16,6 +17,14 @@ import LessonComplete from '@site/src/components/LessonComplete';
 - aplicar backpressure com fila de escrita limitada, sem acumular memória;
 - reconhecer um ataque de lentidão (slowloris) e conter o custo;
 - tratar half-close corretamente, separando fim normal de truncamento.
+
+<LessonFigure
+    name="owner"
+    alt="Ferris administrando baldes com cadeados e uma comporta de capacidade limitada, representando fila de escrita limitada e controle de acesso aos recursos da conexão."
+    caption="Timeouts e fila limitada são decisões explícitas: uma conexão lenta não pode consumir memória sem limite."
+    size="small"
+    align="right"
+/>
 
 Um protocolo correto no papel ainda falha se o código de I/O assume que o
 mundo é síncrono e generoso. O cliente pode enviar um byte por segundo, o

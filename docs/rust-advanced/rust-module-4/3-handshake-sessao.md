@@ -3,6 +3,7 @@ sidebar_position: 3
 sidebar_label: 3. Handshake e sessão
 ---
 
+import LessonFigure from '@site/src/components/LessonFigure';
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonComplete from '@site/src/components/LessonComplete';
 
@@ -16,6 +17,14 @@ import LessonComplete from '@site/src/components/LessonComplete';
   `Fechada`);
 - explicar quando um erro fecha a conexão e quando só responde e continua;
 - correlacionar respostas com requisições pelo `id` e limitar o pipeline.
+
+<LessonFigure
+    name="match"
+    alt="Ferris operando uma máquina de triagem que separa conexões por versão e estado, representando a negociação de versão e a máquina de estados da sessão."
+    caption="Antes de qualquer operação, cliente e servidor combinam a versão; depois, cada sessão só aceita os estados válidos."
+    size="small"
+    align="right"
+/>
 
 O cabeçalho já tem um campo `versao`, mas isso não basta. Se o cliente abrir a
 conexão já mandando `GET` com versão 2 e o servidor só entender a versão 1,

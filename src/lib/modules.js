@@ -1182,6 +1182,53 @@ export const MODULES = {
       },
     ],
   },
+  'rust-advanced-module-5': {
+    name: 'Módulo 05: Persistência de baixo nível',
+    path: 'rust-advanced/rust-module-5',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'Durabilidade: write, page cache, sync_data, sync_all, escrita parcial e rename atômico',
+      'Formato do WAL: LSN, tipo, tamanho, payload, CRC32C, cauda truncada e corrupção',
+      'Segmentos, snapshot atômico, replay idempotente e descarte seguro',
+      'Índice LSM: memtable, SSTable, índice esparso, tombstones e compactação',
+      'Testes de crash com disco simulado, corte em todo o registro e verificação',
+    ],
+    lab: 'Evoluir o `armazem` com `armazem-wal` e `armazem-persist`: WAL com CRC, fsync configurável, snapshot com rotação de segmentos, servidor com `--data-dir` e verificação de corrupção.',
+    lessons: [
+      {
+        id: '1-durabilidade-fsync',
+        slug: 'durabilidade-fsync',
+        title: 'Durabilidade e fsync',
+      },
+      {
+        id: '2-formato-wal',
+        slug: 'formato-wal',
+        title: 'Formato do WAL',
+      },
+      {
+        id: '3-segmentos-recuperacao',
+        slug: 'segmentos-recuperacao',
+        title: 'Segmentos e recuperação',
+      },
+      {
+        id: '4-indice-lsm',
+        slug: 'indice-lsm',
+        title: 'Índice LSM e compactação',
+      },
+      {
+        id: '5-testes-crash',
+        slug: 'testes-crash',
+        title: 'Testes de crash e corrupção',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
 };
 
 export const COURSES = {

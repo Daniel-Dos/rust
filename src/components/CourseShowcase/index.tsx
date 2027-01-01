@@ -39,7 +39,7 @@ const tracks: Track[] = [
   {
     name: 'Avançada',
     modules: '10 módulos',
-    status: 'Em publicação · 3 de 10',
+    status: 'Em publicação · 5 de 10',
     statusTone: 'progress',
     description:
       'Arquitetura de sistemas e APIs, concorrência avançada com memória, lock-free e atores, e internals de async com Future, Pin, runtime e reactor. Os Módulos 01 a 03 já estão publicados; os demais entram em ondas de dois.',

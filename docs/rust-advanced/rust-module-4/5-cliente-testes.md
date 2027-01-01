@@ -3,6 +3,7 @@ sidebar_position: 5
 sidebar_label: 5. Cliente e testes
 ---
 
+import LessonFigure from '@site/src/components/LessonFigure';
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonComplete from '@site/src/components/LessonComplete';
 
@@ -17,6 +18,14 @@ import LessonComplete from '@site/src/components/LessonComplete';
 - integrar codec, sessão e armazém em um servidor TCP com cliente de teste;
 - listar o que precisa ser testado em loopback e o que já foi provado no
   fluxo simulado.
+
+<LessonFigure
+    name="erros"
+    alt="Ferris diante de uma placa de erro ao lado de fluxos simulados com quadros truncados e pedaços fora de ordem, representando testes de protocolo e detecção de erros."
+    caption="O grosso dos testes roda em fluxo simulado: fragmentação, truncamento e entradas hostis sem abrir porta nem usar `sleep`."
+    size="small"
+    align="right"
+/>
 
 As aulas anteriores construíram as peças: framing, codec, handshake e um
 escritor com fila limitada. Falta juntá-las e provar que funcionam. A maior

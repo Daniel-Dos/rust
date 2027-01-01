@@ -8,7 +8,7 @@ sidebar_label: Conteúdo programático
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a 10) e
 a **trilha intermediária completa** (Módulos 01 a 10). O projeto condutor é o
 **`armazem`**, um serviço de chave-valor com motor de armazenamento próprio,
-construído incrementalmente ao longo de 10 módulos. Os Módulos 01 a 04
+construído incrementalmente ao longo de 10 módulos. Os Módulos 01 a 05
 estão publicados; os demais entram em ondas de dois.
 
 ## [Módulo 01: Arquitetura de sistemas e APIs em Rust](./rust-module-1/index.md)
@@ -95,17 +95,24 @@ limitada, half-close e testes determinísticos com fluxo simulado e loopback.
 
 ---
 
-## Módulo 05: Persistência de baixo nível (planejado)
+## [Módulo 05: Persistência de baixo nível](./rust-module-5/index.md)
 
-- WAL: registros, checksum, segmentos e recuperação
-- `fsync`, durabilidade, garantias de escrita e falhas parciais
-- Índice e página: B-tree versus LSM, memtable, SSTable e compactação
-- Snapshot, replay, corrupção e testes de crash
+- `write`, page cache, `sync_data`, `sync_all`, escrita parcial e troca
+  atômica com `rename` mais sincronização do diretório
+- Formato do WAL: LSN, tipo, flags, tamanho, payload, CRC32C, cauda truncada
+  e corrupção no meio
+- Segmentos rotativos, snapshot atômico, replay idempotente e descarte seguro
+  de segmentos cobertos
+- Índice LSM: memtable, SSTable, índice esparso, tombstones, compactação e
+  comparação com B-tree
+- Testes de crash com disco simulado, injeção de falha entre `write` e
+  `fsync`, corte em qualquer byte do registro e verificação de corrupção
 
 ### 📌 Laboratório
 
-WAL + snapshot + recuperação: reiniciar o servidor mantém os dados e detecta
-registro corrompido.
+Evoluir o `armazem` com `armazem-wal` e `armazem-persist`: WAL com CRC,
+`fsync` configurável, snapshot com rotação de segmentos, servidor com
+`--data-dir`, comando de verificação no CLI e testes de queda e corrupção.
 
 ---
 

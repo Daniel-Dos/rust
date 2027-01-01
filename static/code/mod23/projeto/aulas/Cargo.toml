@@ -1,0 +1,30 @@
+[package]
+name = "mod23-aulas"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "aula-durabilidade"
+path = "exemplos/durabilidade.rs"
+
+[[bin]]
+name = "aula-wal-formato"
+path = "exemplos/wal_formato.rs"
+
+[[bin]]
+name = "aula-recuperacao"
+path = "exemplos/recuperacao.rs"
+
+[[bin]]
+name = "aula-lsm"
+path = "exemplos/lsm.rs"
+
+[[bin]]
+name = "aula-crash-testes"
+path = "exemplos/crash_testes.rs"

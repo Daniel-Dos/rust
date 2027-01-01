@@ -3,6 +3,7 @@ sidebar_position: 2
 sidebar_label: 2. Codec binário
 ---
 
+import LessonFigure from '@site/src/components/LessonFigure';
 import InteractiveCodeSnippet from '@theme/InteractiveCodeSnippet';
 import LessonComplete from '@site/src/components/LessonComplete';
 
@@ -17,6 +18,14 @@ import LessonComplete from '@site/src/components/LessonComplete';
 - explicar por que o decodificador precisa rejeitar bytes sobrando e tamanhos
   fora do limite;
 - tratar erros do protocolo como respostas estruturadas, não como panic.
+
+<LessonFigure
+    name="quadro-negro"
+    alt="Ferris apontando para um quadro-negro com o cabeçalho de 16 bytes e campos de um quadro binário, representando o contrato do codec."
+    caption="O codec é a única camada que traduz entre `Quadro` e bytes; o cabeçalho e os payloads seguem a mesma convenção big-endian."
+    size="small"
+    align="right"
+/>
 
 Na Aula 1 o framing resolveu onde cada quadro termina. Agora os bytes dentro
 do quadro ganham significado. O codec é a única parte do sistema que sabe
