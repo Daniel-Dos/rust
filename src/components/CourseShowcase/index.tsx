@@ -139,6 +139,24 @@ export default function CourseShowcase(): ReactNode {
         </p>
       </div>
 
+      <aside
+        className={clsx('container', styles.extrasBand)}
+        aria-label="Módulos extras">
+        <div className={styles.extrasText}>
+          <p className={styles.extrasLabel}>Módulos extras</p>
+          <p className={styles.extrasTitle}>IA em Rust com Rig</p>
+          <p className={styles.extrasDescription}>
+            Depois das três trilhas, módulos extras opcionais. O primeiro é o
+            IA em Rust com Rig, com a aula 01 publicada.
+          </p>
+        </div>
+        <Link
+          className="button button--outline button--primary"
+          to="/extras">
+          Ver módulos extras
+        </Link>
+      </aside>
+
       <div className={clsx('container', styles.strip)}>
         <div className={styles.stripItem}>
           <strong>Certificados</strong>

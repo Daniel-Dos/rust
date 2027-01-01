@@ -1464,6 +1464,28 @@ export const MODULES = {
       },
     ],
   },
+  'rust-extra-ia': {
+    name: 'Módulo Extra: IA em Rust com Rig',
+    path: 'rust-extra/ia',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'IA generativa, modelos de fundação, tokens e janela de contexto',
+      'Amostragem, natureza probabilística e alucinação',
+      'Prompt, RAG, ferramentas, agentes e finetune: o mapa das aplicações',
+      'Onde o Rust entra e a comparação com Spring AI e LangChain4j',
+      'Testes de IA com rig::test_utils e rig-cassette',
+      'Primeiro contato com Ollama local usando gemma4:e2b',
+    ],
+    lab: 'Projeto condutor `estante` (em construção): CLI local para perguntar aos próprios arquivos Markdown e PDF, com resposta citando a fonte, usando Rig, Ollama e vector store SQLite local.',
+    lessons: [
+      {
+        id: '1-o-que-e-ia-generativa',
+        slug: 'o-que-e-ia-generativa',
+        title: 'O que é IA generativa e onde o Rust entra',
+      },
+    ],
+  },
 };
 
 export const COURSES = {

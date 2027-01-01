@@ -136,7 +136,8 @@ As soluções dos projetos finais das duas trilhas ficam em
 
 ## Recursos
 
-- **Trilhas** básica, intermediária e avançada no mesmo site.
+- **Trilhas** básica, intermediária e avançada, mais a seção **Extras** para
+  módulos opcionais fora das trilhas.
 - **Editor interativo** com destaque de sintaxe, numeração de linhas e execução
   de código via [Rust Playground](https://play.rust-lang.org/).
 - **Códigos das aulas** em projetos Cargo independentes no repositório
@@ -157,6 +158,15 @@ As soluções dos projetos finais das duas trilhas ficam em
 | Básico | Módulos 01 a 10 completos |
 | Intermediário | Módulos 01 a 10 completos e projeto final opcional |
 | Avançado | Módulos 01 a 10 completos e projeto final opcional |
+| Extras | IA em Rust com Rig em construção, aula 01 publicada; mock de entrevista e WebAssembly planejados |
+
+## Módulos extras
+
+A página [Extras](src/pages/extras.tsx) reúne módulos opcionais fora das três
+trilhas, com estado real de cada um. O primeiro é **IA em Rust com Rig**, em
+construção, com a aula 01 publicada em `docs/rust-extra/ia/`. O projeto
+condutor é o `estante`, um CLI local para perguntar aos próprios arquivos
+Markdown e PDF com fonte citada.
 
 ## Estrutura do projeto
 
@@ -165,7 +175,8 @@ As soluções dos projetos finais das duas trilhas ficam em
 ├── docs/
 │   ├── rust-basic/          # trilha básica (módulos 01 a 10 publicados)
 │   ├── rust-middle/         # trilha intermediária (módulos 01 a 10 e projeto final publicados)
-│   └── rust-advanced/       # trilha avançada (módulos 01 a 10 e projeto final publicados)
+│   ├── rust-advanced/       # trilha avançada (módulos 01 a 10 e projeto final publicados)
+│   └── rust-extra/          # módulos extras (IA em Rust com Rig em construção)
 ├── src/
 │   ├── components/
 │   │   ├── CourseCertificate/    # certificado final do curso
@@ -179,7 +190,7 @@ As soluções dos projetos finais das duas trilhas ficam em
 │   ├── theme/
 │   │   └── InteractiveCodeSnippet/  # editor de código com Prism
 │   ├── css/custom.css           # identidade visual (paleta Rust)
-│   └── pages/                   # homepage
+│   └── pages/                   # homepage, Extras, Sobre, certificados e transparência
 ├── static/
 │   ├── code/                # exemplos .rs das aulas e dos laboratórios
 │   └── img/                 # Ferris, arte do certificado e imagens do site

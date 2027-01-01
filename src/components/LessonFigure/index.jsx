@@ -19,11 +19,26 @@ const IMAGES = {
     width: 641,
     height: 380,
   },
+  embarcado: {
+    src: require('@site/static/img/ia/web/embarcado.webp').default,
+    width: 1248,
+    height: 832,
+  },
   erros: {
     src: require('@site/static/img/ferris/web/ferris-erros-optional.webp')
       .default,
     width: 667,
     height: 422,
+  },
+  estante: {
+    src: require('@site/static/img/ia/web/estante.webp').default,
+    width: 1248,
+    height: 832,
+  },
+  ia: {
+    src: require('@site/static/img/ia/web/ia.webp').default,
+    width: 1248,
+    height: 832,
   },
   lab: {
     src: require('@site/static/img/ferris/web/ferris-lab.webp').default,
@@ -40,6 +55,11 @@ const IMAGES = {
     width: 676,
     height: 430,
   },
+  mcp: {
+    src: require('@site/static/img/ia/web/mcp.webp').default,
+    width: 1248,
+    height: 832,
+  },
   owner: {
     src: require('@site/static/img/ferris/web/ferris-owner.webp').default,
     width: 662,
@@ -49,6 +69,11 @@ const IMAGES = {
     src: require('@site/static/img/ferris/web/ferris-quadro-negro.webp').default,
     width: 649,
     height: 402,
+  },
+  rag: {
+    src: require('@site/static/img/ia/web/rag.webp').default,
+    width: 1248,
+    height: 832,
   },
   rapido: {
     src: require('@site/static/img/ferris/web/ferris-rapido.webp').default,

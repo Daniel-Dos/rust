@@ -28,9 +28,10 @@ O `docusaurus.config.ts` usa `onBrokenLinks: 'throw'`; links quebrados derrubam 
 
 ```text
 docs/
-├── rust-basic/          # trilha básica (Módulos 01 a 09 completos; 10 em construção)
+├── rust-basic/          # trilha básica (Módulos 01 a 10 completos)
 ├── rust-middle/         # trilha intermediária
-└── rust-advanced/       # trilha avançada
+├── rust-advanced/       # trilha avançada
+└── rust-extra/          # módulos extras (IA em Rust com Rig, em construção)
 src/
 ├── components/
 │   ├── LessonComplete/  # botão “Marcar aula como concluída”
@@ -87,6 +88,46 @@ O curso é para quem **já programa** (Java, Go, TypeScript, Python, C# e afins)
 - Cada aula deve ter um conceito principal, um exemplo compilável e um erro comum. Se um trecho puder ser cortado sem perda de compreensão, corte.
 - Mantenha profundidade suficiente para o leitor entender o modelo de Rust, não para ensinar a programar.
 
+## Módulo extra de IA em Rust com Rig
+
+O módulo extra fica em `docs/rust-extra/ia/` e tem sua própria página em
+`/extras`. A skill específica é `rust-course-ai`. Regras:
+
+- **Rig apenas**, na versão atual **0.48.0**, fixada no `Cargo.toml` das aulas
+  (`rig = "=0.48.0"`). Não criar trilha paralela com `async-openai` ou
+  `reqwest` na mão. O Rig é pré-1.0: antes de afirmar API, consulte o README do
+  repositório, `docs.rs/rig/<versão>` e as crates companion (`rig-sqlite`,
+  `rig-postgres`, `rig-fastembed`, `rig-rmcp`, `rig-memory`, `rig-cassette`).
+- **Rust:** no módulo de IA, use a versão estável mais recente do Rust, com
+  edition 2024, e não crie `rust-toolchain.toml` nem fixe toolchain. Fixe
+  apenas as crates no `Cargo.toml`.
+- **Testes:** toda aula de código de IA inclui teste que roda sem Ollama e sem
+  chave. Use `rig::test_utils` (feature `test-utils`) para clientes HTTP falsos,
+  respostas roteirizadas, embeddings e ferramentas de teste, e `rig-cassette`
+  para gravar e reproduzir trocas HTTP com o provedor na integração e na CI.
+- **Provedor padrão:** Ollama local com `gemma4:e2b`. DeepSeek e outros
+  provedores do Rig são opcionais, com chave do aluno em variável de ambiente.
+  Nenhuma chave no repositório. A CI usa `rig-cassette` para testar sem rede e
+  sem chave.
+- **Projeto condutor:** `estante`, CLI local para perguntar aos próprios
+  arquivos Markdown e PDF com fonte citada. Evolução incremental e simples, sem
+  servidor, autenticação ou banco externo; vector store local com `rig-sqlite`.
+- **Comparações:** o aluno já programa em Java e Go. Compare com Spring AI e
+  LangChain4j, no lado Java, e com LangChainGo, Genkit Go e Eino, no lado Go,
+  em seção curta, sem virar tutorial dessas linguagens. "IA sem Python" é
+  argumento secundário, nunca título.
+- **Livros de referência:** leia os capítulos relevantes de
+  `/media/daniel/DanielDias-jogos/backup/Book/IA/AI Engineering.pdf`
+  (Chip Huyen, 2025), que é a base conceitual principal, e de
+  `/media/daniel/DanielDias-jogos/backup/Book/IA/Inteligência Artificial (Peter Norvig, Stuart Russell).pdf`
+  (3ª edição, 2013), usado apenas para o vocabulário clássico de agente,
+  ambiente, racionalidade e PEAS (capítulos 1 e 2). Escreva com palavras
+  próprias, sem copiar trechos, e cite capítulo e seção em "Para se aprofundar".
+  Registre no parecer os capítulos consultados.
+- **Snippets de IA:** o Playground não tem Rig, crates externas, rede nem
+  chave. Código de IA no MDX fica estático (`allowExecute={false}`) e precisa
+  compilar em projeto Cargo à parte; a saída esperada pode ir em `text`.
+
 ## Snippets interativos
 
 Use o componente `InteractiveCodeSnippet`:
@@ -105,6 +146,7 @@ Regras:
 - A execução usa a API do Rust Playground.
 - O componente tem fallback estático (código visível sem JavaScript) e tema **Chaos** no modo escuro. Preserve o tema claro.
 - Código novo de exemplo deve ser pequeno, compilável e focado no conceito da aula.
+- Exemplos que dependem de crates externas, rede ou chave, como Rig e Ollama, não rodam no Playground: use snippet estático (`allowExecute={false}`) e valide o código em projeto Cargo separado.
 
 ## Imagens didáticas
 
@@ -122,9 +164,9 @@ import LessonFigure from '@site/src/components/LessonFigure';
 
 Regras:
 
-- As versões usadas pelo site ficam em `static/img/ferris/web/` (`.webp`); os PNGs são mantidos como fonte.
+- As versões usadas pelo site ficam em `static/img/ferris/web/` (`.webp`); os PNGs são mantidos como fonte. As imagens do módulo de IA ficam em `static/img/ia/web/` (`.webp`); os JPGs originais ficam em `static/img/ia/`.
 - `alt` é obrigatório e deve descrever a imagem e o conceito, não apenas “Ferris”.
-- `name` aceita: `axum`, `seguranca`, `rapido`, `corrida`, `owner`, `quadro-negro`, `lifetimes`, `match`, `erros`, `cargo` e `lab`.
+- `name` aceita: `axum`, `seguranca`, `rapido`, `corrida`, `owner`, `quadro-negro`, `lifetimes`, `match`, `erros`, `cargo`, `lab`, `ia`, `estante`, `rag`, `mcp` e `embarcado`.
 - `size` aceita `full`, `medium` (padrão) e `small`.
 - `align` aceita `center` (padrão), `right` e `left`; use `right` para colocar a imagem ao lado do texto.
 - A imagem é carregada com `loading="lazy"` e `decoding="async"`.
@@ -164,7 +206,7 @@ Antes de escrever qualquer aula, consulte o [Rust Book](https://doc.rust-lang.or
 - **Revisão independente pós-implementação** → `revisor-codigo`.
 - **Documentação e arquivamento OpenSpec** → `escritor-documentacao`.
 
-O `especialista-cursos-rust` cuida da qualidade didática e editorial; mudanças de componente, build ou infraestrutura devem passar pelo engenheiro responsável.
+O `especialista-cursos-rust` cuida da qualidade didática e editorial e carrega a skill `rust-course-ai` em tarefas do módulo extra de IA; mudanças de componente, build ou infraestrutura devem passar pelo engenheiro responsável.
 
 ## Definition of Done
 
@@ -175,6 +217,7 @@ O `especialista-cursos-rust` cuida da qualidade didática e editorial; mudanças
 - [ ] Exemplos de código compilam.
 - [ ] Todo bloco de código em MDX usa `showLineNumbers`, exceto saídas em `text` e diagramas `mermaid`.
 - [ ] APIs, comportamento e mensagens conferidos no Rust Book, no Edition Guide e na documentação oficial.
+- [ ] Em aula de IA: versão do Rig fixada, provedor padrão Ollama local (`gemma4:e2b`), nenhuma chave real, livros citados por capítulo e seção e snippet estático quando depender de Rig ou rede.
 - [ ] Módulo aderente à ementa (`conteudo.md`) e à entrada de `modules.js`.
 - [ ] Texto adequado a quem já programa, sem tutorial de conceitos universais.
 - [ ] Acessibilidade básica verificada.

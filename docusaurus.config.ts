@@ -106,6 +106,11 @@ const config: Config = {
           label: 'Avançado',
         },
         {
+          to: '/extras',
+          label: 'Extras',
+          position: 'left',
+        },
+        {
           to: '/sobre',
           label: 'Sobre',
           position: 'right',
@@ -126,6 +131,10 @@ const config: Config = {
             {
               label: 'Rust',
               to: '/docs/rust-basic/conteudo',
+            },
+            {
+              label: 'Módulos extras',
+              to: '/extras',
             },
           ],
         },

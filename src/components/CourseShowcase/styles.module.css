@@ -200,6 +200,49 @@
   line-height: 1.55;
 }
 
+.extrasBand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-left: 4px solid var(--ifm-color-primary);
+  border-radius: 12px;
+  background: var(--ifm-card-background-color, var(--ifm-background-surface-color));
+}
+
+.extrasText {
+  min-width: 0;
+}
+
+.extrasLabel {
+  margin: 0 0 0.25rem;
+  color: var(--ifm-color-primary-darkest);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .extrasLabel {
+  color: var(--ifm-color-primary-lighter);
+}
+
+.extrasTitle {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.extrasDescription {
+  margin: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -257,6 +300,11 @@
   .tracksGrid,
   .strip {
     grid-template-columns: 1fr;
+  }
+
+  .extrasBand {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .stripItem + .stripItem {
