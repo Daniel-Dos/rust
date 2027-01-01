@@ -39,11 +39,11 @@ const tracks: Track[] = [
   {
     name: 'Avançada',
     modules: '10 módulos',
-    status: 'Em publicação · 5 de 10',
-    statusTone: 'progress',
+    status: 'Completa',
+    statusTone: 'complete',
     description:
-      'Arquitetura de sistemas e APIs, concorrência avançada com memória, lock-free e atores, e internals de async com Future, Pin, runtime e reactor. Os Módulos 01 a 03 já estão publicados; os demais entram em ondas de dois.',
-    project: 'armazem',
+      'Arquitetura e APIs, concorrência e lock-free, async com runtime próprio, protocolo binário, WAL e LSM, unsafe/FFI/mmap, performance, sistemas distribuídos com Raft em TCP e observabilidade/operação. Os 10 módulos estão publicados e o projeto final opcional integra tudo no armazém.',
+    project: 'armazem (com projeto final opcional)',
     to: '/docs/rust-advanced/estrutura',
   },
 ];
@@ -95,7 +95,8 @@ export default function CourseShowcase(): ReactNode {
             Para quem já programa em Java, Go, Python, C# ou JavaScript e quer
             aprender Rust construindo projetos reais. Cada trilha assume a
             anterior, e todo o código das lições está aberto no GitHub para
-            clonar e rodar antes de confiar no conteúdo.
+            clonar e rodar antes de confiar no conteúdo. As três trilhas estão
+            completas, com os 10 módulos da trilha avançada publicados.
           </p>
           <div className={styles.buttons}>
             <Link

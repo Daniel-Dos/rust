@@ -25,13 +25,13 @@ O diretório é um workspace Cargo com três grupos de pacotes:
     continua em memória;
   - `armazem-cli`: aceita `--modo arquivo --caminho <dir>` e o comando
     `verificar`, que relê snapshot e segmentos sem alterar nada.
-- `lab/intermediarios/`: soluções de referência das quatro etapas,
-  autossuficientes para rodar com `rustc --test` (não participam do build do
-  workspace).
+- `lab/intermediarios/`: códigos iniciais (com `TODO`) e soluções de
+  referência das quatro etapas, autossuficientes para rodar com `rustc --test`
+  (não participam do build do workspace).
 
 Os snippets de `aulas/exemplos/` foram copiados de
-`Rust-curso-pt-br/static/code/mod23/`; as soluções de `lab/intermediarios/`
-foram copiadas de `Rust-curso-pt-br/static/code/mod23/lab/`.
+`Rust-curso-pt-br/static/code/mod23/`; os códigos iniciais e as soluções de
+`lab/intermediarios/` foram copiados de `Rust-curso-pt-br/static/code/mod23/lab/`.
 
 ## Formato do WAL
 
@@ -68,6 +68,9 @@ foram copiadas de `Rust-curso-pt-br/static/code/mod23/lab/`.
 | `crash_testes.rs` | `aulas/exemplos/crash_testes.rs` | `aula-crash-testes` |
 
 ## Laboratório (`lab/intermediarios/`)
+
+Cada etapa tem um arquivo `passo-N-...-inicial.rs` com `TODO` e um
+`passo-N-...-solucao.rs` completo.
 
 | Etapa | Arquivo | Conteúdo |
 | --- | --- | --- |

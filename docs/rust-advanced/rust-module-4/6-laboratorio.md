@@ -86,18 +86,18 @@ contrato. No `armazem-runtime`, ajuste o `Sinal` para acordar todos os
 ativa ao mesmo tempo.
 
 :::info[Código inicial e solução]
-Os snippets de solução abaixo são arquivos Rust autossuficientes, com testes
+Os snippets marcados como “inicial” têm `TODO` e não passam nos testes até você
+resolver. Os snippets de solução são arquivos Rust autossuficientes, com testes
 embutidos, que rodam com `rustc` sem depender do workspace. Use-os como
 referência de layout e de comportamento; no workspace, separe o protocolo em
 `armazem-proto/src/lib.rs`, o handshake em `sessao.rs` e o servidor no
-`armazem-server`, trocando `std::net` pelo runtime do Módulo 03. Os snippets
-das aulas são o código inicial útil para montar cada peça.
+`armazem-server`, trocando `std::net` pelo runtime do Módulo 03.
 
 O workspace Cargo pronto, com `armazem-proto`, `armazem-server`,
 `armazem-client`, `aulas` e os testes, está em
 [`static/code/mod22/projeto`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod22/projeto)
-(e espelhado em `lets-rust-codigo/avancado/mod22`). As soluções isoladas
-continuam em `static/code/mod22/lab/`.
+(e espelhado em `lets-rust-codigo/avancado/mod22`). Os códigos iniciais e as
+soluções isoladas ficam em `static/code/mod22/lab/`.
 :::
 
 ## Exercícios
@@ -126,12 +126,22 @@ continuam em `static/code/mod22/lab/`.
      inválido, tamanho acima do limite só com cabeçalho, payload com byte
      sobrando e chave/valor com bytes não UTF-8.
 
-  Solução de referência (arquivo completo, sem `main`):
+  Código inicial (arquivo de referência, sem `main`):
+
+  <InteractiveCodeSnippet
+      src="code/mod22/lab/passo-1-protocolo-inicial.rs"
+      allowExecute={false}
+      allowEdit={false} />
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
 
   <InteractiveCodeSnippet
       src="code/mod22/lab/passo-1-protocolo-solucao.rs"
       allowExecute={false}
       allowEdit={false} />
+
+  </details>
 
   **Validação:**
 
@@ -172,12 +182,22 @@ continuam em `static/code/mod22/lab/`.
   6. Teste handshake com sucesso, requisição antes do `HELLO`, faixa sem
      interseção, versão errada depois e opcode desconhecido.
 
-  Solução de referência:
+  Código inicial:
+
+  <InteractiveCodeSnippet
+      src="code/mod22/lab/passo-2-handshake-inicial.rs"
+      allowExecute={false}
+      allowEdit={false} />
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
 
   <InteractiveCodeSnippet
       src="code/mod22/lab/passo-2-handshake-solucao.rs"
       allowExecute={false}
       allowEdit={false} />
+
+  </details>
 
   **Validação:**
 
@@ -217,12 +237,22 @@ continuam em `static/code/mod22/lab/`.
      `put`, `get`, `delete` e `scan --limite N`; a saída é uma linha por
      resposta, e erro de protocolo sai com código diferente de zero.
 
-  Solução de referência (servidor e cliente com `std::net`):
+  Código inicial (servidor e cliente com `std::net`):
+
+  <InteractiveCodeSnippet
+      src="code/mod22/lab/passo-3-servidor-inicial.rs"
+      allowExecute={false}
+      allowEdit={false} />
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
 
   <InteractiveCodeSnippet
       src="code/mod22/lab/passo-3-servidor-solucao.rs"
       allowExecute={false}
       allowEdit={false} />
+
+  </details>
 
   **Validação:**
 
@@ -265,12 +295,22 @@ continuam em `static/code/mod22/lab/`.
   6. Teste fila cheia, escrita de 2 em 2 bytes reconstruindo os mesmos
      quadros, enfileirar depois do half-close, EOF limpo e EOF truncado.
 
-  Solução de referência:
+  Código inicial:
+
+  <InteractiveCodeSnippet
+      src="code/mod22/lab/passo-4-robustez-inicial.rs"
+      allowExecute={false}
+      allowEdit={false} />
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
 
   <InteractiveCodeSnippet
       src="code/mod22/lab/passo-4-robustez-solucao.rs"
       allowExecute={false}
       allowEdit={false} />
+
+  </details>
 
   **Validação:**
 

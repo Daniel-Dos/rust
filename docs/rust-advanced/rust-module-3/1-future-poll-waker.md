@@ -26,7 +26,7 @@ import LessonComplete from '@site/src/components/LessonComplete';
 />
 
 No módulo intermediário você usou `tokio::spawn`, `select!` e `timeout` como
-caixas-pretas. No Módulo 02 o `armazem` ganhou sharding,`Mutex` por shard e
+caixas-pretas. No Módulo 02 o `armazem` ganhou sharding, `Mutex` por shard e
 um ator de importação. Agora o problema muda de pergunta: **quem chama o quê
 quando um future devolve `Pending`, e quem acorda o executor quando há
 progresso?**

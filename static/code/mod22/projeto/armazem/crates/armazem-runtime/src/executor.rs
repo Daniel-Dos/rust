@@ -2,7 +2,7 @@
 //!
 //! A fila de prontas é compartilhada apenas com os `Waker`s (que precisam ser
 //! `Send + Sync`). Os futures ficam na thread do executor, em `Rc<RefCell<_>>`,
-//! então o executor não é `Send` — o servidor cria o runtime na thread em que
+//! então o executor não é `Send`; o servidor cria o runtime na thread em que
 //! vai rodar.
 
 use std::cell::RefCell;

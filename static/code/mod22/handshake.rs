@@ -66,7 +66,7 @@ fn receber(estado: &mut Estado, entrada: &Entrada) -> Vec<Resposta> {
         Estado::Pronta { versao } => {
             if entrada.opcode == OP_HELLO || entrada.versao != versao {
                 *estado = Estado::Fechada;
-                return vec![Resposta::Erro { codigo: "versao_invalida", fecha: true }];
+                return vec![Resposta::Erro { codigo: "payload_invalido", fecha: true }];
             }
             match entrada.opcode {
                 OP_GET | OP_PUT => vec![Resposta::Ok],

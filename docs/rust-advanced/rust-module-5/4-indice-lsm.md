@@ -53,7 +53,7 @@ processo cair antes do flush, o WAL ainda tem os registros para reconstruí-la.
 
 **SSTable.** Quando a memtable fica grande, ela é gravada inteira como um
 arquivo ordenado e imutável de pares chave-valor. Imutável é a parte
-importante: leidores nunca veem a tabela mudando, e escritas futuras vão para
+importante: leitores nunca veem a tabela mudando, e escritas futuras vão para
 a memtable e para uma tabela nova. A tabela é dividida em blocos (por exemplo,
 4 KiB no disco real) e guarda um **índice esparso**: para cada bloco, a
 primeira chave e o deslocamento. Para buscar, o leitor escolhe pelo índice o

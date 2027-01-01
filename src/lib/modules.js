@@ -1229,6 +1229,241 @@ export const MODULES = {
       },
     ],
   },
+  'rust-advanced-module-6': {
+    name: 'Módulo 06: unsafe, memória e FFI',
+    path: 'rust-advanced/rust-module-6',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'Contratos de unsafe, UB e encapsulamento em APIs seguras',
+      'MaybeUninit, ManuallyDrop, repr(C), offset_of!, alinhamento e padding',
+      'Abstrações seguras com UnsafeCell, atomics e auditoria de Send e Sync',
+      'FFI com C via cc: ownership na travessia, callbacks, catch_unwind e bindgen',
+      'mmap com memmap2: arquivo vazio, imutabilidade, SIGBUS e validação de limites',
+    ],
+    lab: 'Evoluir o `armazem` com `armazem-ffi` e `armazem-mmap`: wrapper seguro sobre lib C de CRC32C e RLE, snapshot comprimido `ARMZ`, verificação por `mmap` com `--mmap` na CLI e no servidor, e testes de robustez.',
+    lessons: [
+      {
+        id: '1-contratos-unsafe-ub',
+        slug: 'contratos-unsafe-ub',
+        title: 'Contratos de unsafe e UB',
+      },
+      {
+        id: '2-maybeuninit-layout',
+        slug: 'maybeuninit-layout',
+        title: 'MaybeUninit, layout e ManuallyDrop',
+      },
+      {
+        id: '3-abstracoes-seguras-send-sync',
+        slug: 'abstracoes-seguras-send-sync',
+        title: 'Abstrações seguras e Send/Sync',
+      },
+      {
+        id: '4-ffi-c-ownership-callbacks',
+        slug: 'ffi-c-ownership-callbacks',
+        title: 'FFI com C: ownership e callbacks',
+      },
+      {
+        id: '5-mmap-memmap2-auditoria',
+        slug: 'mmap-memmap2-auditoria',
+        title: 'mmap com memmap2 e auditoria',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
+  'rust-advanced-module-7': {
+    name: 'Módulo 07: performance e data-oriented design',
+    path: 'rust-advanced/rust-module-7',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'Cache lines, AoS versus SoA, layout de structs, padding e false sharing',
+      'Alocação no caminho quente: arenas, Cow, SmallVec, Bytes e offsets',
+      'Parsing zero-copy com fatias, validação de limites e memchr',
+      'SIMD com std::arch, autovectorização, detecção em runtime, PGO, BOLT e cachegrind',
+      'Medição com baseline, aquecimento, mediana, black_box e teste de desempenho',
+    ],
+    lab: 'Otimizar o caminho quente do `armazem` com `armazem-fast`: CRC32C via SSE4.2 com fallback, parsing zero-copy do WAL, índice compacto SoA com busca binária e benchmark `armazem-bench` comparado ao baseline do `armazem-wal`.',
+    lessons: [
+      {
+        id: '1-cache-linhas-layout',
+        slug: 'cache-linhas-layout',
+        title: 'Cache lines e layout de dados',
+      },
+      {
+        id: '2-alocacao-arenas',
+        slug: 'alocacao-arenas',
+        title: 'Alocação, arenas e Cow',
+      },
+      {
+        id: '3-parsing-zero-copy',
+        slug: 'parsing-zero-copy',
+        title: 'Parsing zero-copy e memchr',
+      },
+      {
+        id: '4-simd-runtime',
+        slug: 'simd-runtime',
+        title: 'SIMD, runtime e ferramentas de perfil',
+      },
+      {
+        id: '5-medicao-baseline',
+        slug: 'medicao-baseline',
+        title: 'Medição, baseline e benchmark',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
+  'rust-advanced-module-8': {
+    name: 'Módulo 08: Sistemas distribuídos I (falhas, tempo e consistência)',
+    path: 'rust-advanced/rust-module-8',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'Modelos de falha, timeout, retry idempotente, jitter e circuit breaker',
+      'Relógios monotônicos versus parede, Lamport e HLC',
+      'Linearizabilidade, consistência causal, eventual e CAP na prática',
+      'Quórum de escrita e leitura, leases com expiração e fencing tokens',
+      'Testes determinísticos com relógio manual, rede simulada e injeção de falhas',
+    ],
+    lab: 'Construir o cluster simulado do `armazem` em quatro etapas: transporte e relógio determinísticos, quórum de escrita/leitura, leases com expiração e fencing tokens, e injeção de falhas com cenário completo reproduzível.',
+    lessons: [
+      {
+        id: '1-falhas-timeout-retry',
+        slug: 'falhas-timeout-retry',
+        title: 'Falhas, timeout, retry e disjuntor',
+      },
+      {
+        id: '2-relogios-lamport-hlc',
+        slug: 'relogios-lamport-hlc',
+        title: 'Relógios, Lamport e HLC',
+      },
+      {
+        id: '3-consistencia-cap',
+        slug: 'consistencia-cap',
+        title: 'Consistência e CAP na prática',
+      },
+      {
+        id: '4-quorum-leases-fencing',
+        slug: 'quorum-leases-fencing',
+        title: 'Quórum, leases e fencing tokens',
+      },
+      {
+        id: '5-injecao-falhas-testes',
+        slug: 'injecao-falhas-testes',
+        title: 'Injeção de falhas e testes determinísticos',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
+  'rust-advanced-module-9': {
+    name: 'Módulo 09: Sistemas distribuídos II (replicação, consenso e rebalanceamento)',
+    path: 'rust-advanced/rust-module-9',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'Replicação de máquina de estados: líder-seguidor, log indexado, commit_index e applied_index',
+      'Raft: termos, eleição, log matching, commit por maioria e segurança',
+      'Snapshot com checksum, compactação do log, recuperação e seguidor atrasado',
+      'Consistent hashing com nós virtuais, plano de migração e operação de membros',
+      'Cluster em localhost e testes de invariantes de consenso e rebalanceamento',
+    ],
+    lab: 'Construir o cluster replicado em quatro etapas cumulativas: log líder-seguidor com commit por maioria, eleição e termos no estilo Raft, snapshot com compactação e recuperação, e consistent hashing com rebalanceamento.',
+    lessons: [
+      {
+        id: '1-replicacao-log-lider-seguidor',
+        slug: 'replicacao-log-lider-seguidor',
+        title: 'Replicação líder-seguidor e log indexado',
+      },
+      {
+        id: '2-raft-eleicao-termos-commit',
+        slug: 'raft-eleicao-termos-commit',
+        title: 'Raft: termos, eleição e commit',
+      },
+      {
+        id: '3-snapshot-recovery-compactacao',
+        slug: 'snapshot-recovery-compactacao',
+        title: 'Snapshot, recuperação e compactação',
+      },
+      {
+        id: '4-consistent-hashing-rebalanceamento',
+        slug: 'consistent-hashing-rebalanceamento',
+        title: 'Consistent hashing e rebalanceamento',
+      },
+      {
+        id: '5-operacao-membros-testes-seguranca',
+        slug: 'operacao-membros-testes-seguranca',
+        title: 'Operação de membros, cluster em localhost e testes',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
+  'rust-advanced-module-10': {
+    name: 'Módulo 10: Observabilidade, operação e caos',
+    path: 'rust-advanced/rust-module-10',
+    published: true,
+    workloadHours: 4,
+    syllabus: [
+      'Traces, spans, contexto W3C traceparent, propagação e amostragem',
+      'Métricas e histogramas, cardinalidade, RED/USE e SLO',
+      'Logs correlacionados, auditoria e feature flags',
+      'Readiness/liveness, degradação, carga, caos e runbooks',
+      'Operação de incidentes, burn rate e postmortem sem culpa',
+    ],
+    lab: 'Instrumentar o `armazem` em quatro etapas cumulativas: tracing com contexto W3C, métricas/histogramas/SLO, logs/auditoria/feature flags e máquina de estados de operação com experimento de caos determinístico.',
+    lessons: [
+      {
+        id: '1-tracing-spans-w3c-sampling',
+        slug: 'tracing-spans-w3c-sampling',
+        title: 'Traces, spans, contexto W3C e amostragem',
+      },
+      {
+        id: '2-metricas-histogramas-slo',
+        slug: 'metricas-histogramas-slo',
+        title: 'Métricas, histogramas, cardinalidade e SLO',
+      },
+      {
+        id: '3-logs-correlacionados-auditoria-feature-flags',
+        slug: 'logs-correlacionados-auditoria-feature-flags',
+        title: 'Logs correlacionados, auditoria e feature flags',
+      },
+      {
+        id: '4-operacao-readiness-carga-runbooks',
+        slug: 'operacao-readiness-carga-runbooks',
+        title: 'Readiness, liveness, degradação e runbooks',
+      },
+      {
+        id: '5-caos-carga-slo-incidentes',
+        slug: 'caos-carga-slo-incidentes',
+        title: 'Caos, carga, SLO e operação de incidentes',
+      },
+      {
+        id: '6-laboratorio',
+        slug: 'laboratorio',
+        title: 'Laboratório',
+        optional: true,
+      },
+    ],
+  },
 };
 
 export const COURSES = {

@@ -52,9 +52,8 @@ certificados.
 ## E continue estudando
 
 Com o certificado do intermediário em mãos, o próximo passo é a
-[trilha avançada](../rust-advanced/estrutura.md), já em publicação: comece
-pelo
+[trilha avançada](../rust-advanced/estrutura.md), com os 10 módulos publicados
+e o [projeto final opcional](../rust-advanced/projeto-final.md). Comece pelo
 [Módulo 01: Arquitetura de sistemas e APIs em Rust](../rust-advanced/rust-module-1/index.md)
 ou consulte o [conteúdo programático](../rust-advanced/conteudo.md). Cada
-trilha tem o certificado próprio, então a avançada não entra neste PDF. Os
-Módulos 01, 02 e 03 já estão disponíveis; os demais entram em ondas de dois.
+trilha tem o certificado próprio, então a avançada não entra neste PDF.

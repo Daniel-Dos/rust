@@ -93,9 +93,11 @@ line é invalidada nos outros. Se dois contadores ou dois locks frequentemente
 usados caem na mesma cache line (normalmente 64 bytes), eles “brigam” pela
 mesma line mesmo sem compartilhar o mesmo lock. Isso é **false sharing**.
 
-No `ArmazemSharded`, cada `Mutex<BTreeMap<...>>` já é grande o bastante para
-normalmente ocupar sua própria cache line, então o efeito é menor; mas um vetor
-de contadores `AtomicU64` apertados lado a lado pode sofrer. As ferramentas de
+No `ArmazemSharded`, um `Mutex<BTreeMap<...>>` ocupa cerca de 32 bytes na
+plataforma de 64 bits: ainda assim dois shards adjacentes podem dividir a mesma
+cache line de 64 bytes, então não conte com o tamanho do `Mutex` para evitar
+false sharing. Um vetor de contadores `AtomicU64` apertados lado a lado sofre
+do mesmo problema de forma ainda mais clara. As ferramentas de
 diagnóstico e mitigação são:
 
 - medir antes: perfis de CPU e contadores de contenção;

@@ -63,6 +63,8 @@ mostra o caminho futuro, o comportamento atual não mente.
 
 ## Saúde, prontidão e shutdown
 
+Três sinais respondem a perguntas diferentes e não devem ser confundidos:
+
 | Sinal | Pergunta que responde | No `armazem` |
 | --- | --- | --- |
 | liveness | o processo está vivo ou travado? | enquanto o processo responde; não depende de dependência externa |

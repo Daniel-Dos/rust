@@ -64,7 +64,7 @@ Ao final do módulo, você será capaz de:
    mover, emprestar, clonar handles, `Arc`, supertraits `Send + Sync` e por que
    lock guard não atravessa a API.
 4. [Topologia: monólito modular, atores e supervisão](./4-topologia-atores.md):
-   ator dono dos dados, comandos moveis, canais limitados, supervisão e quando
+   ator dono dos dados, comandos móveis, canais limitados, supervisão e quando
    separar em processos.
 5. [Operação como requisito de arquitetura](./5-operacao-arquitetura.md):
    configuração tipada, readiness, encerramento gracioso, erros de borda,
@@ -93,13 +93,14 @@ inteiro compila com a toolchain Rust 1.100 e usa apenas a biblioteca padrão.
 ```mermaid
 flowchart LR
     accTitle: Estágios de evolução do armazem na trilha avançada
-    accDescr: O armazem começa como workspace em memória com porta e CLI no Módulo 01, ganha concorrência no Módulo 02, runtime e protocolo próprios, WAL e FFI, performance, consenso e observabilidade nos módulos seguintes.
+    accDescr: O armazem começa como workspace em memória com porta e CLI no Módulo 01, ganha concorrência no Módulo 02, runtime e protocolo próprios no Módulo 03, protocolo binário no Módulo 04, persistência com WAL no Módulo 05, unsafe, FFI e mmap no Módulo 06 e performance no Módulo 07; sistemas distribuídos e observabilidade fecham a trilha nos Módulos 08 a 10.
     M1["Módulo 01: workspace, porta e CLI em memória"] --> M2["Módulo 02: sharding, atomics e atores"]
-    M2 --> M3["Async internals e runtime próprio"]
-    M3 --> M4["Protocolo binário sobre TCP"]
-    M4 --> M5["WAL, mmap e FFI"]
-    M5 --> M6["Performance e data-oriented design"]
-    M6 --> M7["Consenso, replicação e observabilidade"]
+    M2 --> M3["Módulo 03: async, runtime próprio e reactor"]
+    M3 --> M4["Módulo 04: protocolo binário sobre TCP"]
+    M4 --> M5["Módulo 05: WAL, fsync e recuperação"]
+    M5 --> M6["Módulo 06: unsafe, memória, FFI e mmap"]
+    M6 --> M7["Módulo 07: performance e data-oriented design"]
+    M7 --> M8["Módulos 08 a 10: distribuídos e observabilidade"]
 ```
 
 ## Infraestrutura local
@@ -200,6 +201,23 @@ shutdown: encerrado=true operações=4 erros=0
 O Módulo 02 parte exatamente deste workspace e substitui o `Mutex` único por
 shards, contadores atômicos e fila limitada, mantendo a porta `Armazem` e o
 formato dos comandos da CLI.
+
+## Fontes usadas
+
+As aulas conferiram comportamento e APIs em:
+
+- [Rust Book, capítulo 7: gerenciando projetos que crescem](https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html):
+  packages, crates, módulos e caminhos;
+- [Cargo Book: Workspaces](https://doc.rust-lang.org/cargo/reference/workspaces.html)
+  e [Features](https://doc.rust-lang.org/cargo/reference/features.html):
+  `[workspace.dependencies]`, unificação de features e features aditivas;
+- [Rust Reference: Visibility and privacy](https://doc.rust-lang.org/reference/visibility-and-privacy.html)
+  e [Trait implementation coherence](https://doc.rust-lang.org/reference/items/implementations.html#trait-implementation-coherence):
+  visibilidade, regra do órfão e coerência de traits;
+- [Cargo Book: SemVer compatibility](https://doc.rust-lang.org/cargo/reference/semver.html):
+  mudanças compatíveis e breaking na API pública;
+- [Rust Edition Guide](https://doc.rust-lang.org/stable/edition-guide/): edition
+  2024.
 
 ## O que vem depois
 

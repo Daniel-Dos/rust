@@ -55,6 +55,8 @@ mais frequência.
 
 ## Roteiro
 
+O roteiro abaixo liga cada aula ao arquivo de exemplo correspondente no site:
+
 | Aula | Tema | Código no site |
 | --- | --- | --- |
 | 1 | [Durabilidade e `fsync`](./1-durabilidade-fsync.md) | `code/mod23/durabilidade.rs` |
@@ -63,7 +65,7 @@ mais frequência.
 | 4 | [Índice LSM e compactação](./4-indice-lsm.md) | `code/mod23/lsm.rs` |
 | 5 | [Testes de crash e corrupção](./5-testes-crash.md) | `code/mod23/crash_testes.rs` |
 | 6 | [Laboratório](./6-laboratorio.md) | `code/mod23/lab/` |
-| 7 | [Conclusão](./7-conclusao.md) | |
+| 7 | [Conclusão](./7-conclusao.md) | - |
 
 ## O que você vai construir
 

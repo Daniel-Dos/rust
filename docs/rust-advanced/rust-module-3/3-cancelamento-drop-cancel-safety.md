@@ -111,7 +111,7 @@ no future**.
 
 | Situação | Cancel-safe? | Como garantir |
 | --- | --- | --- |
-| `inserir` já concluiu no store | sim, o efeito é atômico pela porta | trate a operação como idempotente quando houver retry |
+| `inserir` já concluiu no store | sim: o efeito já aconteceu e não há estado parcial para desfazer | trate a operação como idempotente quando houver retry |
 | leitura de linha com buffer local | não | mantenha o buffer no objeto persistente da conexão |
 | `timeout` em torno de uma gravação parcial | depende | grave até o fim com estado próprio ou aceite repetir idempotente |
 | `Sleep`/timer | sim | o timer é removido no `Drop` do `Sleep` |

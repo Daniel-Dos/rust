@@ -1,0 +1,18 @@
+[package]
+name = "armazem-client"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+armazem-proto = { path = "../armazem-proto" }
+
+[dev-dependencies]
+armazem-runtime = { path = "../armazem-runtime" }
+armazem-server = { path = "../armazem-server" }
+armazem-persist = { path = "../armazem-persist" }

@@ -1,0 +1,16 @@
+[package]
+name = "armazem-store"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+armazem-core = { path = "../armazem-core" }
+
+[dev-dependencies]
+loom = "0.7.3"

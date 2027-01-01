@@ -54,7 +54,7 @@ Os tipos do `mio` que aparecem no caminho:
 
 | Peça | Papel |
 | --- | --- |
-| `Poll` | laço de espera do sistema operacional; `poll` recebe `Events` e timeout |
+| `Poll` | objeto que espera eventos do sistema operacional; `poll(&mut Events, timeout)` bloqueia até evento ou timeout |
 | `Registry` | registro/remoção de fontes com `Token` e `Interest` |
 | `Token` | identifica a fonte no evento; o runtime gera um token único por socket |
 | `Interest::READABLE` / `WRITABLE` | que tipo de readiness a fonte quer observar |
@@ -66,10 +66,28 @@ partir de `1` com um `AtomicUsize`.
 
 ## O exemplo com `mio`
 
-O snippet abaixo cria um `Poll`, vincula um `TcpListener` em `127.0.0.1:0`,
-registra o listener no token 1 e espera um evento de aceitação. Depois que o
-cliente conecta, o stream aceito é registrado no token 2 e o loop só lê quando
-o reactor avisa que há bytes.
+O esqueleto de uso do `mio` é pequeno: criar o `Poll`, registrar cada fonte
+com um `Token` e um `Interest`, e chamar `poll` num laço para receber eventos:
+
+```rust showLineNumbers
+let mut poll = Poll::new()?;
+let mut eventos = Events::with_capacity(64);
+poll.registry()
+    .register(&mut listener, Token(1), Interest::READABLE)?;
+
+loop {
+    poll.poll(&mut eventos, proximo_timeout)?;
+    for evento in &eventos {
+        // o reactor procura o waker associado a `evento.token()`
+        // e chama `wake()` fora de qualquer lock
+    }
+}
+```
+
+O snippet completo abaixo cria um `Poll`, vincula um `TcpListener` em
+`127.0.0.1:0`, registra o listener no token 1 e espera um evento de aceitação.
+Depois que o cliente conecta, o stream aceito é registrado no token 2 e o loop
+só lê quando o reactor avisa que há bytes.
 
 <InteractiveCodeSnippet
     src="code/mod21/reactor-mio.rs"

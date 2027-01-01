@@ -44,7 +44,7 @@ Todo quadro, dos dois lados, começa com os mesmos 16 bytes:
 | 6 | `flags` | 2 | bits opcionais; reservado para extensões compatíveis |
 | 8 | `id` | 4 | correlação entre requisição e resposta |
 | 12 | `tamanho` | 4 | bytes do payload; não inclui o cabeçalho |
-| 16 | `payload` | `tamanho` | campos do opcode, em big-endian |
+| 16 | `payload` | `tamanho` | campos do opcode; inteiros em big-endian, chaves e valores como bytes crus |
 
 Todos os inteiros vão em **big-endian** (ordem de rede), com `to_be_bytes` para
 escrever e `from_be_bytes` para ler. A escolha é convenção: o que importa é
@@ -57,6 +57,9 @@ zero pode ser usado em mensagens que não respondem a uma requisição, como um
 `HELLO`; requisições de dados usam ids diferentes.
 
 ## Opcodes e payloads da versão 1
+
+A versão 1 define opcodes de controle, de dados e de resposta; o payload de
+cada um é:
 
 | Opcode | Nome | Direção | Payload |
 | --- | --- | --- | --- |

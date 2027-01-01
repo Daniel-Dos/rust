@@ -1,0 +1,30 @@
+[package]
+name = "mod26-aulas"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "aula-falhas-retry"
+path = "exemplos/falhas_retry.rs"
+
+[[bin]]
+name = "aula-relogios"
+path = "exemplos/relogios.rs"
+
+[[bin]]
+name = "aula-consistencia"
+path = "exemplos/consistencia.rs"
+
+[[bin]]
+name = "aula-quorum-lease"
+path = "exemplos/quorum_lease.rs"
+
+[[bin]]
+name = "aula-injecao-falhas"
+path = "exemplos/injecao_falhas.rs"

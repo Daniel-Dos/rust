@@ -64,13 +64,16 @@ tiver um `&mut Self` livre; por isso `poll` recebe `Pin<&mut Self>`.
 
 ## `Pin` e `Unpin` em uma tabela
 
+A tabela resume o que cada construção garante; note que `Pin` é uma promessa
+sobre o endereço, não um tipo mágico que impede todo movimento:
+
 | Tipo/operação | O que garante |
 | --- | --- |
 | `Pin<&mut T>` | promete que `T` não será movido enquanto esse pin existir (se `T: !Unpin`) |
 | `Pin<Box<T>>` | aloca `T` no heap e mantém o endereço estável até o `Box` morrer |
 | `std::pin::pin!(x)` | fixa `x` no stack pelo escopo atual; não pode ser movido depois |
 | `T: Unpin` | mover `T` é seguro mesmo depois de “pinado”; `Pin<&mut T>` libera `get_mut()` |
-| `T: !Unpin` | precisa de `Box::pin`/`pin!` para virar um future pollável; o tipo opta por ficar fixo |
+| `T: !Unpin` | precisa ser fixado com `Box::pin`/`pin!` antes de ser pollado; o tipo opta por não ser movido depois de pinado |
 
 `Unpin` é uma promessa **segura** que o tipo faz: “eu não me importo de ser
 movido, mesmo depois de pinado”. A maioria dos tipos de dados (`u32`, `String`,
@@ -97,8 +100,11 @@ futuro fixado no stack
 
 Para `!Unpin`, `Pin<&mut T>` não oferece `DerefMut`: você não consegue um
 `&mut T` livre, porque isso permitiria `std::mem::swap` e moveria o valor. O
-que existe é `Pin::as_mut`, `Pin::set` apenas em casos com `Unpin`, e métodos
-que aceitam `Pin<&mut Self>`. Projetar um campo pinado de uma struct própria
+que existe é `Pin::as_mut`, métodos que aceitam `Pin<&mut Self>` e `Pin::set`.
+`Pin::set` está disponível também para `!Unpin`: ele sobrescreve o valor no
+mesmo endereço, executando o `Drop` do valor anterior antes, sem mover a
+memória pinada. Quem exige `T: Unpin` é `Pin::get_mut`, que entrega um `&mut T`
+livre. Projetar um campo pinado de uma struct própria
 sem `unsafe` exige cuidado (ou crates como `pin-project`); a projeção manual
 com `unsafe` fica para o Módulo 06.
 

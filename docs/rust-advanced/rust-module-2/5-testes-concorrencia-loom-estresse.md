@@ -72,14 +72,35 @@ deadlocks, mas não cobre todas as ordens possíveis. Para isso entra o modelo.
 O crate `loom` substitui os tipos de sincronização e o escalonador por versões
 que exploram diferentes execuções válidas de um trecho pequeno. O código testado
 precisa usar os tipos do `loom` (`loom::sync::Arc`, `loom::sync::atomic`,
-`loom::thread`) dentro de `loom::model(|| ...)`.
+`loom::thread`) dentro de `loom::model(|| ...)`. A estrutura mínima é:
+
+```rust showLineNumbers
+#[test]
+fn dois_incrementos_somam_dois() {
+    loom::model(|| {
+        let contador = loom::sync::Arc::new(
+            loom::sync::atomic::AtomicUsize::new(0),
+        );
+        let primeiro = loom::sync::Arc::clone(&contador);
+        let t1 = loom::thread::spawn(move || incrementar(&primeiro));
+        // segunda thread, joins e assert_eq!(contador.load(...), 2)
+    });
+}
+```
+
+Em um crate real, a mesma função costuma ser compilada com tipos diferentes
+conforme `cfg(loom)`: `use loom::sync::...` quando `loom` está ativo e
+`use std::sync::...` no build normal. Sem essa troca, o modelo não enxerga as
+operações feitas direto em `std::sync`.
 
 <InteractiveCodeSnippet
     src="code/mod20/loom-modelo.rs"
     allowExecute={false}
     allowEdit={true} />
 
-No workspace do módulo, o modelo é um teste de integração de `armazem-store`:
+No workspace do repositório de códigos (`lets-rust-codigo/avancado/mod20`,
+espelhado em `static/code/mod20`), o modelo é um teste de integração de
+`armazem-store`:
 
 ```bash showLineNumbers
 cd lets-rust-codigo/avancado/mod20

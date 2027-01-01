@@ -105,7 +105,7 @@ mensagens de erro melhores.
 Agora que você sabe o que cada `$x:...` aceita, dá para combinar formatos. Uma
 macro pode ter várias regras; o compilador tenta os braços **na ordem** e usa o
 primeiro que casa. Por exemplo, um rótulo que aceite um nome, um número ou um par
-valor/unidade precisa de três formatos — uma função não daria conta dessa
+valor/unidade precisa de três formatos: uma função não daria conta dessa
 variedade de sintaxe:
 
 ```rust showLineNumbers
@@ -184,7 +184,7 @@ No snippet acima, tente:
 `quadrado!` e `total!` existem só para mostrar a sintaxe. Em código real,
 calcular valores é trabalho de função: ela é testável, aparece no autocomplete
 e devolve mensagem de erro melhor. A expansão repete os tokens:
-`quadrado!(proximo())` chamaria `proximo()` duas vezes — outro motivo para
+`quadrado!(proximo())` chamaria `proximo()` duas vezes, outro motivo para
 preferir função. O critério completo está na
 [aula 5](./5-ecossistema-quando-nao-usar.md).
 :::

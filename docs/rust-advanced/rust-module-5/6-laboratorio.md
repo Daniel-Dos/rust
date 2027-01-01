@@ -84,17 +84,19 @@ no `Put`, `valor_len u32`. Segmentos são `wal-000000000001.log` em diante;
 snapshot é `snapshot.bin` com magic `ARMS`, último LSN, entradas e CRC.
 
 :::info[Código inicial e solução]
-Os arquivos abaixo são autossuficientes, com testes embutidos, e rodam com
-`rustc` sem depender do workspace. Use-os como referência de layout e de
-comportamento. No workspace, separe o codec em `armazem-wal/src/lib.rs`, a
-camada persistente em `armazem-persist/src/lib.rs`, ligue o `armazem-server`
-com `--data-dir` e `--fsync` e acrescente `verificar` à CLI.
+Os snippets marcados como “inicial” têm `TODO` e não passam nos testes até você
+resolver. Os snippets de solução são arquivos autossuficientes, com testes
+embutidos, e rodam com `rustc` sem depender do workspace. Use-os como
+referência de layout e de comportamento. No workspace, separe o codec em
+`armazem-wal/src/lib.rs`, a camada persistente em
+`armazem-persist/src/lib.rs`, ligue o `armazem-server` com `--data-dir` e
+`--fsync` e acrescente `verificar` à CLI.
 
 O workspace Cargo pronto, com `armazem-wal`, `armazem-persist`,
 `armazem-server`, `armazem-cli`, `aulas` e os testes, está em
 [`static/code/mod23/projeto`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod23/projeto)
-(e espelhado em `lets-rust-codigo/avancado/mod23`). As soluções isoladas
-continuam em `static/code/mod23/lab/`.
+(e espelhado em `lets-rust-codigo/avancado/mod23`). Os códigos iniciais e as
+soluções isoladas ficam em `static/code/mod23/lab/`.
 :::
 
 ## Exercícios
@@ -120,12 +122,22 @@ continuam em `static/code/mod23/lab/`.
   5. Escreva testes para ida e volta, corte em todos os bytes da cauda, byte
      alterado no meio, LSN repetido e tipo desconhecido.
 
-  Solução de referência:
+  Código inicial:
+
+  <InteractiveCodeSnippet
+      src="code/mod23/lab/passo-1-wal-formato-inicial.rs"
+      allowExecute={false}
+      allowEdit={false} />
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
 
   <InteractiveCodeSnippet
       src="code/mod23/lab/passo-1-wal-formato-solucao.rs"
       allowExecute={false}
       allowEdit={false} />
+
+  </details>
 
   **Validação:**
 
@@ -159,12 +171,22 @@ continuam em `static/code/mod23/lab/`.
   5. Teste reabertura com `put` e `delete`, truncamento da cauda e corrupção
      no meio. Use diretório temporário único por teste.
 
-  Solução de referência:
+  Código inicial:
+
+  <InteractiveCodeSnippet
+      src="code/mod23/lab/passo-2-store-persistente-inicial.rs"
+      allowExecute={false}
+      allowEdit={false} />
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
 
   <InteractiveCodeSnippet
       src="code/mod23/lab/passo-2-store-persistente-solucao.rs"
       allowExecute={false}
       allowEdit={false} />
+
+  </details>
 
   **Validação:**
 
@@ -197,12 +219,22 @@ continuam em `static/code/mod23/lab/`.
   5. Teste snapshot com novos registros depois, segmento descartado,
      snapshot corrompido e cauda truncada no último segmento.
 
-  Solução de referência:
+  Código inicial:
+
+  <InteractiveCodeSnippet
+      src="code/mod23/lab/passo-3-snapshot-inicial.rs"
+      allowExecute={false}
+      allowEdit={false} />
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
 
   <InteractiveCodeSnippet
       src="code/mod23/lab/passo-3-snapshot-solucao.rs"
       allowExecute={false}
       allowEdit={false} />
+
+  </details>
 
   **Validação:**
 
@@ -235,12 +267,22 @@ continuam em `static/code/mod23/lab/`.
   5. No workspace, ligue `Persistente` ao `armazem-server` com `--data-dir`,
      exponha `verificar` no `armazem-cli` e rode `cargo test --workspace`.
 
-  Solução de referência:
+  Código inicial:
+
+  <InteractiveCodeSnippet
+      src="code/mod23/lab/passo-4-crash-corrupcao-inicial.rs"
+      allowExecute={false}
+      allowEdit={false} />
+
+  <details>
+  <summary>Solução de referência (tente antes de abrir)</summary>
 
   <InteractiveCodeSnippet
       src="code/mod23/lab/passo-4-crash-corrupcao-solucao.rs"
       allowExecute={false}
       allowEdit={false} />
+
+  </details>
 
   **Validação:**
 

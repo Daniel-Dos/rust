@@ -1,0 +1,20 @@
+[package]
+name = "armazem-service"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+armazem-core = { path = "../armazem-core" }
+armazem-import = { path = "../armazem-import" }
+armazem-obs = { path = "../armazem-obs" }
+armazem-persist = { path = "../armazem-persist" }
+armazem-store = { path = "../armazem-store" }
+armazem-cluster = { path = "../armazem-cluster" }
+armazem-dist = { path = "../armazem-dist" }
+armazem-wal = { path = "../armazem-wal" }

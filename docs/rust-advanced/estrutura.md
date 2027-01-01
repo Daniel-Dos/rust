@@ -9,8 +9,8 @@ A trilha avançada é para quem já domina a linguagem e quer projetar e operar
 sistemas Rust de verdade: arquitetura e APIs, concorrência de baixo nível,
 internals de `async`, redes, persistência com WAL, `unsafe` e FFI, performance
 data-oriented, sistemas distribuídos e observabilidade. São **10 módulos**
-(`mod19` a `mod28` em `static/code/`); os Módulos 01 a 04 já estão
-publicados e os demais entram em ondas de dois.
+(`mod19` a `mod28` em `static/code/`); os Módulos 01 a 10 estão publicados e
+a trilha avançada está completa.
 
 :::warning[Pré-requisito]
 Conclua a [trilha básica](../rust-basic/estrutura.md) e a
@@ -70,21 +70,33 @@ quando a trilha for concluída.
    [índice do módulo](./rust-module-5/index.md)): durabilidade e `fsync`,
    formato do WAL com CRC32C, segmentos, snapshot atômico, replay idempotente,
    índice LSM com compactação e testes de crash com disco simulado.
-6. **Módulo 06: `unsafe`, memória e FFI**, planejado: contratos de `unsafe`,
-   UB, `MaybeUninit`/`ManuallyDrop`, layout, `repr(C)`, abstrações seguras,
-   FFI com C (`cc`), ownership na travessia e `mmap` com `memmap2`.
-7. **Módulo 07: Performance de baixo nível e data-oriented design**, planejado:
-   cache lines, SoA/AoS, false sharing, arenas, `Bytes`/`Cow`/`SmallVec`,
-   parsing zero-copy, SIMD, PGO e cachegrind.
+6. **Módulo 06: `unsafe`, memória e FFI**, disponível (veja o
+   [índice do módulo](./rust-module-6/index.md)): contratos de `unsafe` e UB,
+   `MaybeUninit`/`ManuallyDrop`, layout com `repr(C)`, abstrações seguras e
+   auditoria de `Send`/`Sync`, FFI com C via `cc`, ownership na travessia,
+   callbacks com `catch_unwind` e `mmap` com `memmap2`.
+7. **Módulo 07: Performance de baixo nível e data-oriented design**, disponível
+   (veja o [índice do módulo](./rust-module-7/index.md)): cache lines, AoS
+   versus SoA, padding, false sharing, arenas, `Bytes`/`Cow`/`SmallVec`,
+   parsing zero-copy com `memchr`, SIMD com detecção em runtime e fallback,
+   PGO, BOLT, cachegrind e laboratório do `armazem-fast` com medição contra
+   baseline.
 8. **Módulo 08: Sistemas distribuídos I (falhas, tempo e consistência)**,
-   planejado: timeout, retry idempotente, jitter, circuit breaker, relógios
-   Lamport/HLC, consistência, quórum, leases e fencing.
+   disponível (veja o [índice do módulo](./rust-module-8/index.md)): timeout,
+   retry idempotente, jitter, circuit breaker, relógios Lamport/HLC,
+   linearizabilidade, consistência, CAP, quórum, leases, fencing e testes
+   determinísticos com injeção de falhas.
 9. **Módulo 09: Sistemas distribuídos II (replicação, consenso e
-   rebalanceamento)**, planejado: líder-seguidor, log de replicação, Raft,
-   snapshot e replay, consistent hashing, membros e split-brain.
-10. **Módulo 10: Observabilidade, operação e caos**, planejado: OpenTelemetry,
-    spans e contexto W3C, métricas e histogramas, RED/USE e SLO, logs
-    correlacionados, readiness/liveness e cenário de caos.
+   rebalanceamento)**, disponível (veja o
+   [índice do módulo](./rust-module-9/index.md)): líder-seguidor, log de
+   replicação, `commit_index` e `applied_index`, Raft com termos/eleição/commit,
+   snapshot, recuperação, compactação, consistent hashing, nós virtuais,
+   migração e operação de membros.
+10. **Módulo 10: Observabilidade, operação e caos**, disponível (veja o
+    [índice do módulo](./rust-module-10/index.md)): traces e contexto W3C,
+    métricas e histogramas, cardinalidade, RED/USE, SLI/SLO, burn rate, logs
+    correlacionados, auditoria, feature flags, readiness/liveness,
+    degradação, carga, runbooks, experimentos de caos e postmortem.
 
 A [ementa completa](./conteudo.md) detalha o conteúdo e o laboratório de cada
 módulo. Siga na ordem: cada módulo assume o estado deixado pelo anterior.
@@ -104,5 +116,30 @@ módulo. Siga na ordem: cada módulo assume o estado deixado pelo anterior.
 6. Torne o `armazem` durável no Módulo 05 e compare com os códigos em
    [`static/code/mod23`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod23)
    e com [`lets-rust-codigo/avancado/mod23`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod23).
-7. Acompanhe as próximas ondas da trilha: o Módulo 06 entra com `unsafe`,
-   memória e FFI.
+7. Encapsule `unsafe`, atravesse a FFI com C e leia por `mmap` no Módulo 06
+   e compare com os códigos em
+   [`static/code/mod24`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod24)
+   e com [`lets-rust-codigo/avancado/mod24`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod24).
+8. Otimize o caminho quente do `armazem` no Módulo 07 e compare com os códigos
+   em
+   [`static/code/mod25`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod25)
+   e com
+   [`lets-rust-codigo/avancado/mod25`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod25).
+9. Construa o cluster simulado no Módulo 08 e compare com os códigos em
+   [`static/code/mod26`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod26)
+   e com
+   [`lets-rust-codigo/avancado/mod26`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod26).
+10. Construa o cluster replicado no Módulo 09 e compare com os códigos em
+    [`static/code/mod27`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod27)
+    e com
+    [`lets-rust-codigo/avancado/mod27`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod27).
+
+11. Instrumente, opere e teste o caos no Módulo 10 e compare com os códigos em
+    [`static/code/mod28`](https://github.com/Daniel-Dos/rust/tree/main/static/code/mod28)
+    e com
+    [`lets-rust-codigo/avancado/mod28`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/avancado/mod28).
+
+A trilha avançada está completa. O
+[projeto final opcional](./projeto-final.md) integra todas as peças em um único
+serviço `armazem`, com CLI e servidor compartilhando a mesma camada de
+aplicação, cluster TCP e observabilidade no caminho real.

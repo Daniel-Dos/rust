@@ -227,6 +227,9 @@ está nas aulas e no laboratório.
 
 ## O que vem depois
 
-Veja também a [ementa completa](../conteudo.md) e a
+O próximo módulo é o
+[Módulo 05: Persistência de baixo nível](../rust-module-5/index.md), que troca o
+store em memória por WAL com `fsync`, segmentos, snapshot e recuperação. Veja
+também a [ementa completa](../conteudo.md) e a
 [estrutura da trilha](../estrutura.md). Comece pela
 [Aula 1: Do stream ao frame](./1-stream-framing.md).

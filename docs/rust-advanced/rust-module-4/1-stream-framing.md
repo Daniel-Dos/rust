@@ -38,6 +38,9 @@ receptor descobre onde cada mensagem começa e termina?**
 
 ## TCP entrega um stream, UDP entrega datagramas
 
+A diferença prática entre os dois protocolos começa no que cada um entrega à
+aplicação:
+
 | Característica | TCP | UDP |
 | --- | --- | --- |
 | Unidade entregue | fluxo de bytes | datagrama |
@@ -72,6 +75,8 @@ onde cada quadro termina. Essa regra é do protocolo, não do sistema
 operacional.
 
 ## Três jeitos de marcar o fim de um quadro
+
+Há três famílias clássicas de framing, cada uma com um trade-off diferente:
 
 | Framing | Como funciona | Vantagem | Limitação |
 | --- | --- | --- | --- |

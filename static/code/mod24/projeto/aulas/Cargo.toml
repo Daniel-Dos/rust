@@ -1,0 +1,37 @@
+[package]
+name = "mod24-aulas"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+memmap2 = "0.9"
+
+[[bin]]
+name = "aula-unsafe-contratos"
+path = "exemplos/unsafe_contratos.rs"
+
+[[bin]]
+name = "aula-layout-maybeuninit"
+path = "exemplos/layout_maybeuninit.rs"
+
+[[bin]]
+name = "aula-wrapper-seguro"
+path = "exemplos/wrapper_seguro.rs"
+
+[[bin]]
+name = "aula-ffi-minimo"
+path = "exemplos/ffi_minimo.rs"
+
+[[bin]]
+name = "aula-ffi-c"
+path = "exemplos/ffi_c.rs"
+
+[[bin]]
+name = "aula-mmap-seguro"
+path = "exemplos/mmap_seguro.rs"

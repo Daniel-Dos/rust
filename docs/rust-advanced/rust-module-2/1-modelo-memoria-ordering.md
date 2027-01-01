@@ -33,6 +33,9 @@ parte desse lock por contadores atômicos e shards, a pergunta vira explícita:
 
 ## O que uma operação atômica garante
 
+Antes de escolher um `Ordering`, vale separar três garantias que costumam ser
+confundidas:
+
 | Garantia | O que significa | O que não significa |
 | --- | --- | --- |
 | atomicidade | o `load`/`store`/`fetch_add` acontece por inteiro, sem leitura rasgada | que os dados vizinhos também estão protegidos |
@@ -66,6 +69,9 @@ dois. As origens mais comuns no `armazem` são:
 - **início do processo:** a inicialização anterior às threads já está visível.
 
 ## As cinco ordens
+
+Cada `Ordering` combina um subconjunto dessas garantias; a coluna da direita
+mostra onde ele costuma aparecer no `armazem`:
 
 | `Ordering` | Para que serve | Onde aparece no código |
 | --- | --- | --- |

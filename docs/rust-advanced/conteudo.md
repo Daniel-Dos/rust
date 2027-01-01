@@ -8,8 +8,8 @@ sidebar_label: Conteúdo programático
 Pré-requisito de toda a trilha: a **trilha básica completa** (Módulos 01 a 10) e
 a **trilha intermediária completa** (Módulos 01 a 10). O projeto condutor é o
 **`armazem`**, um serviço de chave-valor com motor de armazenamento próprio,
-construído incrementalmente ao longo de 10 módulos. Os Módulos 01 a 05
-estão publicados; os demais entram em ondas de dois.
+construído incrementalmente ao longo de 10 módulos. Os Módulos 01 a 10
+estão publicados e a trilha avançada está completa.
 
 ## [Módulo 01: Arquitetura de sistemas e APIs em Rust](./rust-module-1/index.md)
 
@@ -19,7 +19,7 @@ estão publicados; os demais entram em ondas de dois.
   `#[must_use]`, trait selada, erros nomeados e o que quebra compatibilidade
 - Ownership como fronteira de concorrência: mover, emprestar, handles `Clone`,
   `Arc`, `Send + Sync` na porta e lock guard fora da API
-- Topologia: monólito modular, ator com estado privado, comandos moveis, canal
+- Topologia: monólito modular, ator com estado privado, comandos móveis, canal
   limitado, backpressure, supervisão e quando separar processos
 - Operação como requisito de arquitetura: configuração tipada, liveness,
   readiness, shutdown gracioso, erros de borda, observabilidade e ADRs
@@ -116,83 +116,114 @@ Evoluir o `armazem` com `armazem-wal` e `armazem-persist`: WAL com CRC,
 
 ---
 
-## Módulo 06: `unsafe`, memória e FFI (planejado)
+## [Módulo 06: `unsafe`, memória e FFI](./rust-module-6/index.md)
 
-- Contratos de `unsafe`, UB e por que `unsafe` deve ser encapsulado
-- `MaybeUninit`, `ManuallyDrop`, `repr(C)`, alinhamento e padding
-- Abstrações seguras com `unsafe` interno e auditoria de `Send`/`Sync`
-- FFI com C via `cc`: ownership na travessia, callbacks, `catch_unwind`,
-  `bindgen` e `mmap` com `memmap2`
+- Contratos de `unsafe`, UB e por que `unsafe` deve ser encapsulado em uma
+  API segura, com `SAFETY` e `#![deny(unsafe_op_in_unsafe_fn)]`
+- `MaybeUninit`, `ManuallyDrop`, `#[repr(C)]`, `offset_of!`, alinhamento,
+  padding e inicialização campo a campo
+- Abstrações seguras com `UnsafeCell`, máquina de estados em atomics,
+  publicação `Release`/`Acquire` e auditoria de `Send`/`Sync`
+- FFI com C via `cc`: `CString`/`CStr`, ownership na travessia, callbacks
+  `extern "C"`, `catch_unwind` antes da ABI, `bindgen` e atributos `unsafe` da
+  edition 2024
+- `mmap` com `memmap2`: arquivo vazio, contrato de imutabilidade, risco de
+  `SIGBUS`, validação de limites e leitura de snapshot/segmentos
 
 ### 📌 Laboratório
 
-WAL com `mmap` e wrapper 100% seguro sobre uma pequena lib C local de
-checksum/compressão.
+Evoluir o `armazem` com `armazem-ffi` (wrapper 100% seguro sobre lib C local
+de CRC32C e compressão RLE) e `armazem-mmap` (leitura de segmentos e snapshot
+por `mmap`), snapshot v2 comprimido `ARMZ` com leitura retrocompatível de
+`ARMS`, flag `--mmap` na CLI e no servidor, e testes de robustez com corte em
+toda a cauda e corrupção no meio.
 
 ---
 
-## Módulo 07: Performance de baixo nível e data-oriented design (planejado)
+## [Módulo 07: Performance de baixo nível e data-oriented design](./rust-module-7/index.md)
 
-- Cache lines, SoA/AoS, layout de structs e false sharing
-- Arenas, `Bytes`/`Cow`/`SmallVec`, alocação no caminho quente
-- Parsing zero-copy e `memchr`
-- SIMD/`std::arch`, autovectorização, detecção em runtime, PGO, BOLT e
-  cachegrind
+- Cache lines, localidade espacial, AoS versus SoA, padding, alinhamento e
+  false sharing
+- Alocação no caminho quente: arenas com offsets, `Cow`, `SmallVec` e `Bytes`
+- Parsing zero-copy com fatias, validação de limites sem pânico e `memchr`
+- SIMD com `std::arch`, `#[target_feature]`, autovectorização, detecção em
+  runtime e fallback portátil
+- Medição com baseline, oráculo de equivalência, aquecimento, `black_box`,
+  amostras e mediana; `cachegrind`, `cargo asm`, PGO e BOLT
 
 ### 📌 Laboratório
 
-Otimizar o parsing e o checksum do log/índice do `armazem` contra baseline
-medido.
+Otimizar o caminho quente do `armazem` contra o baseline do `armazem-wal`:
+CRC32C com SSE4.2 e fallback, parsing zero-copy do WAL, índice compacto SoA
+com busca binária e benchmark `armazem-bench` com aquecimento e mediana.
 
 ---
 
-## Módulo 08: Sistemas distribuídos I (falhas, tempo e consistência) (planejado)
+## [Módulo 08: Sistemas distribuídos I (falhas, tempo e consistência)](./rust-module-8/index.md)
 
-- Modelos de falha, timeout, retry idempotente, jitter e circuit breaker
-- Relógios monotônicos versus wall clock, Lamport e HLC
-- Linearizabilidade, consistência causal, eventual e CAP na prática
-- Quórum, leases, fencing tokens e testes com injeção de falhas
+- Modelos de falha, timeout, deadline, retry idempotente, backoff com jitter e
+  circuit breaker
+- Relógios monotônicos versus relógio de parede, Lamport e HLC
+- Linearizabilidade, consistência causal, eventual e CAP/PACELC na prática
+- Quórum de escrita e leitura (`W + R > N`), leases com expiração e fencing
+  tokens
+- Testes determinísticos com relógio manual, rede simulada com falhas e
+  invariantes
 
 ### 📌 Laboratório
 
-Cluster simulado do `armazem` com quórum de escrita, leases com expiração e
-fencing.
+Construir o cluster simulado do `armazem` em quatro etapas: transporte e
+relógio determinísticos, quórum de escrita/leitura, leases com expiração e
+fencing tokens, e injeção de falhas com cenário completo reproduzível.
 
 ---
 
-## Módulo 09: Sistemas distribuídos II (replicação, consenso e rebalanceamento) (planejado)
+## [Módulo 09: Sistemas distribuídos II (replicação, consenso e rebalanceamento)](./rust-module-9/index.md)
 
-- Líder-seguidor, log de replicação, `applied_index` e snapshot
-- Raft: termos, eleição, commit e propriedades de segurança
-- Recovery, replay e compactação de log
-- Consistent hashing, virtual nodes, migração e operação de membros
+- Replicação de máquina de estados: líder-seguidor, log com índice e termo,
+  `commit_index` e `applied_index`
+- Raft: termos, eleição, voto com log atualizado, log matching, commit por
+  maioria e propriedades de segurança
+- Snapshot com checksum, compactação do log, recuperação e seguidor atrasado
+- Consistent hashing com nós virtuais, plano de migração e operação de
+  membros
+- Operação de membros, cluster em `localhost` e testes de invariantes
 
 ### 📌 Laboratório
 
-Nós replicados em `localhost`: eleição, replicação do log, snapshot e
-rebalanceamento.
+Construir o cluster replicado em quatro etapas cumulativas: log líder-seguidor
+com commit por maioria, eleição e termos no estilo Raft, snapshot com
+compactação e recuperação, e consistent hashing com rebalanceamento, com
+roteiro de integração em transporte TCP de `localhost`.
 
 ---
 
-## Módulo 10: Observabilidade, operação e caos (planejado)
+## [Módulo 10: Observabilidade, operação e caos](./rust-module-10/index.md)
 
-- OpenTelemetry: traces, spans, contexto W3C, propagação e sampling
-- Métricas e histogramas, cardinalidade, RED/USE e SLO
-- Logs correlacionados, auditoria e feature flags
-- Readiness/liveness, degradação, carga, caos e runbooks
+- Traces, spans, contexto W3C `traceparent`, propagação e estratégias de
+  amostragem
+- Métricas e histogramas, cardinalidade, RED/USE, SLI/SLO, orçamento de erro
+  e burn rate
+- Logs estruturados correlacionados, redação de dados sensíveis, auditoria e
+  feature flags com rollout determinístico
+- Readiness, liveness, modos de degradação, limite de carga, drenagem e
+  runbooks
+- Experimentos de caos, testes de carga, operação de incidentes e postmortem
+  sem culpa
 
 ### 📌 Laboratório
 
-Cluster com OpenTelemetry, Prometheus, logs correlacionados, health checks e
-cenário de caos.
+Instrumentar o `armazem` em quatro etapas cumulativas: tracing com contexto
+W3C, métricas/histogramas/SLO, logs/auditoria/feature flags e máquina de
+estados de operação com experimento de caos determinístico.
 
 ---
 
 ## Projeto final (opcional)
 
-Quando os 10 módulos estiverem publicados, o
-[projeto final](./estrutura.md) integra tudo no `armazem` completo: WAL com
-`mmap` e FFI, índice otimizado, cluster replicado com consenso, sharding,
-benchmarks e observabilidade. A solução de referência fica em
+Os 10 módulos estão publicados e o
+[projeto final](./projeto-final.md) integra tudo no `armazem` completo: WAL com
+`mmap` e FFI, índice otimizado, cluster replicado com consenso sobre TCP,
+sharding, perfil rápido, benchmarks e observabilidade no serviço real. A solução de referência fica em
 `desafio-final-rust/avancado`. O projeto não bloqueia o certificado do módulo
 nem o certificado do curso.

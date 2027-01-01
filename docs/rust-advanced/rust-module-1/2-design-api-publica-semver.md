@@ -62,10 +62,15 @@ respeitar a validação). O compilador transforma uma regra de negócio em
 invariante de tipo.
 
 O construtor aceitar `impl Into<String>` é ergonômico para `&str` e `String`,
-mas cuidado com o efeito em semver: o tipo concreto do parâmetro não aparece na
-assinatura quando se usa `impl Trait`, então trocar `impl Into<String>` por
-`String` ou vice-versa costuma ser **breaking** para quem passa `String` ou
-`&str` de formas específicas. Escolha cedo e trate como contrato.
+mas cuidado com o efeito em semver, que não é simétrico:
+
+- trocar `String` por `impl Into<String>` é em geral aditivo (aceita mais
+  chamadas), mas pode quebrar casos raros de inferência de tipo ou o uso da
+  função como ponteiro `fn(String)`;
+- trocar `impl Into<String>` por `String` é breaking para quem chamava com
+  `&str` ou `Cow<str>`.
+
+Escolha cedo e trate a assinatura como contrato.
 
 ## `#[must_use]`, erros e o que vaza
 
@@ -168,7 +173,7 @@ vale mapear o impacto:
 | adicionar campo a struct pública que pode ser construída com literal | major | literais existentes ficam incompletos |
 | adicionar variante a enum público sem `#[non_exhaustive]` | major | `match` exaustivo quebra |
 | adicionar método obrigatório a trait pública | major | implementações existentes quebram |
-| adicionar método com implementação padrão | minor, com ressalvas | pode colidir com método de nome igual em tipos que herdam a trait |
+| adicionar método com implementação padrão | minor, com ressalvas | pode colidir com método de nome igual em tipos que implementam a trait |
 | mudar `Send`/`Sync`, auto-trait ou bound de tipo público | major | código que dependia do bound deixa de compilar |
 | estreitar retorno (`String` → `&'static str`) | major | quem guardava `String` precisa adaptar |
 | aumentar a MSRV | minor, mas anunciada | quebra builds em toolchains antigas |
@@ -197,7 +202,7 @@ contrato.
 | `pub struct Chave(pub String)` | qualquer crate cria chave inválida | campo privado + construtor validado |
 | enum de erro sem `#[non_exhaustive]` | adicionar caso vira breaking | marcar o enum público e documentar o curinga |
 | retornar `MutexGuard` | expõe a estratégia de lock e impede troca | copiar o dado ou expor operação na porta |
-| trait selada sem necessidade | bloqueia extensão legítima | reserve para infinitos internos; portas devem ser abertas |
+| trait selada sem necessidade | bloqueia extensão legítima | reserve para detalhes internos de extensão; portas devem ser abertas |
 | usar `anyhow::Error` na API pública de biblioteca | cliente perde capacidade de tratar casos | erro tipado na biblioteca; `anyhow` na borda ou binário |
 | aumentar MSRV sem aviso | CI de quem consome quebra | registre MSRV no `Cargo.toml` e no changelog |
 

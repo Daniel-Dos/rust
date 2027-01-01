@@ -37,6 +37,9 @@ concorrência e qual é a unidade de falha?**
 
 ## Três topologias para o mesmo armazém
 
+As três opções abaixo diferem em quem é dono do estado, como serializam
+operações e qual falha conseguem isolar:
+
 | Topologia | Estado | Concorrência | Falha | Adequada quando |
 | --- | --- | --- | --- | --- |
 | monólito modular | um processo, portas e camadas | lock ou sharding dentro do processo | um panic pode derrubar o processo se não houver `catch_unwind` | início do sistema, equipe pequena, deploy único |

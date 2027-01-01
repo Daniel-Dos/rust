@@ -113,7 +113,7 @@ cliente 3..=4, servidor 1..=2 -> None
    estado=Fechada
 4: [Erro { codigo: "versao_nao_suportada", fecha: true }]
    estado=Fechada
-5: [Erro { codigo: "versao_invalida", fecha: true }]
+5: [Erro { codigo: "payload_invalido", fecha: true }]
    estado=Fechada
 ```
 

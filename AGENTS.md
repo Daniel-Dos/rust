@@ -1,4 +1,4 @@
-# Let's Rust — Instruções do Projeto
+# Let's Rust: Instruções do Projeto
 
 Curso intensivo de Rust em português do Brasil, construído com **Docusaurus 3.10.2**, **React 19** e **TypeScript**. O site é estático e publicado no GitHub Pages em `/rust/`.
 

@@ -60,7 +60,7 @@ uma vez ("group commit") amortiza o custo, ao preço de uma janela maior em
 que registros confirmados só em memória podem sumir. O banco SQLite expõe
 essa troca com `PRAGMA synchronous`: em `FULL`, cada commit sincroniza o WAL;
 em `NORMAL`, o commit costuma pular o `fsync` do WAL e a durabilidade fica
-dependida do checkpoint.
+dependente do checkpoint.
 
 ## Escrita parcial e a ordem das chamadas
 

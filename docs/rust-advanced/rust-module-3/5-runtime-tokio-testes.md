@@ -39,6 +39,9 @@ desenhos.
 
 ## Anatomia de um runtime
 
+Um runtime é composto por peças com responsabilidades separadas; a tabela
+compara nosso runtime didático com o Tokio:
+
 | Peça | No `armazem-runtime` | No Tokio |
 | --- | --- | --- |
 | agendador | fila de IDs prontos + `Waker` que enfileira | fila local por worker, work-stealing no `multi_thread` |

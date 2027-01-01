@@ -1,0 +1,34 @@
+[package]
+name = "mod27-aulas"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "aula-replicacao-log"
+path = "exemplos/replicacao_log.rs"
+
+[[bin]]
+name = "aula-raft-eleicao"
+path = "exemplos/raft_eleicao.rs"
+
+[[bin]]
+name = "aula-snapshot-recovery"
+path = "exemplos/snapshot_recovery.rs"
+
+[[bin]]
+name = "aula-consistent-hashing"
+path = "exemplos/consistent_hashing.rs"
+
+[[bin]]
+name = "aula-seguranca-consenso"
+path = "exemplos/seguranca_consenso.rs"
+
+[[bin]]
+name = "aula-cluster-localhost"
+path = "exemplos/cluster_localhost.rs"

@@ -1,4 +1,4 @@
-# Módulo 22: Redes e protocolos binários — framing, codec, handshake e half-close
+# Módulo 22: Redes e protocolos binários (framing, codec, handshake e half-close)
 
 Códigos espelhados do site do curso: [Módulo 04 da trilha avançada](https://daniel-dos.github.io/rust/rust-advanced/rust-module-4/).
 
@@ -24,13 +24,13 @@ O diretório é um workspace Cargo com três grupos de pacotes:
   - `armazem-client`: biblioteca e binário `armazem-client` (síncrono sobre
     `std::net`) que faz handshake, correlaciona respostas por `id` e expõe
     `put`, `get`, `delete` e `scan`.
-- `lab/intermediarios/`: soluções de referência das quatro etapas do
-  laboratório, autossuficientes para rodar com `rustc --test` (não participam
-  do build do workspace).
+- `lab/intermediarios/`: códigos iniciais (com `TODO`) e soluções de
+  referência das quatro etapas do laboratório, autossuficientes para rodar
+  com `rustc --test` (não participam do build do workspace).
 
 Os snippets de `aulas/exemplos/` foram copiados de
-`Rust-curso-pt-br/static/code/mod22/`; as soluções de `lab/intermediarios/`
-foram copiadas de `Rust-curso-pt-br/static/code/mod22/lab/`.
+`Rust-curso-pt-br/static/code/mod22/`; os códigos iniciais e as soluções de
+`lab/intermediarios/` foram copiados de `Rust-curso-pt-br/static/code/mod22/lab/`.
 
 ## Protocolo da versão 1
 
@@ -112,7 +112,7 @@ cliente 3..=4, servidor 1..=2 -> None
    estado=Fechada
 4: [Erro { codigo: "versao_nao_suportada", fecha: true }]
    estado=Fechada
-5: [Erro { codigo: "versao_invalida", fecha: true }]
+5: [Erro { codigo: "payload_invalido", fecha: true }]
    estado=Fechada
 ```
 
@@ -128,6 +128,10 @@ EOF no meio do quadro: pendentes=11, resultado="truncado"
 ```
 
 ## Laboratório (`armazem/` e `lab/`)
+
+Cada etapa tem um arquivo `passo-N-...-inicial.rs` com `TODO` e um
+`passo-N-...-solucao.rs` completo. A tabela abaixo lista os arquivos de
+solução e onde o mesmo contrato aparece no workspace.
 
 | Snippet original (`static/code/mod22/lab`) | Arquivo no repositório |
 | --- | --- |

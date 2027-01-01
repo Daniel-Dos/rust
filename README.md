@@ -156,7 +156,7 @@ As soluções dos projetos finais das duas trilhas ficam em
 | --- | --- |
 | Básico | Módulos 01 a 10 completos |
 | Intermediário | Módulos 01 a 10 completos e projeto final opcional |
-| Avançado | Módulos 01 a 05 publicados (trilha de 10 módulos) |
+| Avançado | Módulos 01 a 10 completos e projeto final opcional |
 
 ## Estrutura do projeto
 
@@ -165,7 +165,7 @@ As soluções dos projetos finais das duas trilhas ficam em
 ├── docs/
 │   ├── rust-basic/          # trilha básica (módulos 01 a 10 publicados)
 │   ├── rust-middle/         # trilha intermediária (módulos 01 a 10 e projeto final publicados)
-│   └── rust-advanced/       # trilha avançada (módulos 01 a 05 publicados de 10)
+│   └── rust-advanced/       # trilha avançada (módulos 01 a 10 e projeto final publicados)
 ├── src/
 │   ├── components/
 │   │   ├── CourseCertificate/    # certificado final do curso
@@ -275,6 +275,14 @@ A trilha intermediária tem o
 domínio de biblioteca em Postgres, autenticação, auditoria, mensageria, cache
 Redis opcional com resiliência, testes avançados e entrega contínua com
 rollback. Também não bloqueia o certificado.
+
+A trilha avançada termina o Módulo 10 com o `armazem` integrado e tem o
+[projeto final opcional](./docs/rust-advanced/projeto-final.md), que consolida
+o serviço em um entregável de portfólio com camada de aplicação
+compartilhada, WAL e perfil rápido, protocolo binário v2 com administração,
+runtime próprio, `unsafe`/FFI/`mmap`, cluster TCP com consenso, sharding e
+observabilidade no caminho real. A solução de referência fica em
+[`desafio-final-rust/avancado`](https://github.com/Daniel-Dos/desafio-final-rust/tree/main/avancado).
 
 
 ### Adicionar o certificado a um novo módulo

@@ -82,7 +82,7 @@ Repare em dois detalhes de ordem: no incremento de contador, `Relaxed` basta
 porque só o próprio contador precisa ser coerente; no CAS manual que publica a
 nova posse do valor, o sucesso usa `AcqRel` e a falha usa `Acquire`. As ordens
 seguem o que a operação faz: publicar a escrita (sucesso) e enxergar o valor
-que outro thread publicou (falha).
+que outra thread publicou (falha).
 
 ## O problema ABA
 
@@ -91,6 +91,18 @@ thread troca `A` por `B` e depois de volta para `A`, o primeiro CAS vê `A`,
 conclui que nada mudou e grava, mas o estado intermediário importou. Em uma
 lista ou pilha lock-free, o nó `A` pode ter sido removido e realocado para outro
 lugar enquanto o ponteiro continua com o mesmo endereço.
+
+O entrelaçamento abaixo mostra o problema passo a passo:
+
+| Passo | Thread 1 | Thread 2 | Estado (versão, topo) |
+| --- | --- | --- | --- |
+| 1 | lê topo = `A` | | `(versão 0, A)` |
+| 2 | | remove `A`, empurra `B` | `(versão 1, B)` |
+| 3 | | remove `B`, empurra um novo `A` | `(versão 2, A)` |
+| 4 | CAS esperando só `A` | | vê `A` e vence, escondendo as trocas 2 e 3 |
+
+Com versão junto ao índice, o CAS do passo 4 espera `(0, A)` e encontra
+`(2, A)`: a troca falha e o laço recomeça com o estado novo.
 
 Uma solução sem `unsafe` é empacotar **versão + índice** em um inteiro largo:
 cada CAS tenta trocar o par; se o índice voltar ao valor antigo, a versão já
@@ -120,9 +132,25 @@ completo de ponteiros e `unsafe` fica para o Módulo 06.
 ## Spinlock mínimo
 
 Um spinlock usa um `AtomicBool` como “ocupado” e um `UnsafeCell<T>` para o dado
-que precisa de exclusão. O `UnsafeCell` é a única forma legal de mutar um valor
-através de `&self`; a segurança vem do contrato de que só quem tem o guard
-acessa o interior.
+que precisa de exclusão. `UnsafeCell<T>` é o wrapper que desliga a garantia de
+que `&T` aponta para memória imutável: `get()` devolve `*mut T` a partir de
+`&self`, e por isso o tipo não é `Sync`. Usá-lo entre threads só é válido
+quando outro mecanismo (aqui o `AtomicBool`) garante que só quem tem o guard
+acessa o interior. Nesta aula o `unsafe` aparece só para mostrar o contrato do
+lock; o Módulo 06 destrincha `UnsafeCell`, aliasing e `unsafe impl Sync`.
+
+```rust showLineNumbers
+use std::cell::UnsafeCell;
+use std::sync::atomic::AtomicBool;
+
+struct SpinLock<T> {
+    ocupado: AtomicBool,
+    valor: UnsafeCell<T>,
+}
+
+// SAFETY: o CAS do lock garante acesso exclusivo a `valor`.
+unsafe impl<T: Send> Sync for SpinLock<T> {}
+```
 
 <InteractiveCodeSnippet
     src="code/mod20/spinlock.rs"

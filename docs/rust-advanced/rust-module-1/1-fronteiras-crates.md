@@ -27,14 +27,18 @@ import LessonComplete from '@site/src/components/LessonComplete';
 />
 
 No módulo intermediário você separou um projeto em módulos e camadas dentro de
-uma crate. Isso ajuda na leitura, mas qualquer `pub` dentro da mesma crate
-continua visível para todos os módulos, e uma alteração em `dominio` ainda pode
-ser contornada por quem importa um tipo interno. Crate cria uma fronteira de
-compilação e de API: o compilador passa a cobrar o `pub` que você escolheu.
+uma crate. Isso ajuda na leitura, mas a visibilidade depende do caminho do
+módulo: um item `pub` num módulo público fica alcançável por toda a crate (e
+fora dela), enquanto um campo privado ou um módulo privado ainda pode expor
+detalhes internos por engano. Crate cria uma fronteira de compilação e de API:
+o compilador passa a cobrar o `pub` que você escolheu.
 
 ## Módulo, crate e workspace
 
-| Conceito | O que controla | Quando usar |
+Os três conceitos parecem próximos, mas controlam coisas diferentes, e a
+escolha muda o que o compilador consegue proteger:
+
+| Conceito | O que é / o que controla | Quando usar |
 | --- | --- | --- |
 | `mod` | organização lógica dentro de uma crate | módulo interno, raramente reutilizado isolado |
 | crate (lib) | fronteira de compilação e API pública | domínio, porta, adapter, biblioteca publicável |

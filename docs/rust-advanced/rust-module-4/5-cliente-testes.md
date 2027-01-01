@@ -162,6 +162,9 @@ recebe um `TcpStream` com timeout e expõe operações como `inserir`, `obter`,
 
 ## O que testar em cada camada
 
+Cada camada tem um tipo de teste que dá diagnóstico mais preciso; o fluxo
+simulado cobre o grosso e o loopback fecha o resto:
+
 | Camada | Teste | O que prova |
 | --- | --- | --- |
 | codec | ida e volta de cada payload | campos preservados, inclusive bytes não UTF-8 |

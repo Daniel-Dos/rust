@@ -35,6 +35,9 @@ qual garantia de progresso o resto do sistema assume**.
 
 ## Progresso e linearizabilidade
 
+As garantias de progresso descrevem quem consegue terminar sob contenção,
+não são sinônimos de desempenho:
+
 | Garantia | O que promete | Exemplo |
 | --- | --- | --- |
 | wait-free | toda operação termina em passos finitos, independentemente das outras threads | `fetch_add` em um contador |
@@ -137,6 +140,9 @@ ilimitada, o crate oferece `SegQueue`, mas ilimitada não combina com
 backpressure: só use quando o produtor tiver outro limite a montante.
 
 ## Um mapa de decisão
+
+Use o seu padrão de acesso (quantos produtores/consumidores, bloqueio ou
+recusa, fechamento) para escolher a ferramenta:
 
 | Necessidade | Ferramenta provável | Por quê |
 | --- | --- | --- |

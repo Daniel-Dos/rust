@@ -1,0 +1,30 @@
+[package]
+name = "mod28-aulas"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "aula-tracing-w3c"
+path = "exemplos/tracing_w3c.rs"
+
+[[bin]]
+name = "aula-metricas-slo"
+path = "exemplos/metricas_slo.rs"
+
+[[bin]]
+name = "aula-logs-auditoria"
+path = "exemplos/logs_auditoria.rs"
+
+[[bin]]
+name = "aula-operacao-estado"
+path = "exemplos/operacao_estado.rs"
+
+[[bin]]
+name = "aula-caos-carga"
+path = "exemplos/caos_carga.rs"
