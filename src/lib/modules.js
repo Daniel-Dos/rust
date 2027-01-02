@@ -1476,6 +1476,8 @@ export const MODULES = {
       'Onde o Rust entra e a comparação com Spring AI e LangChain4j',
       'Testes de IA com rig::test_utils e rig-cassette',
       'Primeiro contato com Ollama local usando gemma4:e2b',
+      'Primeiro agente com Rig: provider, prompt de sistema e pergunta',
+      'Ollama como padrão e DeepSeek e OpenAI opcionais por variável de ambiente',
     ],
     lab: 'Projeto condutor `estante` (em construção): CLI local para perguntar aos próprios arquivos Markdown e PDF, com resposta citando a fonte, usando Rig, Ollama e vector store SQLite local.',
     lessons: [
@@ -1483,6 +1485,11 @@ export const MODULES = {
         id: '1-o-que-e-ia-generativa',
         slug: 'o-que-e-ia-generativa',
         title: 'O que é IA generativa e onde o Rust entra',
+      },
+      {
+        id: '2-primeiro-agente-com-rig',
+        slug: 'primeiro-agente-com-rig',
+        title: 'Primeiro agente com Rig e Ollama',
       },
     ],
   },

@@ -24,7 +24,7 @@ const extras: ExtraModule[] = [
     name: 'IA em Rust com Rig',
     status: 'Em construção',
     statusTone: 'progress',
-    meta: 'Aula 01 publicada · 10 aulas planejadas',
+    meta: 'Aulas 01 e 02 publicadas · 8 aulas planejadas',
     description:
       'Construa o estante, um CLI local que responde perguntas sobre seus arquivos Markdown e PDF com fonte citada, usando Rig, Ollama e RAG.',
     project: 'estante',

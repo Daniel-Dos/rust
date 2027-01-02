@@ -331,12 +331,12 @@ para rodar localmente.
 
 ## Próximo passo
 
-Na aula 02, planejada, você vai criar o primeiro agente com Rig 0.48.0 e Ollama
-local: configurar o provedor com `gemma4:e2b`, montar o agente com
-`AgentBuilder`, definir o prompt de sistema com `preamble`, enviar uma pergunta
-com `prompt` e imprimir a resposta. Enquanto a aula não é publicada, consulte a
-[estrutura do módulo](./estrutura.md) e deixe o Ollama instalado com o modelo
-baixado.
+Na [aula 02](./2-primeiro-agente-com-rig.md), você cria o primeiro agente com
+Rig 0.48.0: monta o provider com Ollama local e `gemma4:e2b`, define o prompt de
+sistema com `preamble`, envia uma pergunta com `prompt` e imprime a resposta. O
+mesmo agente também funciona com DeepSeek ou OpenAI, escolhidos por variável de
+ambiente e sem chave no repositório. A aula inclui teste com `rig::test_utils`
+que roda sem Ollama e sem rede.
 
 ## Para se aprofundar
 

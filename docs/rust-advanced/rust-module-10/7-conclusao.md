@@ -137,9 +137,8 @@ parabéns pela dedicação: você concluiu todas as fases do curso, do básico a
 avançado, e o `armazem` termina integrado com WAL, protocolo binário v2,
 cluster TCP, observabilidade e operação no serviço real.
 
-O curso chega ao fim por aqui. Em breve, uma nova seção **EXTRA** será
-publicada para quem quiser continuar estudando depois de concluir todas as
-fases. Fique de olho nas atualizações.
+As três trilhas terminam por aqui, mas a seção **[Extra](/extras)** já está no ar para
+quem quiser continuar estudando.
 
 :::
 
@@ -150,6 +149,8 @@ A trilha avançada está completa e o workspace do módulo já termina com o
 roda em TCP, o perfil rápido está ativo e a observabilidade instrumenta as
 operações reais. O próximo passo é o
 [projeto final opcional](../projeto-final.md), que consolida esse serviço como
-entregável de portfólio, com documentação, ADRs e rubrica. Consulte a
-[ementa completa](../conteudo.md) e a
+entregável de portfólio, com documentação, ADRs e rubrica. Depois dele, você
+pode seguir para o módulo extra
+[IA em Rust com Rig](../../rust-extra/ia/estrutura.md) e continuar a partir do
+projeto `estante`. Consulte a [ementa completa](../conteudo.md) e a
 [estrutura da trilha](../estrutura.md).

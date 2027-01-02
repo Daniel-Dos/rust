@@ -14,7 +14,7 @@ programa. O foco é o que você já sabe fazer bem, que é escrever software, e 
 treinar modelos.
 
 :::info[Status do módulo]
-Módulo em construção. A aula 01 está publicada; as aulas 02 a 10 e o
+Módulo em construção. As aulas 01 e 02 estão publicadas; as aulas 03 a 10 e o
 laboratório estão planejados e entram neste mesmo módulo.
 :::
 
@@ -41,10 +41,11 @@ roda na sua máquina com Ollama; chave de provedor remoto é opcional.
 
 A evolução é incremental:
 
-1. **Hello world (aula 02):** o primeiro agente com Rig e Ollama local:
-   provider, prompt de sistema, pergunta e saída.
-2. **Contexto e provedor (aula 03):** prompt de sistema, streaming, tokens,
-   janela de contexto e troca de modelo ou provedor por configuração.
+1. **Primeiro agente (aula 02):** provider, prompt de sistema, pergunta e
+   saída com Rig. Ollama local é o padrão; DeepSeek e OpenAI entram como
+   providers opcionais por variável de ambiente.
+2. **Contexto e modelo (aula 03):** streaming, tokens, janela de contexto e
+   escolha de modelo, sem repetir a troca de provider da aula 02.
 3. **Saída estruturada (aula 04):** a resposta vira um tipo Rust com conteúdo e
    fontes, validado antes de usar.
 4. **Busca semântica e RAG (aulas 05 e 06):** indexação de Markdown com
@@ -79,8 +80,8 @@ Ao final do módulo, você será capaz de:
 | # | Aula | Estado |
 | --- | --- | --- |
 | 01 | [O que é IA generativa e onde o Rust entra](./1-o-que-e-ia-generativa.md) | Publicada |
-| 02 | Hello world com Rig e Ollama | Planejada |
-| 03 | Contexto, streaming, tokens e troca de provedor | Planejada |
+| 02 | [Primeiro agente com Rig e Ollama](./2-primeiro-agente-com-rig.md) | Publicada |
+| 03 | Contexto, streaming, tokens e escolha de modelo | Planejada |
 | 04 | Saída estruturada com tipos Rust | Planejada |
 | 05 | Embeddings e busca semântica | Planejada |
 | 06 | RAG para seus arquivos Markdown | Planejada |
@@ -101,10 +102,11 @@ PDF, ferramentas, memória e uma pequena suíte de avaliação rodando local.
   sem enviar seus arquivos para fora da máquina. É a variante leve da família:
   `gemma4:e4b` ainda cabe em notebooks; `gemma4:12b` e `gemma4:31b` pedem mais
   VRAM. O nome do modelo é configuração, não muda o código da aplicação.
-- **Opcional: DeepSeek ou qualquer outro provedor do Rig.** A chave fica em uma
-  variável de ambiente do seu shell, como `DEEPSEEK_API_KEY`, e nunca no
-  repositório. O código lê a variável e falha com mensagem clara quando ela não
-  existe.
+- **Opcional: DeepSeek e OpenAI.** A escolha é feita por
+  `ESTANTE_PROVEDOR=deepseek` ou `ESTANTE_PROVEDOR=openai`. A chave fica em uma
+  variável de ambiente do seu shell, como `DEEPSEEK_API_KEY` ou
+  `OPENAI_API_KEY`, e nunca no repositório. O código lê a variável e falha com
+  mensagem clara quando ela não existe.
 - **CI sem chave:** na aula de avaliação e operação, as chamadas ao provedor são
   gravadas e reproduzidas com `rig-cassette`, então o pipeline roda sem rede e
   sem segredo.

@@ -147,7 +147,7 @@ export default function CourseShowcase(): ReactNode {
           <p className={styles.extrasTitle}>IA em Rust com Rig</p>
           <p className={styles.extrasDescription}>
             Depois das três trilhas, módulos extras opcionais. O primeiro é o
-            IA em Rust com Rig, com a aula 01 publicada.
+            IA em Rust com Rig, com as aulas 01 e 02 publicadas.
           </p>
         </div>
         <Link

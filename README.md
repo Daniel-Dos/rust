@@ -158,13 +158,13 @@ As soluções dos projetos finais das duas trilhas ficam em
 | Básico | Módulos 01 a 10 completos |
 | Intermediário | Módulos 01 a 10 completos e projeto final opcional |
 | Avançado | Módulos 01 a 10 completos e projeto final opcional |
-| Extras | IA em Rust com Rig em construção, aula 01 publicada; mock de entrevista e WebAssembly planejados |
+| Extras | IA em Rust com Rig em construção, aulas 01 e 02 publicadas; mock de entrevista e WebAssembly planejados |
 
 ## Módulos extras
 
 A página [Extras](src/pages/extras.tsx) reúne módulos opcionais fora das três
 trilhas, com estado real de cada um. O primeiro é **IA em Rust com Rig**, em
-construção, com a aula 01 publicada em `docs/rust-extra/ia/`. O projeto
+construção, com as aulas 01 e 02 publicadas em `docs/rust-extra/ia/`. O projeto
 condutor é o `estante`, um CLI local para perguntar aos próprios arquivos
 Markdown e PDF com fonte citada.
 
