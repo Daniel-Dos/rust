@@ -1,6 +1,6 @@
 ---
-sidebar_position: 1
-sidebar_label: Estrutura do módulo
+sidebar_position: 0
+sidebar_label: IA em Rust com Rig
 ---
 
 import LessonFigure from '@site/src/components/LessonFigure';
@@ -17,6 +17,8 @@ treinar modelos.
 Módulo em construção. As aulas 01 e 02 estão publicadas; as aulas 03 a 10 e o
 laboratório estão planejados e entram neste mesmo módulo.
 :::
+
+> **Códigos das aulas:** [`static/code/ia`](https://github.com/Daniel-Dos/rust/tree/main/static/code/ia). O projeto Cargo completo do `estante` fica em [`static/code/ia/projeto`](https://github.com/Daniel-Dos/rust/tree/main/static/code/ia/projeto) e também no repositório [`lets-rust-codigo/extras/ia/estante`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/extras/ia/estante).
 
 ## Pré-requisito
 

@@ -151,6 +151,6 @@ operações reais. O próximo passo é o
 [projeto final opcional](../projeto-final.md), que consolida esse serviço como
 entregável de portfólio, com documentação, ADRs e rubrica. Depois dele, você
 pode seguir para o módulo extra
-[IA em Rust com Rig](../../rust-extra/ia/estrutura.md) e continuar a partir do
+[IA em Rust com Rig](../../rust-extra/ia/index.md) e continuar a partir do
 projeto `estante`. Consulte a [ementa completa](../conteudo.md) e a
 [estrutura da trilha](../estrutura.md).

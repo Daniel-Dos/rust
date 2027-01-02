@@ -29,7 +29,7 @@ const extras: ExtraModule[] = [
       'Construa o estante, um CLI local que responde perguntas sobre seus arquivos Markdown e PDF com fonte citada, usando Rig, Ollama e RAG.',
     project: 'estante',
     prerequisite: 'Trilha intermediária completa',
-    to: '/docs/rust-extra/ia/estrutura',
+    to: '/docs/rust-extra/estrutura',
     cta: 'Ver estrutura do módulo',
   },
   {

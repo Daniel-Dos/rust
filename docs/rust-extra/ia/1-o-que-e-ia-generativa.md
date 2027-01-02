@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 sidebar_label: 1. O que é IA generativa
 pagination_label: 'Módulo extra: IA em Rust com Rig'
 ---
