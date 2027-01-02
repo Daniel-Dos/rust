@@ -6,7 +6,7 @@ use thiserror::Error;
 /// Erros que podem encerrar uma pergunta do `estante`.
 #[derive(Debug, Error)]
 pub enum Erro {
-    #[error("provedor desconhecido: {0}. Use ollama, deepseek ou openai")]
+    #[error("provedor desconhecido: {0}. Use ollama, deepseek, openai ou gemini")]
     ProvedorDesconhecido(String),
 
     #[error("não foi possível iniciar o provedor {provedor}: {fonte}")]

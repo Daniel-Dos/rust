@@ -1,6 +1,7 @@
 mod cliente;
 mod configuracao;
 mod deepseek;
+mod gemini;
 mod ollama;
 mod openai;
 

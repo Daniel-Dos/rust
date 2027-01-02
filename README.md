@@ -165,8 +165,9 @@ As soluções dos projetos finais das duas trilhas ficam em
 A página [Extras](src/pages/extras.tsx) reúne módulos opcionais fora das três
 trilhas, com estado real de cada um. O primeiro é **IA em Rust com Rig**, em
 construção, com as aulas 01 e 02 publicadas em `docs/rust-extra/ia/`. O projeto
-condutor é o `estante`, um CLI local para perguntar aos próprios arquivos
-Markdown e PDF com fonte citada.
+condutor desse módulo é o `estante`, um CLI local para perguntar aos próprios
+arquivos Markdown e PDF com fonte citada. Os demais extras são independentes e,
+quando publicados, terão projeto próprio.
 
 ## Estrutura do projeto
 

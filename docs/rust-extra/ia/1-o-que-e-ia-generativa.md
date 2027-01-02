@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 sidebar_label: 1. O que é IA generativa
-pagination_label: 'Módulo extra: IA em Rust com Rig'
+pagination_label: 'Extras: Módulo 01: IA em Rust com Rig'
 ---
 
 import LessonFigure from '@site/src/components/LessonFigure';
@@ -334,8 +334,8 @@ para rodar localmente.
 Na [aula 02](./2-primeiro-agente-com-rig.md), você cria o primeiro agente com
 Rig 0.48.0: monta o provider com Ollama local e `gemma4:e2b`, define o prompt de
 sistema com `preamble`, envia uma pergunta com `prompt` e imprime a resposta. O
-mesmo agente também funciona com DeepSeek ou OpenAI, escolhidos por variável de
-ambiente e sem chave no repositório. A aula inclui teste com `rig::test_utils`
+mesmo agente também funciona com DeepSeek, OpenAI ou Gemini, escolhidos por
+variável de ambiente e sem chave no repositório. A aula inclui teste com `rig::test_utils`
 que roda sem Ollama e sem rede.
 
 ## Para se aprofundar

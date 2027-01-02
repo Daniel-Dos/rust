@@ -14,42 +14,30 @@ publicadas, e os Módulos 02 e 03 estão planejados.
 :::warning[Pré-requisito]
 Conclua a [trilha intermediária](../rust-middle/estrutura.md) completa. A
 [trilha avançada](../rust-advanced/estrutura.md) é recomendada, mas não
-obrigatória: o módulo extra usa `async` com Tokio, integração com serviços e
-noções de operação, e a trilha intermediária já cobre essa base.
+obrigatória: os módulos extras aprofundam temas que usam `async` com Tokio,
+integração com serviços e noções de operação, e a trilha intermediária já cobre
+essa base.
 :::
 
-## Projeto condutor: `estante`
+## Como cada módulo extra é organizado
 
-O projeto condutor do Módulo 01 é o **`estante`**, um CLI local que responde
-perguntas sobre os seus próprios arquivos Markdown e PDF e cita a fonte de cada
-resposta. O modelo padrão é o `gemma4:e2b` servido pelo Ollama local; DeepSeek
-e OpenAI são provedores opcionais, escolhidos por `ESTANTE_PROVEDOR`, com a
-chave em variável de ambiente.
+Cada módulo extra segue o mesmo formato dos módulos das trilhas:
 
-O `estante` é construído incrementalmente aula a aula, sem servidor, sem
-autenticação e sem banco externo: primeiro agente com Rig; contexto e
-streaming; saída estruturada em tipos Rust; embeddings, busca semântica e RAG
-com `rig-sqlite`; leitura de PDF, ferramentas com `#[rig_tool]` e memória entre
-execuções; avaliação, custo, segurança, prompt injection e MCP com `rig-rmcp`.
+1. Uma página de **introdução** com objetivos, pré-requisitos e projeto.
+2. As **aulas** do módulo, em ordem.
+3. Um **laboratório** opcional, que não bloqueia o certificado.
+4. Uma **conclusão** com certificado de incentivo.
 
-Os exemplos do repositório
-[`lets-rust-codigo`](https://github.com/Daniel-Dos/lets-rust-codigo) espelham os
-snippets de `static/code/`; o crate completo do `estante` fica em
-[`static/code/ia/projeto`](https://github.com/Daniel-Dos/rust/tree/main/static/code/ia/projeto)
-e em
-[`lets-rust-codigo/extras/ia/estante`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/extras/ia/estante).
-Os exemplos de rede e IA não rodam no Rust Playground: o editor do curso permite
-ler, copiar e baixar o arquivo, e a execução local usa Cargo. Cada aula de
-código tem pelo menos um teste que roda sem Ollama, sem chave e sem rede,
-usando `rig::test_utils` e, na integração, `rig-cassette`.
+Quando um módulo extra tem projeto condutor, ele é próprio do módulo e
+independente dos projetos das trilhas e dos outros extras.
 
 ## Ordem dos módulos
 
 1. **Módulo 01: IA em Rust com Rig**, em construção (veja o
    [índice do módulo](./ia/index.md)): primeiro agente com Rig e Ollama local,
    contexto e streaming, saída estruturada, embeddings, RAG para Markdown e
-   PDF, ferramentas, memória, avaliação, segurança e MCP, com o projeto
-   condutor `estante`.
+   PDF, ferramentas, memória, avaliação, segurança e MCP. O projeto condutor
+   deste módulo é o `estante`, descrito no [índice do módulo](./ia/index.md).
 2. **Módulo 02: Mock de entrevista**, planejado: simulações de entrevista
    técnica em Rust com perguntas, critérios de avaliação e devolutiva para o
    candidato.
@@ -62,17 +50,12 @@ módulo escolhido.
 
 ## Como acompanhar
 
-1. Leia o [conteúdo programático](./conteudo.md).
-2. Faça as aulas 01 e 02 do Módulo 01, monte o `estante` com Ollama local e
-   compare com
-   [`static/code/ia/projeto`](https://github.com/Daniel-Dos/rust/tree/main/static/code/ia/projeto).
-3. Rode `cargo test --locked` no projeto do `estante` para conferir o agente com
-   o dublê do Rig, sem Ollama e sem chave.
-4. Acompanhe as aulas 03 a 10 conforme forem publicadas, evoluindo o mesmo
-   crate e comparando com os exemplos de `static/code/ia/`.
-5. Faça o laboratório opcional ao final do módulo e gere o certificado de
-   incentivo quando todas as aulas obrigatórias estiverem concluídas.
+1. Leia a [ementa completa](./conteudo.md) e escolha o módulo extra pelo tema.
+2. Abra a introdução do módulo escolhido e confira pré-requisitos, projeto e
+   estado das aulas.
+3. Faça as aulas na ordem publicada, acompanhando o projeto condutor do módulo.
+4. Faça o laboratório opcional ao final e gere o certificado de incentivo quando
+   todas as aulas obrigatórias estiverem concluídas.
 
-O Módulo 01 está em construção. A [apresentação do módulo](./ia/index.md)
-lista o estado de cada aula, e a página de [extras](/extras) resume o que está
-publicado hoje.
+Os Módulos 02 e 03 ainda estão planejados. A página de [extras](/extras) resume
+o que está publicado hoje.

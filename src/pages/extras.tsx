@@ -24,13 +24,13 @@ const extras: ExtraModule[] = [
     name: 'IA em Rust com Rig',
     status: 'Em construção',
     statusTone: 'progress',
-    meta: 'Aulas 01 e 02 publicadas · 8 aulas planejadas',
+    meta: 'Aulas 01 e 02 publicadas · 8 aulas e laboratório planejados',
     description:
       'Construa o estante, um CLI local que responde perguntas sobre seus arquivos Markdown e PDF com fonte citada, usando Rig, Ollama e RAG.',
     project: 'estante',
     prerequisite: 'Trilha intermediária completa',
-    to: '/docs/rust-extra/estrutura',
-    cta: 'Ver estrutura do módulo',
+    to: '/docs/rust-extra/ia',
+    cta: 'Ver módulo',
   },
   {
     name: 'Mock de entrevista',
@@ -116,8 +116,8 @@ export default function Extras(): ReactNode {
           <p className={styles.subtitle}>
             Conteúdo além das três trilhas, para depois da trilha
             intermediária. Módulos extras são opcionais, não substituem as
-            trilhas e cada um tem estrutura própria, projeto condutor e
-            certificado de incentivo.
+            trilhas e cada módulo publicado tem projeto e certificado de
+            incentivo próprios.
           </p>
         </header>
 

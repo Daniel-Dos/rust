@@ -12,6 +12,7 @@ pub enum Provedor {
     Ollama,
     DeepSeek,
     OpenAI,
+    Gemini,
 }
 
 impl FromStr for Provedor {
@@ -22,6 +23,7 @@ impl FromStr for Provedor {
             "ollama" => Ok(Self::Ollama),
             "deepseek" => Ok(Self::DeepSeek),
             "openai" => Ok(Self::OpenAI),
+            "gemini" => Ok(Self::Gemini),
             outro => Err(Erro::ProvedorDesconhecido(outro.to_owned())),
         }
     }
@@ -68,12 +70,19 @@ mod testes {
             interpretar(Some("OPENAI")).expect("OpenAI"),
             Provedor::OpenAI
         );
+        assert_eq!(
+            interpretar(Some("Gemini")).expect("Gemini"),
+            Provedor::Gemini
+        );
     }
 
     #[test]
     fn provedor_desconhecido_retorna_erro_com_orientacao() {
         let erro = interpretar(Some("anthropic")).expect_err("nome inválido");
 
-        assert!(erro.to_string().contains("ollama, deepseek ou openai"));
+        assert!(
+            erro.to_string()
+                .contains("ollama, deepseek, openai ou gemini")
+        );
     }
 }

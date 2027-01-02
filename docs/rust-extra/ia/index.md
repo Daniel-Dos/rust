@@ -1,6 +1,7 @@
 ---
 sidebar_position: 0
 sidebar_label: IA em Rust com Rig
+pagination_label: 'Extras: Módulo 01: IA em Rust com Rig'
 ---
 
 import LessonFigure from '@site/src/components/LessonFigure';
@@ -13,19 +14,7 @@ mostra como construir aplicações de IA generativa em Rust com o framework
 programa. O foco é o que você já sabe fazer bem, que é escrever software, e não
 treinar modelos.
 
-:::info[Status do módulo]
-Módulo em construção. As aulas 01 e 02 estão publicadas; as aulas 03 a 10 e o
-laboratório estão planejados e entram neste mesmo módulo.
-:::
-
 > **Códigos das aulas:** [`static/code/ia`](https://github.com/Daniel-Dos/rust/tree/main/static/code/ia). O projeto Cargo completo do `estante` fica em [`static/code/ia/projeto`](https://github.com/Daniel-Dos/rust/tree/main/static/code/ia/projeto) e também no repositório [`lets-rust-codigo/extras/ia/estante`](https://github.com/Daniel-Dos/lets-rust-codigo/tree/main/extras/ia/estante).
-
-## Pré-requisito
-
-Conclua a [trilha intermediária](../../rust-middle/estrutura.md) completa. A
-[trilha avançada](../../rust-advanced/estrutura.md) é recomendada, mas não
-obrigatória: o módulo usa `async` com Tokio, integração com serviços e noções de
-operação, e a trilha intermediária já cobre essa base.
 
 ## Projeto condutor: `estante`
 
@@ -44,8 +33,8 @@ roda na sua máquina com Ollama; chave de provedor remoto é opcional.
 A evolução é incremental:
 
 1. **Primeiro agente (aula 02):** provider, prompt de sistema, pergunta e
-   saída com Rig. Ollama local é o padrão; DeepSeek e OpenAI entram como
-   providers opcionais por variável de ambiente.
+   saída com Rig. Ollama local é o padrão; DeepSeek, OpenAI e Gemini entram
+   como providers opcionais por variável de ambiente.
 2. **Contexto e modelo (aula 03):** streaming, tokens, janela de contexto e
    escolha de modelo, sem repetir a troca de provider da aula 02.
 3. **Saída estruturada (aula 04):** a resposta vira um tipo Rust com conteúdo e
@@ -79,24 +68,43 @@ Ao final do módulo, você será capaz de:
 
 ## Aulas
 
-| # | Aula | Estado |
-| --- | --- | --- |
-| 01 | [O que é IA generativa e onde o Rust entra](./1-o-que-e-ia-generativa.md) | Publicada |
-| 02 | [Primeiro agente com Rig e Ollama](./2-primeiro-agente-com-rig.md) | Publicada |
-| 03 | Contexto, streaming, tokens e escolha de modelo | Planejada |
-| 04 | Saída estruturada com tipos Rust | Planejada |
-| 05 | Embeddings e busca semântica | Planejada |
-| 06 | RAG para seus arquivos Markdown | Planejada |
-| 07 | PDF e documentos reais | Planejada |
-| 08 | Ferramentas, agentes e memória | Planejada |
-| 09 | Avaliação, custo e operação | Planejada |
-| 10 | Segurança, limites e MCP | Planejada |
+1. [O que é IA generativa e onde o Rust entra](./1-o-que-e-ia-generativa.md):
+   modelos de fundação, tokens, janela de contexto, amostragem, alucinação,
+   mapa das aplicações, comparação com Java e Go, testes com IA e primeiro
+   contato com Ollama local.
+2. [Primeiro agente com Rig e Ollama](./2-primeiro-agente-com-rig.md): crate
+   `estante`, separação em módulos, provider padrão com Ollama, DeepSeek,
+   OpenAI e Gemini opcionais, e testes sem Ollama e sem chave.
+3. Contexto, streaming, tokens e escolha de modelo *(planejada)*.
+4. Saída estruturada com tipos Rust *(planejada)*.
+5. Embeddings e busca semântica *(planejada)*.
+6. RAG para seus arquivos Markdown *(planejada)*.
+7. PDF e documentos reais *(planejada)*.
+8. Ferramentas, agentes e memória *(planejada)*.
+9. Avaliação, custo e operação *(planejada)*.
+10. Segurança, limites e MCP *(planejada)*.
 
 ## Laboratório
 
 O laboratório fica no fim do módulo, é **opcional** e não bloqueia o
-certificado, como em todo o curso. Ele fecha o `estante` com indexação, RAG,
-PDF, ferramentas, memória e uma pequena suíte de avaliação rodando local.
+certificado, como em todo o curso. Está em construção: ele fecha o `estante`
+com indexação, RAG, PDF, ferramentas, memória e uma pequena suíte de avaliação
+rodando local.
+
+## Pré-requisitos
+
+Conclua a [trilha intermediária](../../rust-middle/estrutura.md) completa. A
+[trilha avançada](../../rust-advanced/estrutura.md) é recomendada, mas não
+obrigatória: o módulo usa `async` com Tokio, integração com serviços e noções de
+operação, e a trilha intermediária já cobre essa base.
+
+## Status do módulo
+
+:::info[Status do módulo]
+Módulo em construção. As aulas 01 e 02 estão publicadas; as aulas 03 a 10 e o
+laboratório estão planejados e entram neste mesmo módulo. A página de
+[extras](/extras) resume o que está publicado hoje.
+:::
 
 ## Provedor e custo
 
@@ -104,11 +112,12 @@ PDF, ferramentas, memória e uma pequena suíte de avaliação rodando local.
   sem enviar seus arquivos para fora da máquina. É a variante leve da família:
   `gemma4:e4b` ainda cabe em notebooks; `gemma4:12b` e `gemma4:31b` pedem mais
   VRAM. O nome do modelo é configuração, não muda o código da aplicação.
-- **Opcional: DeepSeek e OpenAI.** A escolha é feita por
-  `ESTANTE_PROVEDOR=deepseek` ou `ESTANTE_PROVEDOR=openai`. A chave fica em uma
-  variável de ambiente do seu shell, como `DEEPSEEK_API_KEY` ou
-  `OPENAI_API_KEY`, e nunca no repositório. O código lê a variável e falha com
-  mensagem clara quando ela não existe.
+- **Opcional: DeepSeek, OpenAI e Gemini.** A escolha é feita por
+  `ESTANTE_PROVEDOR=deepseek`, `ESTANTE_PROVEDOR=openai` ou
+  `ESTANTE_PROVEDOR=gemini`. A chave fica em uma variável de ambiente do seu
+  shell, como `DEEPSEEK_API_KEY`, `OPENAI_API_KEY` ou `GEMINI_API_KEY`, e nunca
+  no repositório. O código lê a variável e falha com mensagem clara quando ela
+  não existe.
 - **CI sem chave:** na aula de avaliação e operação, as chamadas ao provedor são
   gravadas e reproduzidas com `rig-cassette`, então o pipeline roda sem rede e
   sem segredo.
@@ -131,10 +140,11 @@ amanhã.
 
 ## Certificado de incentivo
 
-Quando as 10 aulas e o laboratório estiverem publicados, você poderá gerar um
-certificado de incentivo do módulo, emitido pelo próprio estudante no
-navegador. Ele não tem valor oficial, não substitui os certificados das trilhas
-e serve apenas como registro pessoal de conclusão do extra.
+Quando as 10 aulas estiverem publicadas, você poderá gerar um certificado de
+incentivo do módulo, emitido pelo próprio estudante no navegador. Ele não tem
+valor oficial, não substitui os certificados das trilhas e serve apenas como
+registro pessoal de conclusão do extra. As aulas são obrigatórias; o
+laboratório é opcional.
 
 ## Para se aprofundar
 

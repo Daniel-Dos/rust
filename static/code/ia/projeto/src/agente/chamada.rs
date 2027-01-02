@@ -12,7 +12,7 @@ pub async fn perguntar(pergunta: &str) -> Result<String, Erro> {
     responder_com(modelo, pergunta).await
 }
 
-/// Caminho único do agente, igual para Ollama, DeepSeek e OpenAI.
+/// Caminho único do agente, igual para Ollama, DeepSeek, OpenAI e Gemini.
 async fn responder_com(modelo: Modelo, pergunta: &str) -> Result<String, Erro> {
     let agente = AgentBuilder::new(modelo).preamble(prompt::SISTEMA).build();
 
